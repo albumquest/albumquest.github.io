@@ -101,18 +101,21 @@ const tRate=()=>1+PRM.pitch/100;
 const applyLive=()=>{if(P.ctx)applyPrm(P.ch,P.ctx,P.playing)};
 function ensureCtx(){
   if(P.ctx)return P.ctx;
-  const c=P.ctx=new (window.AudioContext||window.webkitAudioContext)();P.ch=buildChain(c);P.ch.out.connect(c.destination);applyPrm(P.ch,c,false);
+  const c=P.ctx=new (window.AudioContext||window.webkitAudioContext)();P.ch=buildChain(c);P.ch.out.connect(c.destination);P.baseG=c.createGain();P.baseG.connect(P.ch.hp);applyPrm(P.ch,c,false);
   c.addEventListener('statechange',()=>{if(document.hidden&&c.state!=='running')bgStart()});return c}
-function pos(){if(!P.playing)return P.pos;let t=P.pos+(P.ctx.currentTime-P.t0)*P.rate0;if(P.loopA!=null&&P.loopB!=null&&t>P.loopB){const L=P.loopB-P.loopA;t=P.loopA+((t-P.loopA)%L)}return Math.min(t,P.buf?P.buf.duration:t)}
+function pos(){if(!P.playing)return P.pos;let t=P.pos+Math.max(0,P.ctx.currentTime-P.t0)*P.rate0;if(P.loopA!=null&&P.loopB!=null&&t>P.loopB){const L=P.loopB-P.loopA;t=P.loopA+((t-P.loopA)%L)}return Math.min(t,P.buf?P.buf.duration:t)}
 function stopSrc(){(P.srcs.length?P.srcs:P.src?[P.src]:[]).forEach(x=>{try{x.onended=null;x.stop()}catch(e){}try{P.ch.wowG.disconnect(x.playbackRate);P.ch.fltG.disconnect(x.playbackRate)}catch(e){}x.disconnect()});P.src=null;P.srcs=[]}
 /* stems mode: the four stems play in sync, each through its own fader, into the same tape chain */
 const stemsLive=()=>P.stem.on&&P.stem.bufs&&P.stem.path===P.path;
 function startSrc(at){
   stopSrc();const c=P.ctx,lp=P.loopA!=null&&P.loopB!=null;if(lp&&(at<P.loopA||at>P.loopB))at=P.loopA;P.rate0=tRate();
   const mk=(buf,dest)=>{const x=c.createBufferSource();x.buffer=buf;x.playbackRate.value=tRate();P.ch.wowG.connect(x.playbackRate);P.ch.fltG.connect(x.playbackRate);if(lp){x.loop=true;x.loopStart=P.loopA;x.loopEnd=P.loopB}x.connect(dest);return x};
-  let s;if(stemsLive()){const t0=c.currentTime+.03;P.srcs=Object.keys(P.stem.bufs).map(k=>{if(!P.stem.g[k]){P.stem.g[k]=c.createGain();P.stem.g[k].connect(P.ch.hp)}const x=mk(P.stem.bufs[k],P.stem.g[k]);x.start(t0,Math.max(0,Math.min(at,x.buffer.duration-.01)));return x});s=P.srcs[0];if(typeof stemGains==='function')stemGains()}
-  else{s=mk(P.buf,P.ch.hp);s.start(0,Math.max(0,Math.min(at,P.buf.duration-.01)))}
-  P.src=s;P.pos=at;P.t0=c.currentTime;P.playing=true;
+  const t0=c.currentTime+.03;let s;
+  if(stemsLive()){P.srcs=Object.keys(P.stem.bufs).map(k=>{if(!P.stem.g[k]){P.stem.g[k]=c.createGain();P.stem.g[k].connect(P.baseG)}const x=mk(P.stem.bufs[k],P.stem.g[k]);x.start(t0,Math.max(0,Math.min(at,x.buffer.duration-.01)));return x});s=P.srcs[0];if(typeof stemGains==='function')stemGains()}
+  else{s=mk(P.buf,P.baseG);s.start(t0,Math.max(0,Math.min(at,P.buf.duration-.01)));P.srcs=[s]}
+  /* overdubs recorded in the Lab play on top, lined up to the song */
+  if(typeof layerSrcs==='function')P.srcs.push(...layerSrcs(c,at,t0,lp,mk));if(typeof labGains==='function')labGains();
+  P.src=s;P.pos=at;P.t0=t0;P.playing=true;
   s.onended=()=>{if(P.src!==s)return;P.playing=false;P.pos=0;applyLive();next(1,true)};applyLive();tick();msMeta(true)}
 function songFx(s){const o={...PRM_DEF,...(s&&s.fx||{})};if(!TAPES[o.tape])o.tape='normal';o.reverse=0;return o}
 async function load(id,autoplay,at,path){
