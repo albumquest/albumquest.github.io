@@ -96,7 +96,7 @@ function newSong(title){const id=uid();songs[id]={id,title:String(title||'Untitl
 /* ---------- the tape deck engine (shared with the game) ---------- */
 /*@ENGINE@*/
 let PRM={...PRM_DEF};
-const P={ctx:null,ch:null,id:null,path:null,buf:null,src:null,playing:false,pos:0,t0:0,rate0:1,cache:new Map(),loading:null,queue:null,loopA:null,loopB:null,peaks:null};
+const P={ctx:null,ch:null,id:null,path:null,buf:null,src:null,playing:false,pos:0,t0:0,rate0:1,cache:new Map(),loading:null,queue:null,loopA:null,loopB:null,peaks:null,srcs:[],stem:{on:false,path:null,bufs:null,g:{}}};
 const tRate=()=>1+PRM.pitch/100;
 const applyLive=()=>{if(P.ctx)applyPrm(P.ch,P.ctx,P.playing)};
 function ensureCtx(){
@@ -104,22 +104,26 @@ function ensureCtx(){
   const c=P.ctx=new (window.AudioContext||window.webkitAudioContext)();P.ch=buildChain(c);P.ch.out.connect(c.destination);applyPrm(P.ch,c,false);
   c.addEventListener('statechange',()=>{if(document.hidden&&c.state!=='running')bgStart()});return c}
 function pos(){if(!P.playing)return P.pos;let t=P.pos+(P.ctx.currentTime-P.t0)*P.rate0;if(P.loopA!=null&&P.loopB!=null&&t>P.loopB){const L=P.loopB-P.loopA;t=P.loopA+((t-P.loopA)%L)}return Math.min(t,P.buf?P.buf.duration:t)}
-function stopSrc(){if(P.src){try{P.src.onended=null;P.src.stop()}catch(e){}try{P.ch.wowG.disconnect(P.src.playbackRate);P.ch.fltG.disconnect(P.src.playbackRate)}catch(e){}P.src.disconnect();P.src=null}}
+function stopSrc(){(P.srcs.length?P.srcs:P.src?[P.src]:[]).forEach(x=>{try{x.onended=null;x.stop()}catch(e){}try{P.ch.wowG.disconnect(x.playbackRate);P.ch.fltG.disconnect(x.playbackRate)}catch(e){}x.disconnect()});P.src=null;P.srcs=[]}
+/* stems mode: the four stems play in sync, each through its own fader, into the same tape chain */
+const stemsLive=()=>P.stem.on&&P.stem.bufs&&P.stem.path===P.path;
 function startSrc(at){
-  stopSrc();const c=P.ctx,s=c.createBufferSource();s.buffer=P.buf;s.playbackRate.value=tRate();P.rate0=tRate();P.ch.wowG.connect(s.playbackRate);P.ch.fltG.connect(s.playbackRate);
-  if(P.loopA!=null&&P.loopB!=null){s.loop=true;s.loopStart=P.loopA;s.loopEnd=P.loopB;if(at<P.loopA||at>P.loopB)at=P.loopA}
-  s.connect(P.ch.hp);s.start(0,Math.max(0,Math.min(at,P.buf.duration-.01)));P.src=s;P.pos=at;P.t0=c.currentTime;P.playing=true;
+  stopSrc();const c=P.ctx,lp=P.loopA!=null&&P.loopB!=null;if(lp&&(at<P.loopA||at>P.loopB))at=P.loopA;P.rate0=tRate();
+  const mk=(buf,dest)=>{const x=c.createBufferSource();x.buffer=buf;x.playbackRate.value=tRate();P.ch.wowG.connect(x.playbackRate);P.ch.fltG.connect(x.playbackRate);if(lp){x.loop=true;x.loopStart=P.loopA;x.loopEnd=P.loopB}x.connect(dest);return x};
+  let s;if(stemsLive()){const t0=c.currentTime+.03;P.srcs=Object.keys(P.stem.bufs).map(k=>{if(!P.stem.g[k]){P.stem.g[k]=c.createGain();P.stem.g[k].connect(P.ch.hp)}const x=mk(P.stem.bufs[k],P.stem.g[k]);x.start(t0,Math.max(0,Math.min(at,x.buffer.duration-.01)));return x});s=P.srcs[0];if(typeof stemGains==='function')stemGains()}
+  else{s=mk(P.buf,P.ch.hp);s.start(0,Math.max(0,Math.min(at,P.buf.duration-.01)))}
+  P.src=s;P.pos=at;P.t0=c.currentTime;P.playing=true;
   s.onended=()=>{if(P.src!==s)return;P.playing=false;P.pos=0;applyLive();next(1,true)};applyLive();tick();msMeta(true)}
 function songFx(s){const o={...PRM_DEF,...(s&&s.fx||{})};if(!TAPES[o.tape])o.tape='normal';o.reverse=0;return o}
 async function load(id,autoplay,at,path){
   const s=songs[id]||(SHV&&SHV.songs[id]),v=s&&(path&&(s.audio||[]).find(x=>x.path===path)||curVer(s));if(!v){toast('NO AUDIO ON THAT SONG YET');return}
   bgPrime();ensureCtx();if(P.ctx.state==='suspended')P.ctx.resume();
-  stopSrc();P.playing=false;P.id=id;P.path=v.path;P.pos=0;P.buf=null;P.loading=id;P.loopA=P.loopB=null;P.peaks=null;
+  stopSrc();P.playing=false;P.id=id;P.path=v.path;P.pos=0;P.buf=null;P.loading=id;P.loopA=P.loopB=null;P.peaks=null;if(P.stem.path!==v.path){P.stem.on=false;P.stem.bufs=null;P.stem.path=null}
   if(P.vpath!==v.path||P.vid!==id){Object.keys(PRM).forEach(k=>delete PRM[k]);Object.assign(PRM,SHV?{...PRM_DEF,...(s.fx||{})}:songFx(s));PRM.reverse=0;applyLive()}
   P.vid=id;P.vpath=v.path;drawPlayer();
   try{let b=P.cache.get(v.path);
     if(!b){const r=await fetch(audioURL(v.path));if(!r.ok)throw new Error('Could not load the audio ('+r.status+')');b=await P.ctx.decodeAudioData(await r.arrayBuffer());P.cache.set(v.path,b);if(P.cache.size>4)P.cache.delete(P.cache.keys().next().value)}
-    if(P.id!==id)return;P.buf=b;P.loading=null;P.peaks=peaks(b);if(songs[id]&&!v.pk){v.pk=packPeaks(P.peaks);saveSong(id,2000)}if(autoplay)startSrc(Math.min(at||0,b.duration-.05));else P.pos=Math.min(at||0,b.duration-.05);drawPlayer();onLoaded();
+    if(P.id!==id)return;P.buf=b;P.loading=null;P.peaks=peaks(b);if(songs[id]&&!v.pk){v.pk=packPeaks(P.peaks);saveSong(id,2000)}if(autoplay)startSrc(Math.min(at||0,b.duration-.05));else P.pos=Math.min(at||0,b.duration-.05);drawPlayer();onLoaded();if(typeof afterLoad==='function')afterLoad(id,v);
   }catch(e){P.loading=null;toast(up(e).toUpperCase());drawPlayer()}
 }
 function playSong(id,at){if(P.id===id&&P.buf&&P.path===(curVer(songs[id]||(SHV&&SHV.songs[id]))||{}).path){if(at!=null)seekTo(at);if(!P.playing)startSrc(at??P.pos);return}load(id,true,at)}
@@ -155,13 +159,13 @@ function drawPlayer(fast){
   const on=BG.on?!BG.el.paused:P.playing;
   const pv=s&&((s.audio||[]).find(x=>x.path===P.path)||curVer(s));$('#pName').innerHTML=s?'<b>'+esc(s.title)+'</b><small>'+(P.loading?'Loading...':(pv?'v'+(pv.v||1)+' · '+esc((SHV?SHV.album.title:album.title)||''):''))+'</small>':'<b class="mut">Nothing playing</b><small>Press play to hear the record</small>';$('#pArt').innerHTML=COVER?'<img src="'+COVER+'" alt="">':'';
   const pp=$('#pPlay');pp.innerHTML=on?IC.pause:IC.play;pp.setAttribute('aria-label',on?'Pause':'Play');
-  $('#pSpd').textContent=PRM.pitch?(PRM.pitch>0?'+':'')+PRM.pitch+'%':'';
+  {const ch=$('#pChips'),hh=typeof chipsHTML==='function'?chipsHTML():'';if(ch.innerHTML!==hh)ch.innerHTML=hh}if(typeof drawSnd==='function'&&!$('#snd').hidden&&!$('#snd').contains(document.activeElement))drawSnd();
   const L=$('#pLoop');if(P.loopA!=null&&P.loopB!=null&&d){L.hidden=false;L.style.left=(P.loopA/d*100)+'%';L.style.width=((P.loopB-P.loopA)/d*100)+'%'}else L.hidden=true;
-  $('#pDeck').hidden=!!SHV;
+  
   $$('[data-playing]').forEach(b=>{const me=b.dataset.playing===P.id&&on;b.innerHTML=me?IC.pause:IC.play;b.closest('.trow')&&b.closest('.trow').classList.toggle('now',b.dataset.playing===P.id);b.setAttribute('aria-label',(me?'Pause ':'Play ')+(b.dataset.title||''))});
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('#pPlay'))toggle();else if(e.target.closest('#pPrev'))next(-1);else if(e.target.closest('#pNext'))next(1);else if(e.target.closest('#pDeck'))go('deck');
+  if(e.target.closest('#pPlay'))toggle();else if(e.target.closest('#pPrev'))next(-1);else if(e.target.closest('#pNext'))next(1);;
   const pb=e.target.closest('[data-playing]');if(pb){e.stopPropagation();const id=pb.dataset.playing;if(P.id===id&&(P.playing||(BG.on&&!BG.el.paused)))toggle();else playSong(id);return}
   const ts=e.target.closest('[data-ts]');if(ts){const [id,t]=ts.dataset.ts.split('@');playSong(id,+t)}
 });

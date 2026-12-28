@@ -1,0 +1,2 @@
+demucs-web 1.0.2 by timcsy (MIT), see LICENSE.
+Model: HTDemucs by Meta (MIT), ONNX export from huggingface.co/timcsy/demucs-web-onnx, downloaded in the browser.
