@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ffffff;--side:#f7f7f8;--pan:#ffffff;--pan2:#f2f2f4;--hov:#e9e9ed;--line:#e7e7eb;--line2:#d6d6dc;--tx:#18181b;--mut:#55555e;--dim:#8b8b94;
   --acc:#f2b84b;--accT:#1a1408;--accTx:color-mix(in srgb,var(--acc) 62%,#000);--grn:#17985c;--red:#d93636;--blu:#2f6fe4;
@@ -230,6 +230,43 @@ button.vpill{cursor:pointer;font:inherit;font-size:11px;color:inherit}button.vpi
 #dropOv.on{display:grid}#dropOv div{display:grid;gap:6px;text-align:center;padding:20px}#dropOv b{font-size:24px}#dropOv span{color:var(--mut);max-width:420px}
 .vcust{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-top:1px solid var(--line);margin-top:4px}.vcust .sw2{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px #0002}
 .vcust .sw2[aria-pressed=true]{border-color:var(--tx)}.vcust input[type=color]{width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer}.vcust small{width:100%;color:var(--mut);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+:root{--hand:Caveat,"Patrick Hand","Comic Sans MS",cursive;--ink:#1b1b1b;--paper:#fffdf6;--hl:#ffd84d}
+.tapes .tape{background:var(--paper);border:2.5px solid var(--ink);border-radius:14px 10px 15px 9px/10px 15px 9px 14px;box-shadow:3px 3px 0 var(--ink)}
+.tapes .tape .tl{background:color-mix(in srgb,var(--tc) 45%,#fff);color:var(--ink);text-shadow:none;font:700 17px/1.1 var(--hand);border-radius:4px}
+.tapes .tape .tw{background:transparent;border:2px solid var(--ink)}.tapes .tape .tw i{background:var(--paper);box-shadow:none;border:2px solid var(--ink)}
+.tapes .tape.in{border-color:var(--ink);box-shadow:4px 4px 0 var(--ink),0 0 0 4px var(--hl)}
+.deck{background-color:var(--paper);background-image:radial-gradient(#1b1b1b1f 1px,transparent 1.2px);background-size:22px 22px;color:var(--ink);border:3px solid var(--ink);border-radius:28px 20px 30px 18px/20px 30px 18px 28px;box-shadow:6px 7px 0 var(--ink)}
+.deck .dsm,.deck small{color:#55524c}.deck .err{color:#c8321f}
+.cass{filter:none}
+.ctr{background:var(--paper);color:var(--ink);font:700 40px/1 var(--hand);border:2.5px solid var(--ink);border-radius:10px 14px 9px 13px/13px 9px 14px 10px;box-shadow:3px 3px 0 var(--ink);letter-spacing:.04em;padding:4px 16px}
+.lamp{background:var(--paper);border:2px solid var(--ink);box-shadow:none;width:16px;height:16px}.lamp.on{background:#ff4d3d;box-shadow:0 0 0 3px #ff4d3d55}
+.tk{background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:10px 7px 11px 8px/8px 11px 7px 10px;box-shadow:3px 3px 0 var(--ink);font-size:17px}
+.tk:active,.tk.down{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.tk.down{background:var(--hl)}.tk.rec{color:#e0352b;font-size:22px}
+.tseek{background:var(--paper);border:2px solid var(--ink);box-shadow:none;height:14px}.tseek i{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 6px)}.tseek b{background:#ffd84d88}
+.b.dk{background:var(--paper);border:2px solid var(--ink);color:var(--ink);box-shadow:2px 2px 0 var(--ink);font-family:var(--hand);font-size:18px;font-weight:700}.b.dk:hover{background:#fff4c2}.b.ghost.dk{border-color:transparent;box-shadow:none;color:#55524c}
+.ttype button{background:var(--paper);border:2px solid var(--ink);color:var(--ink);font:700 16px var(--hand);height:30px;border-radius:8px 5px 9px 6px;letter-spacing:0}.ttype button[aria-checked=true]{background:var(--hl);color:var(--ink);border-color:var(--ink)}
+.ch{background:var(--paper);border:2.5px solid var(--ink);color:var(--ink);border-radius:16px 11px 18px 10px/11px 18px 10px 16px;box-shadow:3px 3px 0 var(--ink)}
+.chs .ch:nth-child(odd){transform:rotate(-.6deg)}.chs .ch:nth-child(even){transform:rotate(.5deg)}
+.ch .chn{font:700 19px/1 var(--hand);letter-spacing:0;text-transform:none}.ch.off{opacity:.45}
+.chin{font:700 18px var(--hand)!important;background:transparent!important;border:0!important;border-bottom:2px dashed var(--ink)!important;border-radius:0!important;color:var(--ink)!important}
+.deck .fader{accent-color:var(--ink)!important}
+.labbar .b{background:var(--paper);border:2.5px solid var(--ink);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:700 19px var(--hand);height:40px;border-radius:12px 8px 13px 9px/9px 13px 8px 12px}.labbar .b.pri{background:var(--hl)}.labbar .b:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.labbar .b.ghost{border-color:transparent;box-shadow:none;background:transparent}
+.ch .ms2 button{background:var(--paper);border:2px solid var(--ink);color:var(--ink);font:700 15px var(--hand)}.ch .ms2 button[aria-pressed=true].m{background:#ff8a7a;color:var(--ink)}.ch .ms2 button[aria-pressed=true].s{background:var(--hl);color:var(--ink)}
+.ch .nud input{accent-color:var(--ink)}
+.splitbox b{font:700 22px var(--hand)}.splitbox .prog{background:var(--paper);border:2px solid var(--ink)}.splitbox .prog i{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,var(--hl) 2px 7px)}
+.addch{background:transparent;border:2.5px dashed var(--ink);box-shadow:none}.addch:hover{background:#fff4c2}.addch .plus{color:var(--ink);font-weight:700}.addch b{font:700 22px var(--hand)}
+.knob b{font:700 18px/1 var(--hand);letter-spacing:0;text-transform:none;color:var(--ink)}.knob small{color:#55524c;font-size:12px}
+.knob .kc{background:var(--paper);border:2.5px solid var(--ink);box-shadow:2px 3px 0 var(--ink);border-radius:50% 47% 52% 48%/48% 52% 47% 50%}
+.knob .kc:after{background:var(--ink);width:3px;top:4px}.knob .kc:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px dashed #1b1b1b55;clip-path:polygon(0 50%,0 100%,100% 100%,100% 50%,50% 50%);transform:rotate(-45deg)}
+.knob:focus-visible{outline:3px solid var(--hl)}
+.master{border-top:2px dashed var(--ink)}
+.mastering{background:transparent;border:2.5px solid var(--ink);border-radius:18px 12px 20px 11px/12px 20px 11px 18px}
+.mhead b{font:700 24px var(--hand);letter-spacing:0;text-transform:none;color:var(--ink)}.sw.dk2{color:var(--ink);font:700 18px var(--hand)}.sw.dk2 input{accent-color:var(--ink)}
+.clipl{background:var(--paper);border:2px solid var(--ink);color:#9a948a;font:700 16px var(--hand);letter-spacing:.04em}.clipl.on{background:#ff4d3d;color:#fff;box-shadow:none}
+.mrow{color:var(--ink);font:700 17px var(--hand)}.mrow b{color:var(--ink);font:600 13px var(--ui)}
+.mbar{background:var(--paper);border:2px solid var(--ink);box-shadow:none;height:14px}.mbar i{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 6px)}.mbar.gr i{background:repeating-linear-gradient(45deg,#e0352b 0 2px,transparent 2px 6px)}
+.deck .meter{background:var(--paper);border:2px solid var(--ink)}.deck .meter i{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 6px)}
+#view .labh{font:700 46px/1 var(--hand);letter-spacing:0}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -1172,17 +1209,18 @@ const fromR=(k,r)=>{const s=PRM_SPEC[k];return s.log?Math.round(s.min*Math.pow(s
 const cap=s=>String(s).toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
 /* the Lab: a little 4-track cassette portastudio */
 const autoSplit={};
-function cassetteSVG(s,v){const vb=vibeOf(s),lab=vb?vb.c:'#f2b84b';return '<svg class="cass" viewBox="0 0 600 370" role="img" aria-label="Cassette: '+esc(s.title)+'">'+
-  '<rect x="6" y="6" width="588" height="358" rx="26" fill="#2a292e" stroke="#46454c" stroke-width="3"/>'+
-  '<rect x="34" y="28" width="532" height="210" rx="14" fill="#efe8d8"/><rect x="34" y="28" width="532" height="38" rx="14" fill="'+lab+'"/><rect x="34" y="52" width="532" height="14" fill="'+lab+'"/>'+
-  '<text x="54" y="54" font-family="Inter,sans-serif" font-size="17" font-weight="800" fill="#fff" letter-spacing="2">A</text><text x="546" y="54" text-anchor="end" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#ffffffd0" letter-spacing="1.5">'+(v?'V'+(v.v||1):'')+' · '+(PRM.tape&&TAPES[PRM.tape]&&!PRM.tbyp?TAPES[PRM.tape].lab:'NO TAPE')+'</text>'+
-  '<text x="300" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="26" font-weight="700" font-style="italic" fill="#26242a">'+esc(String(s.title).slice(0,34))+'</text>'+
-  '<line x1="60" y1="114" x2="540" y2="114" stroke="#cfc6b2" stroke-width="2"/>'+
-  '<rect x="150" y="128" width="300" height="96" rx="48" fill="#17161a"/>'+
-  [180,420].map((cx,i)=>'<g><circle id="pack'+i+'" cx="'+(i?420:180)+'" cy="176" r="40" fill="#3b2f27"/><g id="reel'+i+'"><circle cx="'+cx+'" cy="176" r="24" fill="#f4efe4"/><circle cx="'+cx+'" cy="176" r="10" fill="#17161a"/>'+[0,60,120,180,240,300].map(a=>'<rect x="'+(cx-2.5)+'" y="'+(176-10)+'" width="5" height="6" fill="#f4efe4" transform="rotate('+a+' '+cx+' 176)"/>').join('')+'</g></g>').join('')+
-  '<rect x="262" y="160" width="76" height="32" rx="4" fill="#0e0d10" stroke="#3a393f"/>'+
-  '<path d="M120 364 L150 276 H450 L480 364" fill="#323137" stroke="#46454c" stroke-width="3"/>'+[[200,320],[400,320]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="12" fill="#17161a"/>').join('')+
-  [[24,24],[576,24],[24,346],[576,346],[300,350]].map(([x,y])=>'<g><circle cx="'+x+'" cy="'+y+'" r="7" fill="#55545b"/><path d="M'+(x-4)+' '+y+'h8" stroke="#2a292e" stroke-width="2"/></g>').join('')+'</svg>'}
+function cassetteSVG(s,v){const vb=vibeOf(s),hl=vb?vb.c:'#ffd84d',ink='#1b1b1b',sk='stroke="'+ink+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  const reel=(cx,i)=>'<circle id="pack'+i+'" cx="'+cx+'" cy="176" r="40" fill="url(#hatch)" '+sk+' stroke-width="2"/><g id="reel'+i+'"><circle cx="'+cx+'" cy="176" r="24" fill="#fffdf6" '+sk+'/><circle cx="'+cx+'" cy="176" r="9" fill="none" '+sk+' stroke-width="2.5"/>'+[0,60,120,180,240,300].map(a=>'<line x1="'+cx+'" y1="'+(176-10)+'" x2="'+cx+'" y2="'+(176-19)+'" '+sk+' stroke-width="2.5" transform="rotate('+a+' '+cx+' 176)"/>').join('')+'</g>';
+  return '<svg class="cass" viewBox="0 0 600 370" role="img" aria-label="Cassette: '+esc(s.title)+'"><defs><filter id="skw" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>'+
+   '<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="7" height="7" fill="#fffdf6"/><line x1="0" y1="0" x2="0" y2="7" stroke="'+ink+'" stroke-width="1.6" opacity=".55"/></pattern></defs>'+
+   '<g filter="url(#skw)"><rect x="8" y="8" width="584" height="354" rx="26" fill="#fffdf6" '+sk+'/><rect x="12" y="11" width="584" height="354" rx="26" fill="none" stroke="'+ink+'" stroke-width="1.3" opacity=".35"/>'+
+   '<rect x="36" y="30" width="528" height="208" rx="14" fill="none" '+sk+' stroke-width="2.5"/><path d="M48 58 C 160 52, 420 64, 552 56" stroke="'+hl+'" stroke-width="26" stroke-linecap="round" opacity=".55" fill="none"/>'+
+   '<text x="54" y="66" font-family="Caveat,cursive" font-size="30" font-weight="700" fill="'+ink+'">A</text><text x="546" y="64" text-anchor="end" font-family="Caveat,cursive" font-size="22" font-weight="700" fill="'+ink+'">'+(v?'v'+(v.v||1):'')+' · '+(PRM.tape&&TAPES[PRM.tape]&&!PRM.tbyp?esc(TAPES[PRM.tape].lab.toLowerCase()):'no tape')+'</text>'+
+   '<text x="300" y="108" text-anchor="middle" font-family="Caveat,cursive" font-size="40" font-weight="700" fill="'+ink+'">'+esc(String(s.title).slice(0,34))+'</text>'+
+   '<path d="M64 120 C 200 116, 400 124, 536 118" '+sk+' stroke-width="1.6" fill="none" opacity=".5"/>'+
+   '<rect x="150" y="130" width="300" height="94" rx="47" fill="#fffdf6" '+sk+'/>'+reel(180,0)+reel(420,1)+'<rect x="262" y="160" width="76" height="32" rx="5" fill="none" '+sk+' stroke-width="2.5"/><line x1="268" y1="176" x2="332" y2="176" stroke="'+ink+'" stroke-width="1.4" opacity=".4"/>'+
+   '<path d="M120 362 L150 276 H450 L480 362" fill="#fffdf6" '+sk+'/>'+[[200,322],[400,322]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="12" fill="none" '+sk+' stroke-width="2.5"/>').join('')+
+   [[28,28],[572,28],[28,342],[572,342],[300,346]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="none" '+sk+' stroke-width="2"/><path d="M'+(x-4)+' '+(y-3)+'l8 6" '+sk+' stroke-width="1.8"/>').join('')+'</g></svg>'}
 function knob(id,label,v,min,max,txt){const f=Math.max(0,Math.min(1,(v-min)/(max-min)));return '<div class="knob" role="slider" tabindex="0" data-kn="'+esc(id)+'" data-min="'+min+'" data-max="'+max+'" aria-label="'+esc(label)+'" aria-valuemin="'+min+'" aria-valuemax="'+max+'" aria-valuenow="'+v+'" aria-valuetext="'+esc(txt)+'" title="Drag up or down. Double-click to reset."><span class="kc" style="--a:'+(-135+f*270)+'deg"></span><b>'+esc(label)+'</b><small>'+esc(txt)+'</small></div>'}
 const KNOBS=[['pitch','Pitch'],['warble','Wow'],['hiss','Hiss'],['lofi','Age'],['lo','Low'],['hi','Tone'],['emix','Echo'],['rev','Space']];
 const MKNOBS=[['limit','Drive',0,12],['ceil','Ceiling',-6,0],['lrel','Release',30,400],['vol','Output',0,100]];
@@ -1194,7 +1232,7 @@ function vDeck(V){
   if(!P.id){const first=tracks().find(x=>curVer(x))||list().find(x=>curVer(x));if(first){load(first.id,false);V.innerHTML='<p class="mut">Loading the tape...</p>';return}}
   const s=curSong(),v=curV(),mine=s&&songs[P.id];
   const shelf=tracks().concat(list().filter(x=>!x.inAlbum)).filter(x=>curVer(x));
-  let h='<div class="kicker">Lab</div><div class="row" style="justify-content:space-between;margin:0 0 12px"><h1>4-track</h1><span class="dim" style="font-size:13px">Tap a tape to put it in the deck</span></div>'+
+  let h='<div class="kicker">Lab</div><div class="row" style="justify-content:space-between;margin:0 0 12px"><h1 class="labh">4-track</h1><span class="dim" style="font-size:13px">Tap a tape to put it in the deck</span></div>'+
    '<div class="tapes" role="list" aria-label="Tapes">'+shelf.map(x=>{const vb=vibeOf(x);return '<button type="button" role="listitem" class="tape'+(x.id===P.id?' in':'')+'" data-tape-in="'+esc(x.id)+'" style="--tc:'+(vb?vb.c:'#f2b84b')+'" aria-pressed="'+(x.id===P.id)+'"><span class="tl">'+esc(x.title)+'</span><span class="tw"><i></i><i></i></span></button>'}).join('')+'</div>';
   if(!s||!v){V.innerHTML=h+'<p class="mut">Upload a song and its tape shows up here.</p>';return}
   const st=v.stems,live=stemsLive(),M=st?mixOf(s):null,D=dubsOf(v),B=baseOf(v),solo=D.some(d=>d.s)||B.s,soloSt=M&&STEMS.some(([k])=>M[k].s),run=SPL&&SPL.path===v.path,lp=P.loopA!=null;
@@ -1223,7 +1261,7 @@ function vDeck(V){
     '<div class="mbody"><div class="mmeter" aria-hidden="true"><div class="mrow"><span>Level</span><span class="mbar"><i id="mLv"></i></span><b id="mLvT">–∞</b></div><div class="mrow"><span>Limiting</span><span class="mbar gr"><i id="mGr"></i></span><b id="mGrT">0 dB</b></div></div>'+
     '<div class="mknobs">'+MKNOBS.map(([k,n,a,b])=>knob(k,n,PRM[k]??PRM_DEF[k],a,b,knobTxt(k))).join('')+'</div></div><p class="dsm" style="margin:6px 0 0">The limiter is on by default so loud songs don’t clip. Drive pushes it louder, Ceiling sets the loudest a peak can get.</p></div>'+
    '</section>'+
-   '<div class="row" style="margin-top:16px;gap:8px"><button class="b pri" type="button" id="dBounce"'+(P.buf&&mine?'':' disabled')+'>Bounce to a new version</button><button class="b" type="button" id="dSave"'+(mine?'':' disabled')+'>Save as this song’s sound</button><button class="b" type="button" id="dSnap"'+(mine?'':' disabled')+' data-ic="camera">Snapshot</button><button class="b ghost" type="button" id="dFlat">Reset knobs</button></div>'+
+   '<div class="row labbar" style="margin-top:18px;gap:10px"><button class="b pri" type="button" id="dBounce"'+(P.buf&&mine?'':' disabled')+'>Bounce to a new version</button><button class="b" type="button" id="dSave"'+(mine?'':' disabled')+'>Save as this song’s sound</button><button class="b" type="button" id="dSnap"'+(mine?'':' disabled')+' data-ic="camera">Snapshot</button><button class="b ghost" type="button" id="dFlat">Reset knobs</button></div>'+
    '<details class="fold" style="margin-top:12px"'+(LABE.trim||LABE.fin||LABE.fout?' open':'')+'><summary class="dsm" style="cursor:pointer">Bounce options: trim and fades</summary>'+labEditsHTML()+'</details>'+
    '<p class="err ok" id="dMsg" aria-live="polite"></p>';
   V.innerHTML=h;drawDeck();
