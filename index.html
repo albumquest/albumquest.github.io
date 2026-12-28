@@ -62,7 +62,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .ckl li.done label span{color:var(--dim);text-decoration:line-through}
 .ckl li .b,.tdl li .del{opacity:0}.ckl li:hover .b,.ckl li .b:focus-visible,.tdl li:hover .del,.tdl li .del:focus-visible{opacity:1}
 .ckadd{display:flex;gap:6px}.ckadd input{height:32px;font-size:13px;background:transparent;border-style:dashed}
-.ckgrid .panel{margin:0}.hd .sh{display:none}
+.ckgrid .panel{margin:0!important}.fold>summary{list-style:none;cursor:pointer;border-radius:8px}.fold>summary::-webkit-details-marker{display:none}.fold>summary:hover h2{color:var(--acc)}.fold .chev svg{transform:rotate(-90deg);transition:transform .15s;color:var(--mut)}.fold[open] .chev svg{transform:rotate(90deg)}.hd .sh{display:none}
 .ckgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;align-items:start}
 .tdadd{display:grid;grid-template-columns:minmax(0,1fr) 190px 150px auto;gap:8px}
 .tdl{list-style:none;margin:0;padding:0}.tdl li{display:flex;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid var(--line)}
@@ -808,7 +808,8 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.ckadd&&!f.
   else{const w=ckOwner(f.dataset.cknew);if(!w)return;w.L.push({id:uid(),name:v.slice(0,40),items:[]});ckCommit(w)}},true);
 
 /* ---------- TASKS: one list for the whole record ---------- */
-let todoF='open';
+let todoF='open',relOpen=false;
+document.addEventListener('toggle',e=>{if(e.target.id==='relCk')relOpen=e.target.open},true);
 function allTasks(){const out=(album.tasks||[]).map(t=>({t,song:null}));list().forEach(s=>(s.tasks||[]).forEach(t=>out.push({t,song:s})));return out.map(x=>Object.assign({done:!!x.t.done},x))}
 function dueChip(t){const d=parse(t.due);if(!d)return '';const n=dayDiff(today(),d),late=!t.done&&n<0;
   return '<span class="chip'+(late?' late':!t.done&&n<=3?' soon':'')+'" title="Due '+esc(fmtY(d))+'">'+(t.done?fmt(d):n===0?'Today':n===1?'Tomorrow':n<0?Math.abs(n)+'d late':n<7?d.toLocaleDateString('en-US',{weekday:'short'}):fmt(d))+'</span>'}
@@ -831,8 +832,8 @@ function vTodo(V){
     '<label class="sr" for="tdDue">Due date</label><input type="date" id="tdDue" title="Due date (optional)"><button class="b pri" type="submit" data-ic="plus">Add</button></form>'+
    '<div class="row" role="group" aria-label="Show" style="margin:16px 0 0">'+[['open','Open'],['done','Done'],['all','All']].map(([k,n])=>'<button type="button" class="pill" data-tdf="'+k+'" aria-pressed="'+(todoF===k)+'">'+n+'</button>').join('')+'</div>'+
    (shown.length?'<ul class="tdl">'+rows+'</ul>':'<p class="mut" style="padding:14px 8px">'+(todoF==='done'?'Nothing checked off yet.':'Nothing on the list. Add a task above, or add next steps on any song.')+'</p>')+
-   '<div class="sect"><h2>Record checklist <span class="dim" style="font-weight:500">'+ra+' of '+rb+'</span></h2></div>'+
-   '<div class="ckgrid">'+RL.map(sec=>'<div class="panel">'+ckHTML([sec],'rec').replace(/<form class="ckadd" data-cknew[\s\S]*$/,'')+'</div>').join('')+'<div class="panel">'+ckHTML([],'rec')+'</div></div>'+
+   '<details class="fold" id="relCk"'+(relOpen?' open':'')+'><summary class="sect"><h2>Release checklist <span class="dim" style="font-weight:500">'+ra+' of '+rb+'</span></h2><span class="chev" aria-hidden="true">'+IC.chev+'</span></summary>'+
+   '<div class="ckgrid">'+RL.map(sec=>'<div class="panel">'+ckHTML([sec],'rec').replace(/<form class="ckadd" data-cknew[\s\S]*$/,'')+'</div>').join('')+'<div class="panel">'+ckHTML([],'rec')+'</div></div></details>'+
    '<div class="sect"><h2>Song checklists</h2><span class="dim">Click a song to tick its boxes</span></div>'+
    (T.length?'<div class="card" style="overflow-x:auto"><div class="sprog" style="--n:'+secN.length+'"><span class="hd">Track</span>'+secN.map(n=>'<span class="hd"><span class="lg">'+n+'</span><span class="sh">'+({Writing:'Write',Recording:'Rec',Mix:'Mix',Release:'Rel'}[n]||n)+'</span></span>').join('')+
      T.map(s=>{const L=ckOf(s,'s');return '<button type="button" class="bn" data-song="'+esc(s.id)+'">'+esc(s.title)+'</button>'+secN.map(n=>{const sec=L.find(x=>x.name===n);if(!sec)return '<span class="pc">—</span>';const a=sec.items.filter(i=>i.d).length,b=sec.items.length;
