@@ -1,4 +1,4 @@
-/* ---------- record data (same shape as the Album Quest game, so both stay in sync) ---------- */
+/* ---------- record data  ---------- */
 const LV=['IDEA','WRITTEN','DEMO','TRACKING','TRACKED','MIXING','MIXED','OUT FOR MASTERING','MASTERED'];
 const LVS=['IDEA','WRITTEN','DEMO','TRACKING','TRACKED','MIXING','MIXED','AT MASTERING','MASTERED'];
 const LVC=['#6a6860','#9a9789','#c9a46a','#e0a24b','#f2b84b','#b9c46a','#7cc4a4','#7aa7e0','#a58be0'];
@@ -74,7 +74,10 @@ async function uploadAudio(id,file,say,opt){
     const path=await rpc('aq_audio_begin',{p_token:token(),p_song:id,p_bytes:blob.size});
     await putFile(path,blob,f=>say('Uploading... '+Math.round(f*100)+'%'));
     const r=await rpc('aq_audio_finish',{p_token:token(),p_path:path});audioUsed=+r.used||audioUsed;
-    s.audio=s.audio||[];s.audio.push({path,name:(opt&&opt.name||file.name).slice(0,120),bytes:blob.size,dur:Math.round(dur*10)/10,sr:p.sr,bps:p.bps,ch:p.ch,src:p.src,at:Date.now(),v:s.audio.length+1,...(opt&&opt.fx?{fx:true}:{})});
+    s.audio=s.audio||[];const meta={path,name:(opt&&opt.name||file.name).slice(0,120),bytes:blob.size,dur:Math.round(dur*10)/10,sr:p.sr,bps:p.bps,ch:p.ch,src:p.src,at:Date.now(),...(opt&&opt.fx?{fx:true}:{})};
+    if(opt&&opt.replace){const v=s.audio.find(x=>x.path===opt.replace);if(!v)throw new Error('That version is gone');const old=v.path;['pk','stems','dubs','base','fx'].forEach(k=>delete v[k]);Object.assign(v,meta,{replaced:Date.now()});
+      if(s.play===old)s.play=path;(s.marks||[]).forEach(m=>{if(m.ver===old)m.ver=path});saveSong(id,0);say('Replaced v'+(v.v||'')+' with '+file.name+'.','done');draw();return true}
+    s.audio.push({...meta,v:s.audio.length+1});
     s.play=path;saveSong(id,0);
     say('Saved v'+s.audio.length+' as '+p.bps+'-bit FLAC, '+mb(blob.size)+(note.length?' ('+note.join(', ')+')':'')+'.','done');
     draw();return true;
@@ -91,9 +94,9 @@ async function removeVersion(id,path){
 }
 const cleanTitle=n=>String(n||'').replace(/\.[^.]+$/,'').replace(/^\s*\d{1,3}\s*[-_.)]\s*/,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'Untitled';
 const norm=t=>String(t||'').toLowerCase().replace(/\b(v|ver|version|mix|demo|rough|final|master|bounce)\s*\d*\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-function newSong(title){const id=uid();songs[id]={id,title:String(title||'Untitled').slice(0,80),w:0,l:0,inAlbum:false,order:tracks().length,p:{},tasks:[],notes:{},created:Date.now(),alb:album.id};saveSong(id,0);return id}
+function newSong(title){const id=uid();songs[id]={id,title:String(title||'Untitled').slice(0,80),w:0,l:0,inAlbum:true,order:tracks().length,p:{},tasks:[],notes:{},created:Date.now(),alb:album.id};saveSong(id,0);return id}
 
-/* ---------- the tape deck engine (shared with the game) ---------- */
+/* ---------- the tape deck engine  ---------- */
 /*@ENGINE@*/
 let PRM={...PRM_DEF};
 const P={ctx:null,ch:null,id:null,path:null,buf:null,src:null,playing:false,pos:0,t0:0,rate0:1,cache:new Map(),loading:null,queue:null,loopA:null,loopB:null,peaks:null,srcs:[],stem:{on:false,path:null,bufs:null,g:{}}};
@@ -101,7 +104,7 @@ const tRate=()=>1+PRM.pitch/100;
 const applyLive=()=>{if(P.ctx)applyPrm(P.ch,P.ctx,P.playing)};
 function ensureCtx(){
   if(P.ctx)return P.ctx;
-  const c=P.ctx=new (window.AudioContext||window.webkitAudioContext)();P.ch=buildChain(c);P.ch.out.connect(c.destination);P.baseG=c.createGain();P.baseG.connect(P.ch.hp);applyPrm(P.ch,c,false);
+  const c=P.ctx=new (window.AudioContext||window.webkitAudioContext)();P.ch=buildChain(c);P.ch.out.connect(c.destination);P.baseG=c.createGain();P.baseG.connect(P.ch.hp);P.an=c.createAnalyser();P.an.fftSize=1024;P.ch.lim.connect(P.an);P.anSink=c.createGain();P.anSink.gain.value=0;P.an.connect(P.anSink);P.anSink.connect(c.destination);applyPrm(P.ch,c,false);
   c.addEventListener('statechange',()=>{if(document.hidden&&c.state!=='running')bgStart()});return c}
 function pos(){if(!P.playing)return P.pos;let t=P.pos+Math.max(0,P.ctx.currentTime-P.t0)*P.rate0;if(P.loopA!=null&&P.loopB!=null&&t>P.loopB){const L=P.loopB-P.loopA;t=P.loopA+((t-P.loopA)%L)}return Math.min(t,P.buf?P.buf.duration:t)}
 function stopSrc(){(P.srcs.length?P.srcs:P.src?[P.src]:[]).forEach(x=>{try{x.onended=null;x.stop()}catch(e){}try{P.ch.wowG.disconnect(x.playbackRate);P.ch.fltG.disconnect(x.playbackRate)}catch(e){}x.disconnect()});P.src=null;P.srcs=[]}

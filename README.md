@@ -9,7 +9,7 @@ Plan your record, keep every version, and hear it on tape.
 - **Share**: a private link to the record with downloads and timestamped comments.
 - Several records per account. Keeps playing in the background on phones, with lock-screen controls.
 
-Same account and data as the [Album Quest game](https://legitsmitty.github.io/albumquest/). Backend: Supabase (`aq_*` RPCs in the legitsmitty.github.io repo's `supabase/albumquest.sql`).
+Backend: Supabase (`aq_*` RPCs in the legitsmitty.github.io repo's `supabase/albumquest.sql`).
 
 Single static page: `index.html` is built from `src.html` plus the shared tape engine (`_engine.js`) and audio pipeline (`_audio.js`) with `python3 build.py`.
 
