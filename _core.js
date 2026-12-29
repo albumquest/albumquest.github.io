@@ -104,7 +104,7 @@ const tRate=()=>1+PRM.pitch/100;
 const applyLive=()=>{if(P.ctx)applyPrm(P.ch,P.ctx,P.playing)};
 function ensureCtx(){
   if(P.ctx)return P.ctx;
-  const c=P.ctx=new (window.AudioContext||window.webkitAudioContext)();P.ch=buildChain(c);P.ch.out.connect(c.destination);P.baseG=c.createGain();P.baseG.connect(P.ch.hp);P.an=c.createAnalyser();P.an.fftSize=1024;P.ch.lim.connect(P.an);P.anSink=c.createGain();P.anSink.gain.value=0;P.an.connect(P.anSink);P.anSink.connect(c.destination);applyPrm(P.ch,c,false);if(typeof meterInit==='function')meterInit(c);
+  const c=P.ctx=new (window.AudioContext||window.webkitAudioContext)();P.ch=buildChain(c);P.out=c.createGain();P.out.gain.value=typeof volGain==='function'?volGain():1;P.ch.out.connect(P.out);P.out.connect(c.destination);P.baseG=c.createGain();P.baseG.connect(P.ch.hp);P.an=c.createAnalyser();P.an.fftSize=1024;P.ch.lim.connect(P.an);P.anSink=c.createGain();P.anSink.gain.value=0;P.an.connect(P.anSink);P.anSink.connect(c.destination);applyPrm(P.ch,c,false);if(typeof meterInit==='function')meterInit(c);
   c.addEventListener('statechange',()=>{if(document.hidden&&c.state!=='running')bgStart()});return c}
 function pos(){if(!P.playing)return P.pos;let t=P.pos+Math.max(0,P.ctx.currentTime-P.t0)*P.rate0;if(P.loopA!=null&&P.loopB!=null&&t>P.loopB){const L=P.loopB-P.loopA;t=P.loopA+((t-P.loopA)%L)}return Math.min(t,P.buf?P.buf.duration:t)}
 function stopSrc(){(P.srcs.length?P.srcs:P.src?[P.src]:[]).forEach(x=>{try{x.onended=null;x.stop()}catch(e){}try{P.ch.wowG.disconnect(x.playbackRate);P.ch.fltG.disconnect(x.playbackRate)}catch(e){}x.disconnect()});P.src=null;P.srcs=[]}
