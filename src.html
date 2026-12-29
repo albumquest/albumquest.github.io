@@ -429,6 +429,7 @@ div.pstrip{cursor:default;padding:6px 8px 6px 16px;gap:8px}.psgo{flex:1;min-widt
 #tour .tfiles span{font-size:11px;padding:6px 8px}
 #tour .tpl{gap:0}
 }
+.tk.rec,[data-recbtn]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.tk.rec.punching{background:#ffdcd6!important;box-shadow:0 0 0 3px #e0352b55!important}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -1550,23 +1551,30 @@ document.addEventListener('click',async e=>{if(view!=='deck')return;const t=e.ta
   else if(t.dataset.ldel){const v=curV(),d=dubFind(t.dataset.ldel);if(d&&dubDelete(s,v,d))draw(true)}
   else if(t.id==='recGo'||t.dataset.recbtn==='go')recStart();else if(t.id==='recStop'||t.dataset.recbtn==='stop')recStop()});
 const REC_WORKLET="class R extends AudioWorkletProcessor{process(i){const x=i[0];if(x&&x[0])this.port.postMessage({t:currentTime,d:x[0].slice(0)});return true}}registerProcessor('aq-rec',R)";
+/* iPhone Safari won't open the mic while the page is set to playback-only (which keeps songs playing in the background), so switch to play-and-record around a take */
+function micSession(rec){try{if(navigator.audioSession)navigator.audioSession.type=rec?'play-and-record':'playback'}catch(e){}}
+async function micOpen(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('This browser can’t record from a microphone');
+  const c=ensureCtx();micSession(true);if(c.state==='suspended')await c.resume();
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(er){micSession(false);throw er}
+  if(!REC.mod){await c.audioWorklet.addModule(URL.createObjectURL(new Blob([REC_WORKLET],{type:'text/javascript'})));REC.mod=true}
+  const src=c.createMediaStreamSource(stream),node=new AudioWorkletNode(c,'aq-rec'),mute=c.createGain();mute.gain.value=0;src.connect(node);node.connect(mute);mute.connect(c.destination);
+  const tr=stream.getAudioTracks()[0],inLat=(tr&&tr.getSettings&&tr.getSettings().latency)||.01;
+  node.port.onmessage=e=>{if(!REC.on)return;REC.chunks.push(e.data);let m=0;const d=e.data.d;for(let i=0;i<d.length;i+=4){const a=Math.abs(d[i]);if(a>m)m=a}REC.peak=Math.max(m,REC.peak*.9)};
+  return {stream,src,node,mute,inLat}}
+function micClose(){try{REC.node.port.onmessage=null;REC.src.disconnect();REC.node.disconnect();REC.mute.disconnect();REC.stream.getTracks().forEach(t=>t.stop())}catch(e){}micSession(false)}
+const micErr=er=>er&&er.name==='NotAllowedError'?'The microphone was blocked. Allow it for this site in your browser settings, then try again.':'Recording didn’t start: '+up(er);
+const hpAsk=()=>openSheet('Headphones on?','<p style="margin:0 0 14px">Record overdubs with headphones for the best results.</p><div class="row"><button class="b pri" type="button" id="hpYes">I’m wearing headphones, record</button><button class="b ghost" type="button" id="hpNo">Not yet</button></div>');
 async function recStart(){const s=curSong(),v=curV();if(!s||!v||!P.buf||REC.on)return;REC.err=null;
-  if(!REC.hpOk){openSheet('Headphones on?','<p style="margin:0 0 14px">Record overdubs with headphones for the best results.</p><div class="row"><button class="b pri" type="button" id="hpYes">I’m wearing headphones, record</button><button class="b ghost" type="button" id="hpNo">Not yet</button></div>');return}
-  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('This browser can’t record from a microphone');
-    const c=ensureCtx();if(c.state==='suspended')await c.resume();
-    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    if(!REC.mod){await c.audioWorklet.addModule(URL.createObjectURL(new Blob([REC_WORKLET],{type:'text/javascript'})));REC.mod=true}
-    const src=c.createMediaStreamSource(stream),node=new AudioWorkletNode(c,'aq-rec'),mute=c.createGain();mute.gain.value=0;src.connect(node);node.connect(mute);mute.connect(c.destination);
-    const tr=stream.getAudioTracks()[0],inLat=(tr&&tr.getSettings&&tr.getSettings().latency)||.01;
-    Object.assign(REC,{stream,src,node,mute,chunks:[],peak:0,inLat,pitch:PRM.pitch,loop:[P.loopA,P.loopB],path:v.path,id:s.id});
-    node.port.onmessage=e=>{if(!REC.on)return;REC.chunks.push(e.data);let m=0;const d=e.data.d;for(let i=0;i<d.length;i+=4){const a=Math.abs(d[i]);if(a>m)m=a}REC.peak=Math.max(m,REC.peak*.9)};
+  if(!REC.hpOk){hpAsk();return}
+  try{const mic=await micOpen();
+    Object.assign(REC,mic,{chunks:[],peak:0,punch:false,pitch:PRM.pitch,loop:[P.loopA,P.loopB],path:v.path,id:s.id});
     PRM.pitch=0;P.loopA=P.loopB=null;const st=Math.max(0,pos()-2);REC.st=st;REC.on=true;startSrc(st);REC.t0=P.t0;REC.started=Date.now();
     REC.iv=setInterval(()=>{const tt=$('#recT'),mm=$('#recM');if(tt)tt.textContent=mmss((Date.now()-REC.started)/1000);if(mm)mm.style.width=Math.min(100,REC.peak*130)+'%';if(!P.playing&&REC.on)recStop()},100);
     draw(true)}
-  catch(er){REC.on=false;REC.err=er&&er.name==='NotAllowedError'?'The microphone was blocked. Allow it for this site in your browser, then try again.':'Recording didn’t start: '+up(er);draw(true)}}
-async function recStop(){if(!REC.on)return;REC.on=false;clearInterval(REC.iv);const c=P.ctx;
-  try{REC.node.port.onmessage=null;REC.src.disconnect();REC.node.disconnect();REC.mute.disconnect();REC.stream.getTracks().forEach(t=>t.stop())}catch(e){}
-  if(P.playing){P.pos=pos();stopSrc();P.playing=false;drawPlayer()}PRM.pitch=REC.pitch;[P.loopA,P.loopB]=REC.loop;
+  catch(er){REC.on=false;REC.err=micErr(er);draw(true)}}
+async function recStop(){if(!REC.on)return;REC.on=false;clearInterval(REC.iv);const c=P.ctx,punch=REC.punch;micClose();
+  if(!punch){if(P.playing){P.pos=pos();stopSrc();P.playing=false;drawPlayer()}PRM.pitch=REC.pitch}[P.loopA,P.loopB]=REC.loop;
+  if(punch){$$('.tk.rec,.addch').forEach(b=>b.classList.remove('down','punching'));const l=$('.lamp');if(l)l.classList.remove('on')}
   const C=REC.chunks;if(!C.length){REC.err='Nothing was recorded. Check that your mic is connected.';draw(true);return}
   const n=C.reduce((a,x)=>a+x.d.length,0),d=new Float32Array(n);let o=0;C.forEach(x=>{d.set(x.d,o);o+=x.d.length});
   const outLat=c.outputLatency||c.baseLatency||.01,st=REC.st+(C[0].t-REC.t0)-(outLat+REC.inLat);
@@ -1577,9 +1585,28 @@ async function recStop(){if(!REC.on)return;REC.on=false;clearInterval(REC.iv);co
     await flushSong(s.id);const path=await rpc('aq_audio_begin',{p_token:token(),p_song:s.id,p_bytes:blob.size});await putFile(path,blob,()=>{});const r=await rpc('aq_audio_finish',{p_token:token(),p_path:path});audioUsed=+r.used||audioUsed;
     const ab=c.createBuffer(1,n,c.sampleRate);ab.copyToChannel(d,0);DUBBUF[path]=ab;
     v.dubs=dubsOf(v).concat([{id:uid(),name:'Track '+(dubsOf(v).length+1),path,bytes:blob.size,dur:Math.round(n/c.sampleRate*10)/10,st:Math.round(st*1000)/1000,nudge:0,v:0,pan:0,m:0,s:0,at:Date.now()}]);
-    saveSong(s.id,0);REC.busy=false;toast('Take saved');if(P.id===s.id)seekTo(REC.st)}
+    saveSong(s.id,0);REC.busy=false;toast(punch?'Punch-in saved':'Take saved');if(P.id===s.id){if(punch){if(P.playing)startSrc(pos())}else seekTo(REC.st)}}
   catch(er){REC.busy=false;REC.err='The take didn’t save: '+up(er)}
   draw(true)}
+
+/* punch-in: hold ● to record right where the song is, let go to stop; the song keeps playing */
+async function punchIn(){const s=curSong(),v=curV();if(!s||!v||!P.buf||REC.on||REC.opening)return;REC.err=null;
+  if(!REC.hpOk){hpAsk();return}
+  if(PRM.pitch){toast('Set Pitch back to 0% to punch in');return}
+  REC.opening=true;let mic;try{mic=await micOpen()}catch(er){REC.opening=false;REC.err=micErr(er);draw(true);return}
+  REC.opening=false;if(!REC.held){micSession(false);try{mic.stream.getTracks().forEach(t=>t.stop());mic.src.disconnect()}catch(e){}return}
+  Object.assign(REC,mic,{chunks:[],peak:0,punch:true,pitch:PRM.pitch,loop:[P.loopA,P.loopB],path:v.path,id:s.id});
+  if(!P.playing){P.loopA=P.loopB=null;startSrc(pos())}else if(P.loopA!=null){P.loopA=P.loopB=null;startSrc(pos())}
+  REC.st=P.pos;REC.t0=P.t0;REC.on=true;REC.started=Date.now();
+  $$('.tk.rec,.addch').forEach(b=>b.classList.add('down','punching'));const l=$('.lamp');if(l)l.classList.add('on');
+  REC.iv=setInterval(()=>{const tt=$('#recT'),mm=$('#recM');if(tt)tt.textContent=mmss((Date.now()-REC.started)/1000);if(!P.playing&&REC.on)recStop()},100)}
+{const holdSel='.tk.rec,[data-recbtn],#recGo';let H=null;
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(holdSel);if(!b||b.disabled||REC.on||REC.busy||(e.button&&e.button!==0))return;
+   REC.held=true;H={b,punch:false};if(P.playing){H.punch=true;punchIn()}else H.t=setTimeout(()=>{if(H&&REC.held){H.punch=true;punchIn()}},350)},true);
+ const up2=()=>{if(!H)return;const h=H;H=null;REC.held=false;clearTimeout(h.t);if(h.punch){REC.skipClick=true;setTimeout(()=>REC.skipClick=false,400);if(REC.on&&REC.punch)recStop()}};
+ document.addEventListener('pointerup',up2,true);document.addEventListener('pointercancel',up2,true);
+ document.addEventListener('click',e=>{if(REC.skipClick&&e.target.closest&&e.target.closest(holdSel)){e.stopImmediatePropagation();e.preventDefault();REC.skipClick=false}},true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(holdSel))e.preventDefault()},true)}
 
 /* ---------- chords over the words: s.chd holds each chord and the letter it sits on, s.chx the ones made ahead ---------- */
 const CHRE=/^[A-G](?:#|b|♯|♭)?(?:maj|min|dim|aug|sus|add|no|m|M|\+|°|ø|Δ|\d|[#b](?=\d)|\([#b\d,a-z]*\))*(?:\/[A-G](?:#|b|♯|♭)?)?$/;
@@ -1826,7 +1853,7 @@ function vDeck(V){
   const st=v.stems,live=stemsLive(),M=st?mixOf(s):null,D=dubsOf(v),B=baseOf(v),solo=D.some(d=>d.s)||B.s,soloSt=M&&STEMS.some(([k])=>M[k].s),lp=P.loopA!=null;
   h+='<section class="deck" aria-label="Cassette deck"><div class="dtop"><div class="cwrap">'+cassetteSVG(s,v)+'</div>'+
    '<div class="dside"><div class="dhead"><div class="ctr" id="ctr" aria-live="off">0:00</div><div class="lamp'+(REC.on?' on':'')+'" title="Recording"></div><div class="vus">'+vuSVG('l')+vuSVG('r')+'</div></div>'+
-    '<div class="keys2" role="group" aria-label="Transport"><button type="button" class="tk rec'+(REC.on?' down':'')+'" id="'+(REC.on?'recStop':'recGo')+'" aria-label="'+(REC.on?'Stop recording':'Record a new track')+'"'+(mine&&P.buf?'':' disabled')+'>●</button><button type="button" class="tk" id="tkRew" aria-label="Start over or previous song" title="Start over or previous song">◀◀</button><button type="button" class="tk'+(P.playing?' down':'')+'" id="tkPlay" aria-label="'+(P.playing?'Pause':'Play')+'">'+(P.playing?'❚❚':'▶')+'</button><button type="button" class="tk" id="tkStop" aria-label="Stop and rewind">■</button><button type="button" class="tk" id="tkFf" aria-label="Next song" title="Next song">▶▶</button></div>'+
+    '<div class="keys2" role="group" aria-label="Transport"><button type="button" class="tk rec'+(REC.on?' down':'')+'" id="'+(REC.on?'recStop':'recGo')+'" title="Tap to record from 2 seconds before the playhead. Hold to punch in while the song plays." aria-label="'+(REC.on?'Stop recording':'Record a new track')+'"'+(mine&&P.buf?'':' disabled')+'>●</button><button type="button" class="tk" id="tkRew" aria-label="Start over or previous song" title="Start over or previous song">◀◀</button><button type="button" class="tk'+(P.playing?' down':'')+'" id="tkPlay" aria-label="'+(P.playing?'Pause':'Play')+'">'+(P.playing?'❚❚':'▶')+'</button><button type="button" class="tk" id="tkStop" aria-label="Stop and rewind">■</button><button type="button" class="tk" id="tkFf" aria-label="Next song" title="Next song">▶▶</button></div>'+
     '<div class="tseek" id="tSeek" role="slider" tabindex="0" aria-label="Tape position"><i id="tSeekF"></i>'+(lp&&P.loopB!=null&&P.buf?'<b style="left:'+(P.loopA/P.buf.duration*100)+'%;width:'+((P.loopB-P.loopA)/P.buf.duration*100)+'%"></b>':'')+'</div>'+
     '<div class="row" style="gap:6px"><button class="b sm dk" type="button" id="dA">Loop A</button><button class="b sm dk" type="button" id="dB">Loop B</button><button class="b sm dk" type="button" id="dLoopX"'+(lp?'':' disabled')+'>Clear</button><button class="b sm dk" type="button" id="dTrim" aria-expanded="'+!!(QT&&QT.path===v.path)+'" aria-pressed="'+!!(QT&&QT.path===v.path)+'"'+(mine&&P.buf&&!REC.on?'':' disabled')+'>Trim song</button><span class="dsm" id="dLoopR">'+(lp?mmss(P.loopA)+(P.loopB!=null?' – '+mmss(P.loopB):' – …'):'')+'</span></div>'+
    '</div></div>';
@@ -1843,7 +1870,7 @@ function vDeck(V){
   const fd=dfxOpen&&D.find(d=>d.id===dfxOpen),ff=fd?(fd.fx||{}):null;
   h+=(QT&&QT.path===v.path&&P.buf&&!REC.on?'<div class="dfx" id="labTrim" role="group" aria-label="Trim the song"><div class="mhead"><b>Trim the song</b><span class="dsm">Saves a new version. v'+(v.v||1)+' stays as it is'+(D.length?', and your recorded parts come along':'')+'.</span><button type="button" class="b ghost sm" data-tq="silence" style="margin-left:auto">Find the silence</button></div>'+trimHTML('song',QT.o)+trimBtns+'<p class="err ok" id="trimMsg" aria-live="polite"></p></div>':'')+'<div class="chs">'+chs+'</div>'+(fd?'<div class="dfx" role="group" aria-label="Effects for '+esc(fd.name)+'"><div class="mhead"><b>'+esc(fd.name)+'</b><span class="dsm">Changes only this track. The song and stems stay as they are.</span><button class="b ghost sm dk" type="button" data-dfxr="'+esc(fd.id)+'" style="margin-left:auto">Clear effects</button><button class="b ghost ib sm dk" type="button" data-dfx="'+esc(fd.id)+'" aria-label="Close effects">'+IC.x+'</button></div><div class="mknobs">'+
      [['comp','Comp',0,100,(+ff.comp||0)+'%'],['lo','Low',-12,12,(ff.lo>0?'+':'')+(+ff.lo||0)+' dB'],['hi','High',-12,12,(ff.hi>0?'+':'')+(+ff.hi||0)+' dB'],['echo','Echo',0,100,(+ff.echo||0)+'%'],['space','Room',0,100,(+ff.space||0)+'%']].map(([k,n,a,b2,tx])=>knob('dfx:'+fd.id+':'+k,n,+ff[k]||0,a,b2,tx)).join('')+'</div><h3 style="margin:14px 0 8px">Trim</h3>'+dubTrim(fd)+'</div>':'')+(REC.busy?'<p class="dsm">'+esc(REC.busy)+'</p>':'')+(REC.err?'<p class="err">'+esc(REC.err)+'</p>':'')+
-   '<div class="hpnote" role="note">🎧 Record overdubs with headphones for the best results.</div>'+
+   '<div class="hpnote" role="note">🎧 Record overdubs with headphones for the best results. Tap ● to record from just before the playhead, or hold ● while the song plays to punch in, and let go to stop.</div>'+
    '<div class="kits">'+speedKit()+eqKit()+tapeKit()+'</div>'+
    '<div class="mastering" role="group" aria-label="Mastering"><div class="mhead"><b>Mastering</b><label class="sw dk2"><input type="checkbox" data-klim="1"'+(PRM.lim!==0?' checked':'')+'> Limiter</label><span class="clipl" id="clipL" title="Lights up if it clips">CLIP</span></div>'+
     metersHTML()+'<div class="mbody"><div class="mmeter" aria-hidden="true"><div class="mrow"><span>Peak</span><span class="mbar"><i id="mLv"></i></span><b id="mLvT">–∞</b></div><div class="mrow"><span>Limiting</span><span class="mbar gr"><i id="mGr"></i></span><b id="mGrT">0 dB</b></div></div>'+
