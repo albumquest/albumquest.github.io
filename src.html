@@ -430,6 +430,7 @@ div.pstrip{cursor:default;padding:6px 8px 6px 16px;gap:8px}.psgo{flex:1;min-widt
 #tour .tpl{gap:0}
 }
 .tk.rec,[data-recbtn]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.tk.rec.punching{background:#ffdcd6!important;box-shadow:0 0 0 3px #e0352b55!important}
+.recsp{font-size:11px;font-weight:600;color:var(--accTx)}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -1380,7 +1381,7 @@ function drawSnd(){const box=$('#sndIn');if(!box||$('#snd').hidden)return;const 
 }
 const sndMsg=(m,k)=>{const el=$('#sMsg');if(el){el.className='err'+(k==='bad'?'':' ok');el.textContent=m}};
 let svsT=null;
-function liveRate(){if(P.playing){clearTimeout(svsT);svsT=setTimeout(()=>startSrc(pos()),60)}drawPlayer()}
+function liveRate(){if(REC.on){PRM.pitch=Math.round(((REC.rate||1)-1)*1000)/10;toast('Pitch is locked while you record, like tape');drawSnd();drawPlayer();return}if(P.playing){clearTimeout(svsT);svsT=setTimeout(()=>startSrc(pos()),60)}drawPlayer()}
 document.addEventListener('change',e=>{if(e.target.id==='sOn'){const s=curSong();mixOf(s).on=e.target.checked;if(ownS(s.id))saveSong(s.id,0);stemsSet(e.target.checked)}});
 document.addEventListener('click',async e=>{const t=e.target.closest('#snd button');if(!t)return;const s=curSong();
   if(t.dataset.stab){sndTab=t.dataset.stab;drawSnd();const v=curV();if(sndTab==='stems'&&s&&ownS(s.id)&&v&&v.stems&&P.buf&&!stemsLive()&&(!s.mix||s.mix.on!==false))stemsSet(true)}
@@ -1511,9 +1512,9 @@ function setDubChain(L,d,c,solo,now){const f=d.fx||{},t=c.currentTime,sv=(prm,v)
   sv(L.g.gain,d.m||(solo&&!d.s)?0:dbG(d.v||0));sv(L.lo.gain,+f.lo||0);sv(L.hi.gain,+f.hi||0);sv(L.cp.threshold,-a*.36);sv(L.cp.ratio,1+a*.07);if(L.pn.pan)sv(L.pn.pan,d.pan||0);sv(L.es.gain,(+f.echo||0)/100*.75);sv(L.rs.gain,(+f.space||0)/100)}
 function layerSrcs(c,at,t0,lp,mk){const {v,D}=labActive();if(!v||!D.length)return [];P.layer=P.layer||{};const out=[];
   D.forEach(d=>{const b=dubBuf(d);if(!b)return;let L=P.layer[d.id];if(!L)L=P.layer[d.id]=mkDubChain(c,P.ch.hp);
-    const st=d.st+(d.nudge||0)/1000,off=at-st;if(off>=b.duration)return;const x=mk(b,L.g);
-    if(lp&&P.loopA>=st){x.loop=true;x.loopStart=P.loopA-st;x.loopEnd=Math.max(x.loopStart+.05,Math.min(b.duration,P.loopB-st))}else{x.loop=false}
-    if(off<0)x.start(t0+(-off)/tRate(),0);else x.start(t0,off);out.push(x)});return out}
+    /* like tape: a take recorded with the pitch at rate dr covers dr seconds of song per second of audio */const dr=+d.rate||1,st=d.st+(d.nudge||0)/1000,off=at-st;if(off>=b.duration*dr)return;const x=mk(b,L.g);x.playbackRate.value=tRate()/dr;
+    if(lp&&P.loopA>=st){x.loop=true;x.loopStart=(P.loopA-st)/dr;x.loopEnd=Math.max(x.loopStart+.05,Math.min(b.duration,(P.loopB-st)/dr))}else{x.loop=false}
+    if(off<0)x.start(t0+(-off)/tRate(),0);else x.start(t0,off/dr);out.push(x)});return out}
 function labGains(){if(!P.ctx)return;const {v,D,solo}=labActive();const t=P.ctx.currentTime;
   if(P.baseG){const b=v?baseOf(v):{v:0,m:0,s:0};P.baseG.gain.setTargetAtTime(b.m||(solo&&!b.s)?0:dbG(b.v),t,.02)}
   D.forEach(d=>{const L=P.layer&&P.layer[d.id];if(L)setDubChain(L,d,P.ctx,solo)})}
@@ -1568,7 +1569,7 @@ async function recStart(){const s=curSong(),v=curV();if(!s||!v||!P.buf||REC.on)r
   if(!REC.hpOk){hpAsk();return}
   try{const mic=await micOpen();
     Object.assign(REC,mic,{chunks:[],peak:0,punch:false,pitch:PRM.pitch,loop:[P.loopA,P.loopB],path:v.path,id:s.id});
-    PRM.pitch=0;P.loopA=P.loopB=null;const st=Math.max(0,pos()-2);REC.st=st;REC.on=true;startSrc(st);REC.t0=P.t0;REC.started=Date.now();
+    REC.rate=tRate();P.loopA=P.loopB=null;const st=Math.max(0,pos()-2);REC.st=st;REC.on=true;startSrc(st);REC.t0=P.t0;REC.started=Date.now();
     REC.iv=setInterval(()=>{const tt=$('#recT'),mm=$('#recM');if(tt)tt.textContent=mmss((Date.now()-REC.started)/1000);if(mm)mm.style.width=Math.min(100,REC.peak*130)+'%';if(!P.playing&&REC.on)recStop()},100);
     draw(true)}
   catch(er){REC.on=false;REC.err=micErr(er);draw(true)}}
@@ -1577,14 +1578,14 @@ async function recStop(){if(!REC.on)return;REC.on=false;clearInterval(REC.iv);co
   if(punch){$$('.tk.rec,.addch').forEach(b=>b.classList.remove('down','punching'));const l=$('.lamp');if(l)l.classList.remove('on')}
   const C=REC.chunks;if(!C.length){REC.err='Nothing was recorded. Check that your mic is connected.';draw(true);return}
   const n=C.reduce((a,x)=>a+x.d.length,0),d=new Float32Array(n);let o=0;C.forEach(x=>{d.set(x.d,o);o+=x.d.length});
-  const outLat=c.outputLatency||c.baseLatency||.01,st=REC.st+(C[0].t-REC.t0)-(outLat+REC.inLat);
+  const outLat=c.outputLatency||c.baseLatency||.01,rr=REC.rate||1,st=REC.st+((C[0].t-REC.t0)-(outLat+REC.inLat))*rr;
   const s=ownS(REC.id),v=s&&(s.audio||[]).find(x=>x.path===REC.path);if(!v)return;
   REC.busy='Saving the take...';draw(true);
   try{const pcm=new Int32Array(n);for(let i=0;i<n;i++)pcm[i]=Math.round(Math.max(-1,Math.min(1,d[i]))*32767);
     const blob=await encodeFlac({sr:c.sampleRate,ch:1,bps:16,pcm,frames:n},()=>{});
     await flushSong(s.id);const path=await rpc('aq_audio_begin',{p_token:token(),p_song:s.id,p_bytes:blob.size});await putFile(path,blob,()=>{});const r=await rpc('aq_audio_finish',{p_token:token(),p_path:path});audioUsed=+r.used||audioUsed;
     const ab=c.createBuffer(1,n,c.sampleRate);ab.copyToChannel(d,0);DUBBUF[path]=ab;
-    v.dubs=dubsOf(v).concat([{id:uid(),name:'Track '+(dubsOf(v).length+1),path,bytes:blob.size,dur:Math.round(n/c.sampleRate*10)/10,st:Math.round(st*1000)/1000,nudge:0,v:0,pan:0,m:0,s:0,at:Date.now()}]);
+    v.dubs=dubsOf(v).concat([{id:uid(),name:'Track '+(dubsOf(v).length+1),path,bytes:blob.size,dur:Math.round(n/c.sampleRate*10)/10,st:Math.round(st*1000)/1000,...(Math.abs(rr-1)>1e-4?{rate:Math.round(rr*10000)/10000}:{}),nudge:0,v:0,pan:0,m:0,s:0,at:Date.now()}]);
     saveSong(s.id,0);REC.busy=false;toast(punch?'Punch-in saved':'Take saved');if(P.id===s.id){if(punch){if(P.playing)startSrc(pos())}else seekTo(REC.st)}}
   catch(er){REC.busy=false;REC.err='The take didn’t save: '+up(er)}
   draw(true)}
@@ -1592,12 +1593,11 @@ async function recStop(){if(!REC.on)return;REC.on=false;clearInterval(REC.iv);co
 /* punch-in: hold ● to record right where the song is, let go to stop; the song keeps playing */
 async function punchIn(){const s=curSong(),v=curV();if(!s||!v||!P.buf||REC.on||REC.opening)return;REC.err=null;
   if(!REC.hpOk){hpAsk();return}
-  if(PRM.pitch){toast('Set Pitch back to 0% to punch in');return}
   REC.opening=true;let mic;try{mic=await micOpen()}catch(er){REC.opening=false;REC.err=micErr(er);draw(true);return}
   REC.opening=false;if(!REC.held){micSession(false);try{mic.stream.getTracks().forEach(t=>t.stop());mic.src.disconnect()}catch(e){}return}
   Object.assign(REC,mic,{chunks:[],peak:0,punch:true,pitch:PRM.pitch,loop:[P.loopA,P.loopB],path:v.path,id:s.id});
   if(!P.playing){P.loopA=P.loopB=null;startSrc(pos())}else if(P.loopA!=null){P.loopA=P.loopB=null;startSrc(pos())}
-  REC.st=P.pos;REC.t0=P.t0;REC.on=true;REC.started=Date.now();
+  REC.rate=tRate();REC.st=P.pos;REC.t0=P.t0;REC.on=true;REC.started=Date.now();
   $$('.tk.rec,.addch').forEach(b=>b.classList.add('down','punching'));const l=$('.lamp');if(l)l.classList.add('on');
   REC.iv=setInterval(()=>{const tt=$('#recT'),mm=$('#recM');if(tt)tt.textContent=mmss((Date.now()-REC.started)/1000);if(!P.playing&&REC.on)recStop()},100)}
 {const holdSel='.tk.rec,[data-recbtn],#recGo';let H=null;
@@ -1865,12 +1865,12 @@ function vDeck(V){
   chs+=D.map((d,i)=>{const off=d.m||(solo&&!d.s);return chStrip({name:'<input class="chin" value="'+esc(d.name)+'" data-dn="'+esc(d.id)+'" maxlength="30" aria-label="Track name">',label:d.name,v:d.v||0,off,fa:'data-lv2="'+esc(d.id)+'"',
     pan:knob('pan:'+d.id,'Pan',d.pan||0,-1,1,(d.pan||0)===0?'C':(d.pan<0?'L':'R')+Math.round(Math.abs(d.pan)*100)),
     ms:'<button type="button" class="m" data-lm="'+esc(d.id)+'" aria-pressed="'+!!d.m+'" aria-label="Mute '+esc(d.name)+'">M</button><button type="button" class="s" data-ls="'+esc(d.id)+'" aria-pressed="'+!!d.s+'" aria-label="Solo '+esc(d.name)+'">S</button>',
-    extra:'<label class="nud"><small>Nudge <b id="lnv_'+esc(d.id)+'">'+fmtNudge(d.nudge||0)+'</b></small><input type="range" min="-250" max="250" step="5" value="'+(d.nudge||0)+'" data-lnud="'+esc(d.id)+'" aria-label="'+esc(d.name)+' timing nudge"></label><span class="row" style="gap:4px;justify-content:center"><button class="b sm dk fxb'+(dubFxOn(d)?' on':'')+'" type="button" data-dfx="'+esc(d.id)+'" aria-pressed="'+(dfxOpen===d.id)+'" aria-label="Edit '+esc(d.name)+': effects and trim">Edit</button><button class="b ghost ib sm dk" type="button" data-ldel="'+esc(d.id)+'" aria-label="Delete '+esc(d.name)+'">'+IC.trash+'</button></span>'})}).join('');
+    extra:(d.rate?'<small class="recsp" title="Recorded with the pitch at this speed, so it stays locked to the tape at any pitch">Recorded at '+((d.rate-1)*100>0?'+':'')+Math.round((d.rate-1)*1000)/10+'%</small>':'')+'<label class="nud"><small>Nudge <b id="lnv_'+esc(d.id)+'">'+fmtNudge(d.nudge||0)+'</b></small><input type="range" min="-250" max="250" step="5" value="'+(d.nudge||0)+'" data-lnud="'+esc(d.id)+'" aria-label="'+esc(d.name)+' timing nudge"></label><span class="row" style="gap:4px;justify-content:center"><button class="b sm dk fxb'+(dubFxOn(d)?' on':'')+'" type="button" data-dfx="'+esc(d.id)+'" aria-pressed="'+(dfxOpen===d.id)+'" aria-label="Edit '+esc(d.name)+': effects and trim">Edit</button><button class="b ghost ib sm dk" type="button" data-ldel="'+esc(d.id)+'" aria-label="Delete '+esc(d.name)+'">'+IC.trash+'</button></span>'})}).join('');
   chs+='<button type="button" class="ch addch" data-recbtn="'+(REC.on?'stop':'go')+'"'+(mine&&P.buf?'':' disabled')+'><span class="plus">'+(REC.on?'■':'+')+'</span><b>'+(REC.on?'Stop':'Track')+'</b><small>'+(REC.on?'<span id="recT">0:00</span>':'Record over it')+'</small>'+(REC.on?'<span class="meter"><i id="recM"></i></span>':'')+'</button>';
   const fd=dfxOpen&&D.find(d=>d.id===dfxOpen),ff=fd?(fd.fx||{}):null;
   h+=(QT&&QT.path===v.path&&P.buf&&!REC.on?'<div class="dfx" id="labTrim" role="group" aria-label="Trim the song"><div class="mhead"><b>Trim the song</b><span class="dsm">Saves a new version. v'+(v.v||1)+' stays as it is'+(D.length?', and your recorded parts come along':'')+'.</span><button type="button" class="b ghost sm" data-tq="silence" style="margin-left:auto">Find the silence</button></div>'+trimHTML('song',QT.o)+trimBtns+'<p class="err ok" id="trimMsg" aria-live="polite"></p></div>':'')+'<div class="chs">'+chs+'</div>'+(fd?'<div class="dfx" role="group" aria-label="Effects for '+esc(fd.name)+'"><div class="mhead"><b>'+esc(fd.name)+'</b><span class="dsm">Changes only this track. The song and stems stay as they are.</span><button class="b ghost sm dk" type="button" data-dfxr="'+esc(fd.id)+'" style="margin-left:auto">Clear effects</button><button class="b ghost ib sm dk" type="button" data-dfx="'+esc(fd.id)+'" aria-label="Close effects">'+IC.x+'</button></div><div class="mknobs">'+
      [['comp','Comp',0,100,(+ff.comp||0)+'%'],['lo','Low',-12,12,(ff.lo>0?'+':'')+(+ff.lo||0)+' dB'],['hi','High',-12,12,(ff.hi>0?'+':'')+(+ff.hi||0)+' dB'],['echo','Echo',0,100,(+ff.echo||0)+'%'],['space','Room',0,100,(+ff.space||0)+'%']].map(([k,n,a,b2,tx])=>knob('dfx:'+fd.id+':'+k,n,+ff[k]||0,a,b2,tx)).join('')+'</div><h3 style="margin:14px 0 8px">Trim</h3>'+dubTrim(fd)+'</div>':'')+(REC.busy?'<p class="dsm">'+esc(REC.busy)+'</p>':'')+(REC.err?'<p class="err">'+esc(REC.err)+'</p>':'')+
-   '<div class="hpnote" role="note">🎧 Record overdubs with headphones for the best results. Tap ● to record from just before the playhead, or hold ● while the song plays to punch in, and let go to stop.</div>'+
+   '<div class="hpnote" role="note">🎧 Record overdubs with headphones for the best results. Tap ● to record from just before the playhead, or hold ● while the song plays to punch in, and let go to stop. Like tape, you can record with the Pitch knob turned: record slow and your part plays back higher at normal speed.</div>'+
    '<div class="kits">'+speedKit()+eqKit()+tapeKit()+'</div>'+
    '<div class="mastering" role="group" aria-label="Mastering"><div class="mhead"><b>Mastering</b><label class="sw dk2"><input type="checkbox" data-klim="1"'+(PRM.lim!==0?' checked':'')+'> Limiter</label><span class="clipl" id="clipL" title="Lights up if it clips">CLIP</span></div>'+
     metersHTML()+'<div class="mbody"><div class="mmeter" aria-hidden="true"><div class="mrow"><span>Peak</span><span class="mbar"><i id="mLv"></i></span><b id="mLvT">–∞</b></div><div class="mrow"><span>Limiting</span><span class="mbar gr"><i id="mGr"></i></span><b id="mGrT">0 dB</b></div></div>'+
@@ -1896,7 +1896,7 @@ function meterDraw(){vuDraw();const lv=$('#mLv');if(!lv||!P.an)return;P.an.getFl
 /* knobs: drag up/down, arrow keys, double-click resets */
 let dfxOpen=null;
 function knobSet(id,v){const s=curSong();if(id.startsWith('dfx:')){const [,did,k]=id.split(':'),d=dubFind(did);if(!d)return;d.fx=d.fx||{};d.fx[k]=k==='lo'||k==='hi'?Math.round(v*2)/2:Math.round(v);labGains();if(s&&ownS(s.id))saveSong(s.id,1200);const b=document.querySelector('[data-dfx="'+CSS.escape(did)+'"].fxb');if(b)b.classList.toggle('on',dubFxOn(d));return k==='lo'||k==='hi'?(d.fx[k]>0?'+':'')+d.fx[k]+' dB':d.fx[k]+'%'}if(id.startsWith('pan:')){const d=dubFind(id.slice(4));if(!d)return;d.pan=Math.round(v*20)/20;labGains();if(s&&ownS(s.id))saveSong(s.id,1200);return (d.pan===0?'C':(d.pan<0?'L':'R')+Math.round(Math.abs(d.pan)*100))}
-  if(id==='pitch'){const was=PRM.pitch;PRM.pitch=Math.round(v*2)/2;if(PRM.pitch!==was)liveRate();return knobTxt('pitch')}
+  if(id==='pitch'){if(REC.on){toast('Pitch is locked while you record, like tape');return knobTxt('pitch')}const was=PRM.pitch;PRM.pitch=Math.round(v*2)/2;if(PRM.pitch!==was)liveRate();return knobTxt('pitch')}
   if(id==='lo'||id==='mid'||id==='hi')PRM.eqm='knob';const sp=PRM_SPEC[id];PRM[id]=sp.step?Math.round(v/sp.step)*sp.step:Math.round(v);applyLive();drawPlayer();return knobTxt(id)}
 function knobPaint(el,v){const mn=+el.dataset.min,mx=+el.dataset.max,f=Math.max(0,Math.min(1,(v-mn)/(mx-mn)));el.querySelector('.kc').style.setProperty('--a',(-135+f*270)+'deg');const tx=knobSet(el.dataset.kn,v);if(tx!=null){el.querySelector('small').textContent=tx;el.setAttribute('aria-valuetext',tx)}el.setAttribute('aria-valuenow',v);el.dataset.v=v}
 function knobVal(el){const id=el.dataset.kn;if(el.dataset.v!=null)return +el.dataset.v;if(id.startsWith('dfx:')){const [,did,k]=id.split(':'),d=dubFind(did);return d&&d.fx?+d.fx[k]||0:0}if(id.startsWith('pan:')){const d=dubFind(id.slice(4));return d?d.pan||0:0}return +PRM[id]||0}
@@ -1945,11 +1945,11 @@ async function bounceNow(sayTo){const s=ownS(P.id);if(!s||!P.buf)return;const sa
     const T=len/sr,dur=(a1-a0)/r;if(LABE.fin>0){fade.gain.setValueAtTime(0,0);fade.gain.linearRampToValueAtTime(1,Math.min(LABE.fin,dur))}
     if(LABE.fout>0){const e=trim?T:Math.min(T,dur+.05);fade.gain.setValueAtTime(1,Math.max(LABE.fin,e-LABE.fout));fade.gain.linearRampToValueAtTime(0,e)}
     const baseG=oc.createGain();baseG.gain.value=B.m||(solo&&!B.s)?0:dbG(B.v);baseG.connect(N.hp);
-    const feed=(buf,gain,dest,startSong,pan)=>{if(!gain)return;const b=oc.createBufferSource();b.buffer=buf;b.playbackRate.value=r;N.wowG.connect(b.playbackRate);N.fltG.connect(b.playbackRate);const g=oc.createGain();g.gain.value=gain;b.connect(g);
+    const feed=(buf,gain,dest,startSong,pan,dr)=>{if(!gain)return;dr=dr||1;const b=oc.createBufferSource();b.buffer=buf;b.playbackRate.value=r/dr;N.wowG.connect(b.playbackRate);N.fltG.connect(b.playbackRate);const g=oc.createGain();g.gain.value=gain;b.connect(g);
       let out=g;if(pan&&oc.createStereoPanner){const p=oc.createStereoPanner();p.pan.value=pan;g.connect(p);out=p}out.connect(dest);
-      const off=a0-startSong,end=trim?(a1-startSong):buf.duration;if(end<=0||off>=buf.duration)return;if(off<0)b.start(-off/r,0,Math.max(.01,end));else b.start(0,off,Math.max(.01,end-off))};
+      const off=a0-startSong,end=trim?(a1-startSong):buf.duration*dr;if(end<=0||off>=buf.duration*dr)return;if(off<0)b.start(-off/r,0,Math.max(.01,end/dr));else b.start(0,off/dr,Math.max(.01,(end-off)/dr))};
     if(useSt)STEMS.forEach(([k])=>{const m=M[k],on=!m.m&&(!soloSt||m.s);if(on)feed(P.stem.bufs[k],dbG(m.v),baseG,0)});else feed(P.buf,1,baseG,0);
-    D.forEach(d=>{const bf=dubBuf(d);if(!bf||d.m||(solo&&!d.s))return;const L=mkDubChain(oc,N.hp);setDubChain(L,d,oc,solo,true);feed(bf,1,L.g,d.st+(d.nudge||0)/1000,0)});
+    D.forEach(d=>{const bf=dubBuf(d);if(!bf||d.m||(solo&&!d.s))return;const L=mkDubChain(oc,N.hp);setDubChain(L,d,oc,solo,true);feed(bf,1,L.g,d.st+(d.nudge||0)/1000,0,+d.rate||1)});
     const out=await oc.startRendering(),blob=wav24(out),liveD=D.filter(d=>!(d.m||(solo&&!d.s))),
       bits=[...fxSummary(PRM),...(useSt?mixSummary(M).concat(mixSummary(M).length?[]:['stem mix']):[]),...(liveD.length?[liveD.length+' overdub'+(liveD.length>1?'s':'')]:[]),...(trim?['trimmed '+mmss(a0)+'–'+mmss(a1)]:[]),...(LABE.fin?['fade in']:[]),...(LABE.fout?['fade out']:[])],
       name=s.title+' (bounce of v'+((parent&&parent.v)||1)+(bits.length?', '+bits.join(', '):'')+').wav';

@@ -144,7 +144,7 @@ const queueList=()=>{if(SHV)return SHV.order.map(id=>SHV.songs[id]);if(P.id&&SHE
 function next(d,auto){const L=queueList(),i=L.findIndex(s=>s.id===P.id);
   if(!auto&&d<0&&P.buf&&pos()>3){seekTo(0);return}
   const n=L[i+d]||(!auto&&L.length>1?L[d>0?0:L.length-1]:null);if(n)load(n.id,true);else{P.pos=0;drawPlayer();msMeta()}}
-function setRate(pct){PRM.pitch=Math.max(-12,Math.min(12,Math.round(pct*2)/2));if(P.playing){const t=pos();startSrc(t)}drawPlayer()}
+function setRate(pct){if(typeof REC!=='undefined'&&REC.on){toast('Pitch is locked while you record, like tape');return}PRM.pitch=Math.max(-12,Math.min(12,Math.round(pct*2)/2));if(P.playing){const t=pos();startSrc(t)}drawPlayer()}
 const packPeaks=pk=>{const n=120,o=[];for(let i=0;i<n;i++){let m=0;const a=Math.floor(i*pk.length/n),e=Math.floor((i+1)*pk.length/n);for(let j=a;j<e;j++)m=Math.max(m,pk[j]);o.push(Math.min(35,Math.round(Math.sqrt(m)*35)))}return o.map(v=>String.fromCharCode(48+v)).join('')};
 const unpackPeaks=s=>[...String(s||'')].map(c=>Math.max(0,c.charCodeAt(0)-48)/35);
 function peaks(b){const n=900,d0=b.getChannelData(0),d1=b.numberOfChannels>1?b.getChannelData(1):d0,step=Math.max(1,Math.floor(b.length/n)),o=new Float32Array(n);
