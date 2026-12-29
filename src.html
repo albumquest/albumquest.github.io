@@ -597,6 +597,27 @@ div.pstrip{cursor:default;padding:6px 8px 6px 16px;gap:8px}.psgo{flex:1;min-widt
 }
 body.shv #player{left:0}
 @media (prefers-reduced-motion:reduce){#side{transition:none}}
+
+/* in-between widths (phones sideways, small tablets): keep the three player columns from overlapping */
+@media (min-width:761px) and (max-width:1100px){#player{grid-template-columns:minmax(110px,220px) minmax(150px,1fr) auto;gap:12px;padding-left:14px;padding-right:14px}#pTr .hideS{display:none}#pVol input{width:64px}#pChips{display:none}#pSeekRow{grid-template-columns:34px minmax(0,1fr) 34px;gap:6px}}
+/* phone mini player: everything fits on one screen width, nothing scrolls */
+@media (max-width:760px){
+  #player{left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-items:center;gap:4px 6px;padding:8px 10px calc(6px + var(--sab));max-width:100vw;overflow:hidden}
+  #pLeft{grid-column:1;grid-row:1;min-width:0;gap:10px}
+  #pArt{width:42px;height:42px;flex:none}#pArt img,#pArt>*{width:42px;height:42px}
+  #pName{min-width:0;overflow:hidden}#pName b,#pName small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #pMid{display:contents}
+  #pTr{grid-column:2;grid-row:1;display:flex;align-items:center;gap:2px}
+  #pTr .hideS{display:none}
+  #pTr .ib{width:38px;height:38px;min-width:38px;padding:0}
+  #pPlay{width:42px;height:42px;min-width:42px;padding:0}
+  #pRight{grid-column:3;grid-row:1;display:flex;gap:0}
+  #pVol,#pChips{display:none!important}
+  #pSnd{width:38px;height:38px;min-width:38px;padding:0}
+  #pSeekRow{grid-column:1/-1;grid-row:2;max-width:none;width:100%;grid-template-columns:34px minmax(0,1fr) 34px;gap:8px}
+  #pTime{display:none}
+}
+@media (max-width:340px){#pPrev,#pNext{display:none}#pArt{display:none}}
 </style>
 </head>
 <body>
