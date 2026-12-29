@@ -1,4 +1,4 @@
-const PRM_DEF={hi:0,midf:1000,mid:0,lo:0,pitch:0,lofi:0,vol:80,warble:0,hiss:0,limit:0,ceil:-1,lim:1,lrel:110,reverse:0,etime:330,erep:35,emix:0,rev:0,tape:'normal',tbyp:0,eqm:'knob',g0:0,g1:0,g2:0,g3:0,g4:0,g5:0,g6:0,g7:0,g8:0,g9:0};
+const PRM_DEF={hi:0,midf:1000,mid:0,lo:0,pitch:0,lofi:0,vol:80,warble:0,hiss:0,limit:0,ceil:-1,lim:1,lrel:110,reverse:0,etime:118,erep:35,emix:0,rev:0,tape:'normal',tbyp:0,eqm:'knob',g0:0,g1:0,g2:0,g3:0,g4:0,g5:0,g6:0,g7:0,g8:0,g9:0};
 const GEQ_F=[31,62,125,250,500,1000,2000,4000,8000,16000];
 /* every song starts flat; ZERO THE CONSOLE puts it back to flat any time */
 const STARTER={...PRM_DEF};

@@ -1,11 +1,11 @@
 # HAQ
 
-Plan your record, keep every version, and hear it on tape.
+Plan your record, keep every version, and mix it with tape emulations and effects.
 
 - **Library**: every song and every version, uploaded as lossless FLAC (WAV, AIFF, MP3, M4A in).
 - **Tracklist**: drag or arrow songs into order and play the record start to finish.
 - **Plan**: pick a release day and nine deadlines count back from it; song stages tick milestones off.
-- **Deck**: varispeed (tape-style speed and pitch), A/B loops, tape types, EQ, echo, reverb and a limiter. Save a song's sound or bounce it as a new version.
+- **Deck**: varispeed (tape-style speed and pitch), A/B loops, tape emulations, EQ, echo, reverb and a limiter. Save a song's sound or bounce it as a new version.
 - **Share**: a private link to the record with downloads and timestamped comments.
 - Several records per account. Keeps playing in the background on phones, with lock-screen controls.
 

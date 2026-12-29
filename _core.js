@@ -93,7 +93,8 @@ async function removeVersion(id,path){
   rpc('aq_audio_used',{p_token:token()}).then(n=>audioUsed=+n||0).catch(()=>{});
 }
 const cleanTitle=n=>String(n||'').replace(/\.[^.]+$/,'').replace(/^\s*\d{1,3}\s*[-_.)]\s*/,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'Untitled';
-const norm=t=>String(t||'').toLowerCase().replace(/\b(v|ver|version|mix|demo|rough|final|master|bounce)\s*\d*\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+/* two titles are the same song if they match apart from capitals, punctuation and a version number at the end (Song, song v2) */
+const norm=t=>String(t||'').normalize('NFKC').toLowerCase().replace(/['’]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/ (v|ver|version) ?\d+$/,'');
 function newSong(title){const id=uid();songs[id]={id,title:String(title||'Untitled').slice(0,80),w:0,l:0,inAlbum:true,order:tracks().length,p:{},tasks:[],notes:{},created:Date.now(),alb:album.id};saveSong(id,0);return id}
 
 /* ---------- the tape deck engine  ---------- */
@@ -119,8 +120,8 @@ function startSrc(at){
   /* overdubs recorded in the Lab play on top, lined up to the song */
   if(typeof layerSrcs==='function')P.srcs.push(...layerSrcs(c,at,t0,lp,mk));if(typeof labGains==='function')labGains();
   P.src=s;P.pos=at;P.t0=t0;P.playing=true;
-  s.onended=()=>{if(P.src!==s)return;P.playing=false;P.pos=0;applyLive();next(1,true)};applyLive();tick();msMeta(true)}
-function songFx(s){const o={...PRM_DEF,...(s&&s.fx||{})};if(!TAPES[o.tape])o.tape='normal';o.reverse=0;return o}
+  s.onended=()=>{if(P.src!==s)return;P.playing=false;P.pos=0;applyLive();next(1,true);playSync()};applyLive();tick();playSync();msMeta(true)}
+function songFx(s){const o={...PRM_DEF,...(s&&s.fx||{})};if(!TAPES[o.tape])o.tape='normal';if(!o.emix&&o.etime===330)o.etime=PRM_DEF.etime;/* 330 was the old default */o.reverse=0;return o}
 async function load(id,autoplay,at,path){
   const s=ownS(id)||(SHV&&SHV.songs[id]),v=s&&(path&&(s.audio||[]).find(x=>x.path===path)||curVer(s));if(!v){toast('NO AUDIO ON THAT SONG YET');return}
   bgPrime();ensureCtx();if(P.ctx.state==='suspended')P.ctx.resume();
@@ -155,9 +156,18 @@ function curSong(){return P.id&&(ownS(P.id)||(SHV&&SHV.songs[P.id]))}
 function ownS(id){return songs[id]||SHELFS[id]}
 /* the album the playing song belongs to, which may not be the one on screen */
 const playAlb=()=>{const s=!SHV&&P.id&&SHELFS[P.id];return s?s.alb||'main':album.id};
+/* every play button on screen gets its state from here, so none can be out of step with the sound */
+const isOn=()=>!!(BG.on?!BG.el.paused:P.playing);
+function playSync(){const on=isOn(),set=(b,me,name)=>{const k=me?1:0;if(b._pl!==k){b._pl=k;b.innerHTML=me?IC.pause:IC.play}b.setAttribute('aria-label',(me?'Pause ':'Play ')+(name||''))};
+  document.body.classList.toggle('playing',on);const pp=$('#pPlay');if(pp){pp.innerHTML=on?IC.pause:IC.play;pp.setAttribute('aria-label',on?'Pause':'Play')}
+  $$('[data-playing]').forEach(b=>{set(b,on&&b.dataset.playing===P.id,b.dataset.title);const r=b.closest('.trow');if(r)r.classList.toggle('now',b.dataset.playing===P.id)});
+  $$('[data-aplay]').forEach(b=>{const me=on&&playAlb()===b.dataset.aplay;set(b,me,b.dataset.title);b.classList.toggle('on',me)});
+  $$('[data-vplay]').forEach(b=>{const [id,p]=b.dataset.vplay.split('|');set(b,on&&P.id===id&&P.path===p,b.dataset.title)});
+  $$('#playRec,#shPlay').forEach(b=>{const me=on&&(!!SHV||!!songs[P.id]),k=me?1:0;if(b._pl!==k){b._pl=k;b.innerHTML=(me?IC.pause:IC.play)+(me?'Pause':'Play')}});
+  const tk=$('#tkPlay');if(tk){tk.textContent=on?'❚❚':'▶';tk.classList.toggle('down',on);tk.setAttribute('aria-label',on?'Pause':'Play')}if(typeof miniHead==='function')miniHead()}
 let lastSec=-1;
 function drawPlayer(fast){
-  const bar=$('#player');const s=curSong();
+  if(!fast)playSync();const bar=$('#player');const s=curSong();
   bar.hidden=!s&&!queueList().length;if(bar.hidden)return;
   const d=P.buf?P.buf.duration:(s&&curVer(s)?curVer(s).dur:0)||0,t=BG.on?BG.el.currentTime:(P.buf?pos():0),f=d?Math.min(1,t/d):0;
   $('#pFill').style.width=(f*100)+'%';$('#pHead').style.left=(f*100)+'%';
@@ -165,14 +175,12 @@ function drawPlayer(fast){
   $('#pTime').textContent=mmss(t)+' / '+mmss(d);$('#pCur').textContent=mmss(t);$('#pDur').textContent=mmss(d);
   const k=$('#pSeek');k.setAttribute('aria-valuemax',Math.round(d));k.setAttribute('aria-valuenow',Math.round(t));k.setAttribute('aria-valuetext',mmss(t)+' of '+mmss(d));
   if(fast)return;
-  const on=BG.on?!BG.el.paused:P.playing;document.body.classList.toggle('playing',!!on);
   const pv=s&&((s.audio||[]).find(x=>x.path===P.path)||curVer(s));$('#pName').innerHTML=s?'<b>'+esc(s.title)+'</b><small>'+(P.loading?'Loading...':(pv?'v'+(pv.v||1)+' · '+esc((SHV?SHV.album.title:playAlbum().title)||''):''))+'</small>':'<b class="mut">Nothing playing</b><small>Press play to hear the record</small>';{const art=SHV?COVER:artOf(playRec2());$('#pArt').innerHTML=art?'<img src="'+art+'" alt="">':''}
-  const pp=$('#pPlay');pp.innerHTML=on?IC.pause:IC.play;pp.setAttribute('aria-label',on?'Pause':'Play');
   {const ch=$('#pChips'),hh=typeof chipsHTML==='function'?chipsHTML():'';if(ch.innerHTML!==hh)ch.innerHTML=hh}if(typeof drawSnd==='function'&&!$('#snd').hidden&&!$('#snd').contains(document.activeElement))drawSnd();
   if(typeof kitSync==='function')kitSync();
   const L=$('#pLoop');if(P.loopA!=null&&P.loopB!=null&&d){L.hidden=false;L.style.left=(P.loopA/d*100)+'%';L.style.width=((P.loopB-P.loopA)/d*100)+'%'}else L.hidden=true;
   
-  $$('[data-playing]').forEach(b=>{const me=b.dataset.playing===P.id&&on;b.innerHTML=me?IC.pause:IC.play;b.closest('.trow')&&b.closest('.trow').classList.toggle('now',b.dataset.playing===P.id);b.setAttribute('aria-label',(me?'Pause ':'Play ')+(b.dataset.title||''))});
+
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('#pPlay'))toggle();else if(e.target.closest('#pPrev'))next(-1);else if(e.target.closest('#pNext'))next(1);;
@@ -191,7 +199,7 @@ function bgEl(){if(BG.el)return BG.el;const a=BG.el=document.createElement('audi
   a.addEventListener('ended',()=>{const n=BG.on;if(!n)return;const L=queueList(),i=L.findIndex(s=>s.id===n.id),nx=L[i+1];
     if(nx&&curVer(nx)){const v=curVer(nx);BG.on={id:nx.id,path:v.path,rate:1+((nx.fx&&nx.fx.pitch)||0)/100};P.id=nx.id;P.path=v.path;P.buf=null;P.pos=0;a.src=audioURL(v.path);a.addEventListener('loadedmetadata',()=>{a.playbackRate=BG.on?BG.on.rate:1},{once:true});a.play().catch(()=>{});msMeta(true)}
     else{BG.on=null;P.pos=0;msMeta(true)}});
-  a.addEventListener('play',msState);a.addEventListener('pause',msState);a.addEventListener('timeupdate',()=>{if(BG.on)msPos()});document.body.appendChild(a);return a}
+  ['play','pause'].forEach(k=>a.addEventListener(k,()=>{msState();playSync()}));a.addEventListener('timeupdate',()=>{if(BG.on)msPos()});document.body.appendChild(a);return a}
 function bgPrime(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   if(BG.primed||BG.on)return;BG.primed=true;const a=bgEl();a.muted=true;a.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA';const p=a.play();
   if(p&&p.then)p.then(()=>{if(!BG.on){a.pause();a.muted=false}}).catch(()=>{a.muted=false;BG.primed=false});else a.muted=false}

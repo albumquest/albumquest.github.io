@@ -1,7 +1,7 @@
 {
   "name": "HAQ",
   "short_name": "HAQ",
-  "description": "Plan your record, keep every version, and hear it on tape.",
+  "description": "Plan your record, keep every version, and mix it with tape emulations and effects.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
