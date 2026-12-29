@@ -459,6 +459,20 @@ div.pstrip{cursor:default;padding:6px 8px 6px 16px;gap:8px}.psgo{flex:1;min-widt
 .shtasks{margin:0 0 10px;font-size:14px}.shtasks ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}.shtasks li{display:flex;gap:8px}.shtasks li.done{color:var(--dim);text-decoration:line-through}
 .shlyr summary{cursor:pointer;font-weight:600;font-size:14px}.shlyr pre{white-space:pre-wrap;font:inherit;line-height:1.6;margin:8px 0 0;color:var(--tx)}
 a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
+.tpTop{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px;align-items:start}@media (max-width:1100px){.tpTop{grid-template-columns:repeat(2,minmax(0,1fr))}}.tpTop .panel{margin:0!important;align-self:stretch}.tpTop .stk{display:flex;align-items:center;gap:10px}.tpTop .stk input{flex:1;min-width:90px}
+.tpTop .stages .pill{height:28px;padding:0 10px;font-size:12px}
+.tpd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:32px;flex-wrap:wrap}.tpd>summary::-webkit-details-marker{display:none}
+.tpd[open]>summary{margin-bottom:8px}.tps{display:flex;flex-wrap:wrap;gap:4px}.tpc{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--pan2);font-size:12px;font-weight:600}
+.tpe{font-size:12px;color:var(--accTx);font-weight:600}.tpd[open] .tpe{display:none}
+.phead:has(.nextup){grid-template-columns:168px minmax(0,1fr) minmax(260px,340px)}
+.nextup{border:1px solid var(--line);border-radius:var(--r);background:var(--pan);padding:14px;align-self:stretch;display:flex;flex-direction:column;gap:6px;transition:transform .25s,opacity .25s}
+.nextup.rolling{transform:rotate(-2deg) scale(.97);opacity:.5}.nuh{display:flex;justify-content:space-between;align-items:center;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.nus{display:inline-flex;align-items:center;gap:3px;color:#e5632b;font-weight:700;letter-spacing:0}.nus svg{width:15px;height:15px}
+.nut{font-weight:700;font-size:17px;line-height:1.3}.num{font-size:13px;color:var(--mut)}.nub{margin-top:auto;padding-top:6px;gap:8px}.die{font-size:17px;line-height:1;margin-right:4px}
+.setup{border:1px solid var(--line);border-radius:var(--r);background:var(--pan);padding:14px;margin:0 0 18px}.setbar{height:6px;border-radius:99px;background:var(--pan2);margin-top:10px;overflow:hidden}.setbar i{display:block;height:100%;background:var(--acc);border-radius:inherit}
+.walk .wq{margin:16px 0 8px;font-weight:600;font-size:14px}.walk .stages .pill{height:30px}
+@media (max-width:1100px){.phead:has(.nextup){grid-template-columns:168px minmax(0,1fr)}.phead .nextup{grid-column:1/-1}}
+@media (max-width:760px){.phead:has(.nextup){grid-template-columns:104px minmax(0,1fr)}.tpTop{grid-template-columns:1fr;gap:8px}}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -837,11 +851,85 @@ function colsFit(){const ph=innerWidth<=760,w={wave:120,stage:110,stoke:132,adde
 const fmtOf=v=>v.bps&&v.sr?v.bps+'-bit, '+(Math.round(v.sr/100)/10)+'k':'--';
 
 /* ---------- TRACKS: one album ---------- */
+/* every box you've ticked, with when */
+function doneLog(){const out=[],add=(at,sid)=>{if(at)out.push({at:+at,sid})};
+  tracks().concat(list().filter(x=>!x.inAlbum)).forEach(s=>{(s.tasks||[]).forEach(t=>t.done&&add(t.doneAt,s.id));(Array.isArray(s.check)?s.check:[]).forEach(sec=>(sec.items||[]).forEach(i=>i.d&&add(i.dAt,s.id)))});
+  (album.tasks||[]).forEach(t=>t.done&&add(t.doneAt,null));(Array.isArray(album.check)?album.check:[]).forEach(sec=>(sec.items||[]).forEach(i=>i.d&&add(i.dAt,null)));return out.sort((a,b)=>b.at-a.at)}
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function momentum(){const L=doneLog(),days=new Set(L.map(x=>dayKey(x.at))),D=86400000,now=Date.now();let streak=0,t=now;if(!days.has(dayKey(t)))t-=D;while(days.has(dayKey(t))){streak++;t-=D}
+  const last=L[0],idle=last?Math.floor((new Date(dayKey(now))-new Date(dayKey(last.at)))/D):null;let run=0,hot=null;
+  if(last&&last.sid){hot=last.sid;const sd=new Set(L.filter(x=>x.sid===hot).map(x=>dayKey(x.at)));let u=last.at;while(sd.has(dayKey(u))){run++;u-=D}}
+  const mode=idle==null||idle>=3?'cold':(streak>=4||run>=3)?'hot':'warm';return {streak,idle,run,hot,mode,today:days.has(dayKey(now))}}
+/* everything you could do next: your tasks, then the checklist for where each song is, then just moving it to the next stage */
+function nextCands(){const C=[],secFor=l=>l<2?0:l<=4?1:l<=6?2:3;
+  tracks().forEach(s=>{const st=stokeOf(s),open=(s.tasks||[]).filter(t=>!t.done);open.forEach(t=>C.push({k:'t|'+s.id+'|'+t.id,sid:s.id,text:t.text,st,real:1}));
+    const l=lvlOf(s),sec=ckOf(s,'s')[secFor(l)];let ck=0;if(sec&&!open.length)sec.items.filter(i=>!i.d).slice(0,3).forEach(i=>{ck++;C.push({k:'c|'+s.id+'|'+sec.id+'|'+i.id,sid:s.id,text:i.t,st,real:.7})});
+    if(!open.length&&!ck&&l<8)C.push({k:'l|'+s.id,sid:s.id,text:'Get it to '+LVS[l+1].toLowerCase(),st,real:.5})});
+  (album.tasks||[]).filter(t=>!t.done).forEach(t=>C.push({k:'r|'+t.id,sid:null,text:t.text,st:5,real:1}));return C}
+function nextWeight(c,M){const st=c.st;let w=M.mode==='cold'?st*st:M.mode==='hot'?(11-st)*(11-st):st;if(M.mode==='hot'&&c.sid&&c.sid===M.hot)w*=.15;if(M.mode==='cold'&&st<6)w*=.3;return w*c.real}
+function nextRoll(skip){const M=momentum(),C=nextCands().filter(c=>c.k!==skip);if(!C.length)return null;let sum=0;const W=C.map(c=>{const w=Math.max(.01,nextWeight(c,M));sum+=w;return w});let r=Math.random()*sum;for(let i=0;i<C.length;i++){r-=W[i];if(r<=0)return C[i]}return C[C.length-1]}
+const NXK=()=>'aqNext:'+(album.id||'main');
+function nextCur(){let k=null;try{k=localStorage.getItem(NXK())}catch(e){}const C=nextCands();let c=k&&C.find(x=>x.k===k);if(!c){c=nextRoll();try{c?localStorage.setItem(NXK(),c.k):localStorage.removeItem(NXK())}catch(e){}}return c}
+function nextWhy(M,c){const s=c&&c.sid&&songs[c.sid],hs=M.hot&&songs[M.hot];
+  if(M.idle==null)return 'Start with a song you’re stoked on. It’s the easiest way in.';
+  if(M.mode==='cold')return 'It’s been '+M.idle+' days. Here’s one you’re stoked on, so it’s easy to get going again.';
+  if(M.mode==='hot'&&M.run>=3&&hs&&(!s||s.id!==hs.id))return 'You’ve been on '+hs.title+' '+M.run+' days running. Give another song some love.';
+  if(M.mode==='hot')return M.streak+' days in a row. You’ve got momentum, so here’s one you’ve been putting off.';
+  return M.streak?M.streak+'-day streak. Keep it rolling.':'Tick one box today to start a streak.'}
+function nextHTML(){if(!tracks().length)return '';const c=nextCur(),M=momentum(),s=c&&c.sid&&songs[c.sid];
+  return '<div class="nextup" id="nextUp" aria-live="polite"><div class="nuh"><b>Next up</b>'+(M.streak?'<span class="nus ncr" title="Days in a row you ticked something off">'+IC.flame+M.streak+'</span>':'')+'</div>'+
+   (c?'<div class="nut">'+esc(c.text)+'</div><div class="num">'+(s?'<button type="button" class="lnk" data-goview="track" data-arg="'+esc(s.id)+'" data-nuopen="'+esc(s.id)+'">'+esc(s.title)+'</button> · ':'')+esc(nextWhy(M,c))+'</div>'+
+     '<div class="row nub">'+(c.k[0]==='l'?'<button class="b sm pri" type="button" data-nuopen="'+esc(c.sid)+'">Open the song</button>':'<button class="b sm pri" type="button" id="nuDone" data-ic="check">Done</button>')+'<button class="b sm" type="button" id="nuRoll" title="Roll for a different task" aria-label="Roll the dice for a different task"><span class="die" aria-hidden="true">⚄</span>Roll</button></div>'
+    :'<div class="num">Nothing left on your lists. Add a task to any song.</div>')+'</div>'}
+async function nextDone(){const c=nextCur();if(!c)return;const [kind,a,b,d]=c.k.split('|'),now=Date.now();
+  if(kind==='t'){const so=songs[a],t=so&&(so.tasks||[]).find(x=>x.id===b);if(t){t.done=true;t.doneAt=now;saveSong(a,0)}}
+  else if(kind==='r'){const t=(album.tasks||[]).find(x=>x.id===a);if(t){t.done=true;t.doneAt=now;saveAlbum()}}
+  else if(kind==='c'){const w=ckOwner(a),sec=w&&w.L.find(x=>x.id===b),it=sec&&sec.items.find(x=>x.id===d);if(it){it.d=true;it.dAt=now;if(!Array.isArray(w.o.check))w.o.check=w.L;w.save()}}
+  try{localStorage.removeItem(NXK())}catch(e){}const M=momentum();toast(M.streak>1?'Nice. '+M.streak+' days in a row.':'Nice. That’s one down.');draw(true)}
+document.addEventListener('click',e=>{const t=e.target.closest('#nuDone,#nuRoll,[data-nuopen]');if(!t)return;e.preventDefault();e.stopPropagation();
+  if(t.id==='nuDone')nextDone();else if(t.id==='nuRoll'){const c=nextCur(),n=nextRoll(c&&c.k);if(n){try{localStorage.setItem(NXK(),n.k)}catch(er){}}const el=$('#nextUp');if(el)el.classList.add('rolling');setTimeout(()=>draw(true),260)}
+  else go('track',t.dataset.nuopen)},true);
+/* ---------- ALBUM SETUP: a little checklist that finishes setting up a record ---------- */
+function setupSteps(){const T=tracks();return [
+  {k:'songs',n:'Add your songs',ok:T.length>0},
+  {k:'stage',n:'Say where each song is at',ok:T.length>0&&T.every(s=>s.lv!=null),left:T.filter(s=>s.lv==null).length},
+  {k:'inst',n:'Pick instruments for songs in tracking',ok:T.every(s=>lvlOf(s)!==3||(s.inst||[]).length),left:T.filter(s=>lvlOf(s)===3&&!(s.inst||[]).length).length},
+  {k:'stoke',n:'Rate how stoked you are on each song',ok:T.length>0&&T.every(s=>s.stoke!=null),left:T.filter(s=>s.stoke==null).length},
+  {k:'art',n:'Add album art',ok:!!COVER},
+  {k:'rel',n:'Set a release date',ok:!!album.release}]}
+const setupOn=()=>tracks().length>0&&!album.setupOff&&!((album.setupSnooze||0)>Date.now())&&setupSteps().some(x=>!x.ok);
+function setupBar(){if(!setupOn())return '';const S=setupSteps(),n=S.filter(x=>x.ok).length,nx=S.find(x=>!x.ok);
+  return '<div class="setup ncr" id="setupBar"><div class="row" style="justify-content:space-between;gap:10px"><div style="min-width:0"><b>Finish setting up '+esc(album.title||'this album')+'</b><div class="dim" style="font-size:13px">Next: '+esc(nx.n)+(nx.left?' ('+nx.left+' left)':'')+'</div></div><span class="dim" style="font-size:13px">'+n+' of '+S.length+'</span></div>'+
+   '<div class="setbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+S.length+'" aria-valuenow="'+n+'" aria-label="Album setup"><i style="width:'+Math.round(n/S.length*100)+'%"></i></div>'+
+   '<div class="row" style="gap:8px;margin-top:10px"><button class="b sm pri" type="button" id="setGo">Continue setup</button><button class="b sm ghost" type="button" id="setIgnore">Ignore</button><label class="sw" style="font-size:13px"><input type="checkbox" id="setForever"> Don’t ask again</label></div></div>'}
+/* the walk-through: one song at a time */
+let WK={ids:[],i:0};
+function setupWalk(ids){const T=tracks();WK={ids:(ids&&ids.length?ids:T.filter(s=>s.lv==null||s.stoke==null||(lvlOf(s)===3&&!(s.inst||[]).length)).map(s=>s.id)).filter(id=>songs[id]),i:0};drawWalk()}
+function drawWalk(){const id=WK.ids[WK.i],s=songs[id];
+  if(!s){const S=setupSteps(),art=S.find(x=>x.k==='art'),rel=S.find(x=>x.k==='rel');openSheet('Album setup',(art.ok&&rel.ok?'<p style="margin:0 0 14px">That’s everything. Your next-up picks will be better for it.</p>':'<p style="margin:0 0 14px">Songs are done. Two quick ones for the whole album:</p><div style="display:grid;gap:8px;margin:0 0 14px">'+(art.ok?'':'<button class="b" type="button" id="swArt" data-ic="camera">Add album art</button>')+(rel.ok?'':'<button class="b" type="button" id="swRel" data-ic="cal">Set a release date</button>')+'</div>')+'<button class="b pri" type="button" id="swClose">Done</button>');return}
+  const l=s.lv!=null?lvlOf(s):null,v=stokeOf(s);
+  openSheet('Song '+(WK.i+1)+' of '+WK.ids.length,'<div class="walk"><h3 style="font-size:20px;margin:0 0 14px;text-transform:none;letter-spacing:0;color:var(--tx)">'+esc(s.title)+'</h3>'+
+   '<p class="wq">Where is it at?</p><div class="stages" role="radiogroup" aria-label="Stage">'+LVS.map((n,i)=>'<button type="button" class="pill" role="radio" data-wlv="'+i+'" aria-checked="'+(i===l)+'">'+n.toLowerCase().replace(/^./,c=>c.toUpperCase())+'</button>').join('')+'</div>'+
+   (l===3||l===2?'<p class="wq">'+(l===3?'What’s going on it?':'What do you want on it?')+'</p><div class="stages" role="group" aria-label="Instruments">'+instDefs().map(x=>'<button type="button" class="pill" data-winst="'+esc(x.id)+'" aria-pressed="'+(s.inst||[]).includes(x.id)+'">'+esc(x.n)+'</button>').join('')+'</div>':'')+
+   '<p class="wq">How stoked are you on it? <b id="swStv">'+(s.stoke!=null?v+' · '+stkMood(v):'')+'</b></p><input type="range" min="1" max="10" step="1" value="'+v+'" id="swStk" aria-label="How stoked are you on '+esc(s.title)+'" style="width:100%">'+
+   '<div class="row" style="justify-content:space-between;margin-top:18px"><button class="b ghost" type="button" id="swBack"'+(WK.i?'':' disabled')+'>Back</button><div class="row" style="gap:8px"><button class="b ghost" type="button" id="swSkip">Skip</button><button class="b pri" type="button" id="swNext">'+(WK.i<WK.ids.length-1?'Next song':'Finish')+'</button></div></div></div>')}
+document.addEventListener('click',e=>{const t=e.target.closest('#setGo,#setIgnore,[data-wlv],[data-winst],#swBack,#swSkip,#swNext,#swClose,#swArt,#swRel');if(!t)return;
+  const s=songs[WK.ids[WK.i]];
+  if(t.id==='setGo')setupWalk();
+  else if(t.id==='setIgnore'){if($('#setForever')&&$('#setForever').checked){album.setupOff=true;toast('Got it. Setup won’t ask again.')}else{album.setupSnooze=Date.now()+3*86400000;toast('I’ll ask again in a few days')}saveAlbum();draw(true)}
+  else if(t.dataset.wlv&&s){setLevel(s,+t.dataset.wlv);saveSong(s.id,0);drawWalk()}
+  else if(t.dataset.winst&&s){const L=s.inst=s.inst||[],k=t.dataset.winst,i=L.indexOf(k);if(i<0)L.push(k);else L.splice(i,1);saveSong(s.id,0);t.setAttribute('aria-pressed',i<0)}
+  else if(t.id==='swBack'){WK.i=Math.max(0,WK.i-1);drawWalk()}
+  else if(t.id==='swSkip'||t.id==='swNext'){if(t.id==='swNext'&&s&&s.stoke==null){s.stoke=+$('#swStk').value;saveSong(s.id,0)}WK.i++;drawWalk()}
+  else if(t.id==='swArt'){closeSheet();$('#artIn').click()}
+  else if(t.id==='swRel'){closeSheet();go('plan')}
+  else if(t.id==='swClose'){closeSheet();draw(true)}});
+document.addEventListener('input',e=>{if(e.target.id!=='swStk')return;const s=songs[WK.ids[WK.i]];if(!s)return;const v=+e.target.value;s.stoke=v;saveSong(s.id,600);const b=$('#swStv');if(b)b.textContent=v+' · '+stkMood(v)});
 function vTracks(V){
   const T=tracks(),others=list().filter(s=>!s.inAlbum).sort((a,b)=>((curVer(b)||{}).at||b.created||0)-((curVer(a)||{}).at||a.created||0)),tot=T.reduce((n,s)=>n+((curVer(s)||{}).dur||0),0),li=!!VS.listen;
   V.innerHTML='<button class="b ghost sm back" type="button" data-goview="home" data-ic="chev">Albums</button><section class="phead">'+coverHTML(!li)+'<div><div class="kicker">Album</div><h1>'+esc(album.title||'Untitled album')+'</h1><div class="pmeta"><span>'+esc(acct?acct.username:'')+'</span><span>'+T.length+' track'+(T.length===1?'':'s')+(tot?', '+mmss(tot):'')+'</span>'+relInfo()+(li?'':'<span class="ncr">'+mb(audioUsed)+' of 900 MB</span>')+'</div>'+
-    '<div class="row">'+(T.some(s=>curVer(s))?'<button class="b pri" type="button" id="playRec">'+IC.play+'Play</button>':'')+(li?'':'<button class="b" type="button" id="upBtn" data-ic="upload">Upload</button><button class="b" type="button" data-goview="share" data-ic="share">Share</button><button class="b ib" type="button" id="cpLink" data-ic="link" aria-label="Copy the share link" title="Copy the share link"></button>'+(album.release?'':'<button class="b ghost ncr" type="button" data-goview="plan">Set a release date</button>'))+'</div></div></section>'+
-   (vis('prog')?progStrip():'')+
+    '<div class="row">'+(T.some(s=>curVer(s))?'<button class="b pri" type="button" id="playRec">'+IC.play+'Play</button>':'')+(li?'':'<button class="b" type="button" id="upBtn" data-ic="upload">Upload</button><button class="b" type="button" data-goview="share" data-ic="share">Share</button><button class="b ib" type="button" id="cpLink" data-ic="link" aria-label="Copy the share link" title="Copy the share link"></button>'+(album.release?'':'<button class="b ghost ncr" type="button" data-goview="plan">Set a release date</button>'))+'</div></div>'+(li?'':nextHTML())+'</section>'+
+   (li?'':setupBar())+(vis('prog')?progStrip():'')+
    '<div class="tbar"><div class="find">'+IC.find+'<label class="sr" for="rowQ">Find a song</label><input id="rowQ" type="text" placeholder="Find a song" value="'+esc(rowQ)+'" autocomplete="off"></div><span class="sp"></span><label class="sr" for="sortSel">Sort songs</label><select id="sortSel">'+Object.entries(SORTS).map(([k,n])=>'<option value="'+k+'"'+(VS.sort===k?' selected':'')+'>'+n+'</option>').join('')+'</select><button class="b" type="button" id="lisBtn" data-ic="head" aria-pressed="'+li+'" title="Hide the editing tools (press \\)">Listen</button>'+(li?'':'<button class="b" type="button" id="viewBtn" data-ic="eye" aria-haspopup="menu" title="Choose what shows">View<span class="car" aria-hidden="true"></span></button>')+'</div>'+
    '<p class="err ok" id="libMsg" aria-live="polite"></p>'+
    tableHTML(sortRows(T),true,'No tracks yet. Drop audio anywhere on this page, tap Upload, or add a song by title.')+'<p class="mut nohit" id="noHit" role="status" hidden></p>'+
@@ -980,6 +1068,7 @@ async function addFiles(F,forSong){
   for(let i=0;i<F.length;i++){const f=F[i],tag=F.length>1?'('+(i+1)+' of '+F.length+') ':'';
     let id=forSong;if(!id){const k=norm(cleanTitle(f.name));const hit=list().find(s=>norm(s.title)===k&&k);id=hit?hit.id:newSong(cleanTitle(f.name));if(!hit&&view==='tracks')draw(true)}
     const ok=await uploadAudio(id,f,(m,k)=>say(tag+m,k));if(!ok)break;n++;if(!forSong){const o=ownS(id),L=(o.audio||[]).length>1?vers:made;if(!L.includes(o.title))L.push(o.title)}}
+  if(n&&!forSong&&made.length&&!album.setupOff){const ids=tracks().filter(x=>made.includes(x.title)&&x.lv==null).map(x=>x.id);if(ids.length)setTimeout(()=>setupWalk(ids),400)}
   if(n&&!forSong){const nm=(L,w)=>L.length?(L.length===1?L[0]+w[0]:L.length+w[1]):'',m=[nm(made,[' added as a new song',' new songs added']),nm(vers,[' got a new version',' songs got new versions'])].filter(Boolean).join('. ');say(m+'.','done');if(view==='track')toast(m)}
   else if(n>1)say('Saved '+n+' files.','done');
 }
@@ -1077,6 +1166,9 @@ document.addEventListener('keydown',e=>{const p=$('#rpop');if(!p||p.hidden)retur
 
 /* ---------- TRACK: big waveform, version stack, time-coded notes ---------- */
 let viewVer=null,cAt=null;
+const TPO={tags:false,inst:false};
+const tpSum=(L,none)=>L.length?'<span class="tps">'+L.map(x=>'<span class="tpc">'+esc(x)+'</span>').join('')+'</span><span class="tpe">Edit</span>':'<span class="tpe">'+none+'</span>';
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.tpd)TPO[d.dataset.tpd]=d.open},true);
 function vTrack(V){
   const s=songs[trackId];if(!s)return go('tracks');
   const A=(s.audio||[]),cv=curVer(s);if(!viewVer||!A.some(v=>v.path===viewVer))viewVer=P.id===s.id&&P.path?P.path:cv&&cv.path;
@@ -1084,6 +1176,12 @@ function vTrack(V){
   V.innerHTML='<button class="b ghost sm back" type="button" data-goview="tracks" data-ic="chev">'+esc(album.title||'Record')+'</button>'+
    '<div class="tpHead">'+(cv?'<button class="b pri circle" type="button" data-playing="'+esc(s.id)+'" data-title="'+esc(s.title)+'" aria-label="Play">'+IC.play+'</button>':'')+'<div style="flex:1;min-width:0"><label class="sr" for="tTitle">Title</label><input class="titleIn" id="tTitle" value="'+esc(s.title)+'" maxlength="80"><div class="pmeta" style="margin:2px 0 0">'+stageTag(s)+'<span>'+(s.inAlbum?'Track '+(tracks().findIndex(x=>x.id===s.id)+1)+'<span class="otr"> on the record</span>':'Not on the record')+'</span><span>'+A.length+' version'+(A.length===1?'':'s')+'</span></div></div>'+
    '<button class="b" type="button" data-xpost="'+esc(s.id)+'" data-ic="compass">'+((s.posts||[]).length?'Posted ✓':'Post to Explore')+'</button><button class="b" type="button" id="tOn">'+(s.inAlbum?'On the record ✓':'Add to record')+'</button></div>'+
+   '<section class="tpTop" aria-label="About this song">'+
+    '<div class="panel"><h3>Stage</h3><div class="stages" role="radiogroup" aria-label="Stage">'+LVS.map((n,i)=>'<button type="button" class="pill" role="radio" data-lv="'+i+'" aria-checked="'+(i===l)+'">'+n.toLowerCase().replace(/^./,c=>c.toUpperCase())+'</button>').join('')+'</div></div>'+
+    '<div class="panel"><h3>How stoked are you?</h3>'+stokeHTML(s)+'</div>'+
+    '<div class="panel"><div class="row" style="justify-content:space-between"><h3>Tags</h3>'+(vibeOf(s)?'<span class="row" style="gap:6px">'+(s.color?'<button type="button" class="b ghost sm" data-scol="'+esc(s.id)+'|">Use tag colors</button>':'')+'<input type="color" data-scolin="'+esc(s.id)+'" value="'+esc(vibeOf(s).own?s.color:'#f08a4b')+'" aria-label="Pick your own color for this song" title="Pick your own color" style="width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer"><span class="tagsw" style="--vc:'+esc(vibeOf(s).c)+'" title="This song’s color"></span></span>':'<input type="color" data-scolin="'+esc(s.id)+'" value="#f08a4b" aria-label="Pick your own color for this song" title="Pick your own color" style="width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer">')+'</div><details class="tpd" data-tpd="tags"'+(TPO.tags?' open':'')+'><summary>'+tpSum(songTags(s).map(tagLabel),'Add tags')+'</summary><div class="stages" role="group" aria-label="Tags">'+tagDefs().map(x=>'<button type="button" class="pill tagp" data-tagt="'+esc(s.id)+'|'+esc(x.id)+'" aria-pressed="'+(s.tags||[]).includes(x.id)+'" style="--vc:'+tagColor(x)+'"><i></i>'+esc(tagLabel(x))+'</button>').join('')+'<button type="button" class="pill" data-vedit="1">Edit tags</button></div><p class="dim" style="font-size:12px;margin:0">Slower tags make the color darker, more driving ones make it brighter.</p></details></div>'+
+    '<div class="panel"><div class="row" style="justify-content:space-between"><h3>Instruments</h3><span class="dim" style="font-size:12px">'+(s.inst||[]).length+' picked</span></div><details class="tpd" data-tpd="inst"'+(TPO.inst?' open':'')+'><summary>'+tpSum(instNames(s)?instNames(s).split(', '):[],'Pick instruments')+'</summary><div class="stages" role="group" aria-label="Instruments you want on this song">'+instDefs().map(x=>'<button type="button" class="pill" data-instt="'+esc(s.id)+'|'+esc(x.id)+'" aria-pressed="'+(s.inst||[]).includes(x.id)+'">'+esc(x.n)+'</button>').join('')+'</div><p class="dim" style="font-size:12px;margin:0">What you pick here shows up in the Tracker as a part to record.</p><form class="row" data-instadd="'+esc(s.id)+'" style="flex-wrap:nowrap"><label class="sr" for="instNew">Add an instrument</label><input id="instNew" placeholder="Add one, like Theremin" maxlength="24"><button class="b sm" type="submit">Add</button></form></details></div>'+
+   '</section>'+
    '<div class="tp"><div>'+
     '<div class="wavebox">'+(A.length?'<canvas id="bigWave" width="1600" height="264" aria-label="Waveform. Click to play from that spot."></canvas><div class="marks" id="marks"></div><div class="wtime"><span id="wCur">0:00</span><span id="wDur">'+mmss((A.find(v=>v.path===viewVer)||cv||{}).dur)+'</span></div>':'<div class="drop" id="tDrop" role="button" tabindex="0" style="margin:0"><b>Drop the first version here</b> or click to upload.</div>')+'</div>'+
     '<div class="vers" id="vers" role="group" aria-label="Versions"></div><div id="quick"></div>'+
@@ -1091,10 +1189,6 @@ function vTrack(V){
     (A.length?'<form class="cbox" id="cF"><span class="at" id="cAt">0:00</span><label class="sr" for="cIn">Add a note at this time</label><input id="cIn" placeholder="Add a note at this moment..." maxlength="500" autocomplete="off"><button class="b pri ib sm" type="submit" aria-label="Save note" style="border-radius:50%">'+IC.send+'</button></form><div class="feed" id="feed"></div>':'')+
     '<section class="stk2" aria-label="Tasks"><h3 id="stH">Tasks</h3><ul class="tasks" id="sTasks"></ul><form class="row" id="taskF" style="flex-wrap:nowrap"><label class="sr" for="taskIn">New task</label><input id="taskIn" placeholder="Add a task for this song" maxlength="140" autocomplete="off"><button class="b sm" type="submit">Add</button></form></section>'+
    '</div><aside>'+
-    '<div class="panel"><h3>Stage</h3><div class="stages" role="radiogroup" aria-label="Stage">'+LVS.map((n,i)=>'<button type="button" class="pill" role="radio" data-lv="'+i+'" aria-checked="'+(i===l)+'">'+n.toLowerCase().replace(/^./,c=>c.toUpperCase())+'</button>').join('')+'</div></div>'+
-    '<div class="panel"><h3>How stoked are you?</h3>'+stokeHTML(s)+'</div>'+
-    '<div class="panel"><div class="row" style="justify-content:space-between"><h3>Tags</h3>'+(vibeOf(s)?'<span class="row" style="gap:6px">'+(s.color?'<button type="button" class="b ghost sm" data-scol="'+esc(s.id)+'|">Use tag colors</button>':'')+'<input type="color" data-scolin="'+esc(s.id)+'" value="'+esc(vibeOf(s).own?s.color:'#f08a4b')+'" aria-label="Pick your own color for this song" title="Pick your own color" style="width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer"><span class="tagsw" style="--vc:'+esc(vibeOf(s).c)+'" title="This song’s color"></span></span>':'<input type="color" data-scolin="'+esc(s.id)+'" value="#f08a4b" aria-label="Pick your own color for this song" title="Pick your own color" style="width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer">')+'</div><div class="stages" role="group" aria-label="Tags">'+tagDefs().map(x=>'<button type="button" class="pill tagp" data-tagt="'+esc(s.id)+'|'+esc(x.id)+'" aria-pressed="'+(s.tags||[]).includes(x.id)+'" style="--vc:'+tagColor(x)+'"><i></i>'+esc(tagLabel(x))+'</button>').join('')+'<button type="button" class="pill" data-vedit="1">Edit tags</button></div><p class="dim" style="font-size:12px;margin:0">Slower tags make the color darker, more driving ones make it brighter.</p></div>'+
-    '<div class="panel"><div class="row" style="justify-content:space-between"><h3>Instruments</h3><span class="dim" style="font-size:12px">'+(s.inst||[]).length+' picked</span></div><div class="stages" role="group" aria-label="Instruments you want on this song">'+instDefs().map(x=>'<button type="button" class="pill" data-instt="'+esc(s.id)+'|'+esc(x.id)+'" aria-pressed="'+(s.inst||[]).includes(x.id)+'">'+esc(x.n)+'</button>').join('')+'</div><p class="dim" style="font-size:12px;margin:0">What you pick here shows up in the Tracker as a part to record.</p><form class="row" data-instadd="'+esc(s.id)+'" style="flex-wrap:nowrap"><label class="sr" for="instNew">Add an instrument</label><input id="instNew" placeholder="Add one, like Theremin" maxlength="24"><button class="b sm" type="submit">Add</button></form></div>'+
     '<div class="panel"><h3>Checklist <span class="dim" style="text-transform:none;letter-spacing:0;font-weight:500">'+ckSum(ckOf(s,'s'))+'</span></h3>'+ckHTML(ckOf(s,'s'),s.id)+'</div>'+
     '<div class="panel"><h3>Notes</h3><label class="sr" for="noteIn">Notes</label><textarea id="noteIn" data-k="gen" placeholder="Anything about this song">'+esc((s.notes||{}).gen||'')+'</textarea></div>'+
     '<div class="panel"><h3>Files</h3><div class="vlist">'+A.slice().reverse().map(v=>'<div class="vrow"><div style="min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">v'+(v.v||'?')+' · '+esc(v.name||'')+'</div><div class="vm">'+fmtY(new Date(v.at||0))+' · '+(v.bps||16)+'-bit '+Math.round((v.sr||44100)/100)/10+'k · '+mb(v.bytes||0)+(v.fx?' · bounce':'')+(v.stems?' · 4 stems':'')+'</div></div><div class="row" style="gap:2px;flex-wrap:nowrap">'+(v.foreign?'<span class="dim" style="font-size:12px;padding:0 6px">'+esc(v.by||'')+'’s original</span>':'<button class="b ghost sm" type="button" data-vrep="'+esc(s.id)+'|'+esc(v.path)+'">Replace</button>'+outBtn(s,v)+'<a class="b ghost ib sm" href="'+esc(audioURL(v.path))+'" download aria-label="Download v'+(v.v||'')+'">'+IC.down+'</a>')+'<button class="b ghost ib sm bad" type="button" data-delv="'+esc(v.path)+'" aria-label="Delete v'+(v.v||'')+'">'+IC.trash+'</button></div></div>').join('')+'</div>'+
@@ -1356,7 +1450,7 @@ function ckHTML(L,own){
 function ckOwner(own){if(own==='rec')return {o:album,L:ckOf(album,'r'),save:()=>saveAlbum()};const s=songs[own];if(!s)return null;return {o:s,L:ckOf(s,'s'),save:()=>saveSong(s.id,0)}}
 function ckCommit(w){if(!Array.isArray(w.o.check))w.o.check=w.L;w.save();const f=document.activeElement&&document.activeElement.id;draw(true);if(f&&$('#'+f))$('#'+f).focus()}
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ck;if(!k)return;const [own,sid,iid]=k.split('|'),w=ckOwner(own);if(!w)return;
-  const it=((w.L.find(x=>x.id===sid)||{}).items||[]).find(x=>x.id===iid);if(!it)return;it.d=e.target.checked;ckCommit(w);const b=$('[data-ck="'+k+'"]');if(b)b.focus()},true);
+  const it=((w.L.find(x=>x.id===sid)||{}).items||[]).find(x=>x.id===iid);if(!it)return;it.d=e.target.checked;if(it.d)it.dAt=Date.now();ckCommit(w);const b=$('[data-ck="'+k+'"]');if(b)b.focus()},true);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ckdel],[data-cksdel]');if(!t)return;e.stopImmediatePropagation();
   if(t.dataset.ckdel){const [own,sid,iid]=t.dataset.ckdel.split('|'),w=ckOwner(own);if(!w)return;const sec=w.L.find(x=>x.id===sid);if(!sec)return;sec.items=sec.items.filter(x=>x.id!==iid);ckCommit(w)}
   else{const [own,sid]=t.dataset.cksdel.split('|'),w=ckOwner(own);if(!w)return;const sec=w.L.find(x=>x.id===sid);if(!sec||(sec.items.length&&!confirm('Remove the '+sec.name+' section and its '+sec.items.length+' items?')))return;w.L.splice(w.L.indexOf(sec),1);ckCommit(w)}},true);
