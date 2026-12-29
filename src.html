@@ -214,7 +214,7 @@ button.vpill{cursor:pointer;font:inherit;font-size:11px;color:inherit}button.vpi
 .vdrawer{margin:0 0 6px 50px;padding:6px 8px;border-left:2px solid var(--line2);display:grid;gap:2px}
 .vdr{display:flex;align-items:center;gap:10px;min-height:40px;padding:2px 6px;border-radius:8px;font-size:13px;flex-wrap:wrap}.vdr:hover{background:var(--pan)}
 .vdr .pb{width:30px;height:30px;padding:0;border-radius:50%;border:0;background:var(--pan2);color:var(--tx);cursor:pointer;display:grid;place-items:center}.vdr .pb svg{width:12px;height:12px}.vdr .pb:hover{background:var(--acc);color:var(--accT)}
-.vdr .vdn{flex:1;min-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vdr .cur{font-size:11px;font-weight:700;color:var(--grn);padding:0 10px}
+.vdr .vdn{flex:1;min-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fld[hidden]{display:none}.vdr .cur{font-size:11px;font-weight:700;color:var(--grn);padding:0 10px}
 @media (max-width:760px){.vdrawer{margin-left:10px}.vdr .vdn{flex-basis:100%;order:5;font-size:12px;color:var(--mut)}}
 .bsides{margin-top:26px}.bsides>summary{padding:8px 0}
 .mastering{margin:14px 0 0;padding:14px 12px;border-radius:14px;background:#1a191e;border:1px solid #3c3b42}
@@ -426,7 +426,7 @@ div.pstrip{cursor:default;padding:6px 8px 6px 16px;gap:8px}.psgo{flex:1;min-widt
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
-#brand{display:flex;align-items:center;gap:10px;padding:0 6px}#brand img{width:52px;height:auto}html[data-theme=dark] .haqlogo{filter:invert(1)}
+#brand{display:flex;align-items:center;justify-self:start;align-self:flex-start;width:max-content;padding:4px 6px;margin:-4px 0;border:0;background:none;border-radius:10px;cursor:pointer;transition:opacity .15s}#brand:hover{opacity:.65}#brand img{width:52px;height:auto}html[data-theme=dark] .haqlogo{filter:invert(1)}
 .sgrp{display:grid;gap:2px}.sgrp>h3{padding:0 8px 6px;font-size:11px}
 .sitem{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:6px 8px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-weight:500;text-align:left;cursor:pointer}
 .sitem:hover{background:var(--pan2);color:var(--tx)}.sitem[aria-current=page],.sitem[aria-current=true]{background:var(--pan2);color:var(--tx)}
@@ -465,7 +465,7 @@ div.pstrip{cursor:default;padding:6px 8px 6px 16px;gap:8px}.psgo{flex:1;min-widt
 .trow.dragging{opacity:.45}.trow.dropB{box-shadow:inset 0 -3px 0 var(--acc)!important}.trow.dropT{box-shadow:inset 0 3px 0 var(--acc)!important}
 :is(#rpop,#mpop){position:fixed;z-index:75;min-width:220px;background:var(--pan);border:1px solid var(--line2);border-radius:12px;box-shadow:0 14px 40px var(--shade);padding:6px;display:grid;gap:1px}
 :is(#rpop,#mpop) button{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--tx);font-size:13px;text-align:left;cursor:pointer}:is(#rpop,#mpop) button:hover,:is(#rpop,#mpop) button:focus-visible{background:var(--pan2)}
-:is(#rpop,#mpop) button:disabled{opacity:.4;cursor:default;background:none}:is(#rpop,#mpop) hr{border:0;border-top:1px solid var(--line);margin:4px 2px}:is(#rpop,#mpop) .bad{color:var(--red)}:is(#rpop,#mpop) svg{width:16px;height:16px;color:var(--mut)}
+:is(#rpop,#mpop) button:disabled{opacity:.4;cursor:default;background:none}:is(#rpop,#mpop) hr{border:0;border-top:1px solid var(--line);margin:4px 2px}:is(#rpop,#mpop) .bad{color:var(--red)}:is(#rpop,#mpop) svg{width:16px;height:16px;color:var(--mut);margin:0!important}
 .tn-in{height:30px;font-weight:600;padding:4px 8px}
 .sect{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 8px}
 .drop{border:1.5px dashed var(--line2);border-radius:var(--r);padding:22px;text-align:center;color:var(--mut);cursor:pointer;margin:0 0 18px;transition:border-color .15s}
@@ -610,7 +610,7 @@ body.shv #player{left:0}
 
 <div id="app" hidden>
   <aside id="side" aria-label="Sidebar">
-    <div id="brand"><img class="haqlogo" src="logo.png" alt="HAQ"></div>
+    <button type="button" id="brand" title="All albums" aria-label="HAQ, go to all albums"><img class="haqlogo" src="logo.png" alt=""></button>
     <div class="sgrp"><nav id="nav" aria-label="Sections" style="display:grid;gap:2px">
       <button type="button" class="sitem" data-view="home"><span class="th" data-ic="home"></span><span class="lab">Albums</span></button>
       <h3 id="navAlb"></h3>
@@ -701,7 +701,7 @@ const IC={play:sv('<path d="M7 4.5v15l13-7.5z"/>',1),pause:sv('<rect x="6" y="4.
  dn:sv('<path d="M12 5v14M6 13l6 6 6-6"/>'),
  tag:sv('<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>'),
  open:sv('<path d="M9 6l6 6-6 6"/>'),
- guitar:sv('<path d="M19 2l3 3-4 4-1-1-5 5a4 4 0 0 1-1.2 4.6c-2 1.6-5.3 1.2-7.3-.8S1 11.8 2.6 9.8A4 4 0 0 1 7 8.6l5-5-1-1 4-4z" transform="translate(0 2) scale(.92)"/><circle cx="7" cy="15" r="1.5"/>'),
+ guitar:sv('<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 14v5.500M15 14v5.500"/><path d="M9 5v8M15 5v8" stroke-width="3.400" stroke-linecap="butt"/>'),
  folder:sv('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>').replace('class="i"','class="i" style="display:inline;vertical-align:-3px;margin-right:4px"'),
  check:sv('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.5l3 3 5-6"/>'),
  plus:sv('<path d="M12 5v14M5 12h14"/>'),disc:sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>'),dots:sv('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',1),
@@ -808,7 +808,7 @@ function popClose(){$$('.tbar .b[aria-expanded=true]').forEach(b=>b.setAttribute
 document.addEventListener('click',e=>{if(!POP)return;const b=e.target.closest('#mpop [data-pi]');if(!b){if(!e.target.closest('#mpop')){popClose();if(e.target.closest('#viewBtn,#viewBtn2,#pbBtn,[data-amenu]')){e.stopImmediatePropagation()}}return}
   e.stopImmediatePropagation();const i=+b.dataset.pi,o=POP.items[i];if(o.on==null){popClose();o.f()}else{o.f();if(POP){popDraw();const n=$('#mpop [data-pi="'+i+'"]');if(n)n.focus()}}},true);
 document.addEventListener('keydown',e=>{if(!POP)return;if(e.key==='Escape'){const b=POP.back;popClose();if(b&&b.isConnected)b.focus()}else if(e.key==='Tab')popClose();else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const B=[...$('#mpop').querySelectorAll('button:not([disabled])')],k=B.indexOf(document.activeElement);B[(k+(e.key==='ArrowDown'?1:-1)+B.length)%B.length].focus()}});
-const viewItems=()=>{const ph=innerWidth<=760,t=k=>({n:VSN[k],on:VS[k],f:()=>vsSet(k,VS[k]?0:1)});return [{h:'Columns'},...['num','wave','stage','stoke','added','fmt','time'].filter(k=>!ph||k==='stage'||k==='stoke'||k==='time').map(t),{h:'Under the title'},...['ver','notes','tags','inst'].map(t),{h:'Page'},...['color','prog','filters','bsides'].map(t),{n:'Compact rows',on:VS.dense,f:()=>vsSet('dense',VS.dense?0:1)},'-',{n:'Reset to default',ic:'eye',f:()=>{Object.assign(VS,VS0,{sort:VS.sort,pbase:VS.pbase});lsSet('aqView',VS);draw(true)}}]};
+const viewItems=()=>{const ph=innerWidth<=760,t=k=>({n:VSN[k],on:VS[k],f:()=>vsSet(k,VS[k]?0:1)});return [{h:'Columns'},...['num','wave','stage','stoke','added','fmt','time'].filter(k=>!ph||k==='stage'||k==='stoke'||k==='time').map(t),{h:'Under the title'},...['ver','notes','tags','inst'].map(t),{h:'Page'},...['color','prog','filters','bsides'].filter(k=>k!=='prog'||!CALM).map(t),{n:'Compact rows',on:VS.dense,f:()=>vsSet('dense',VS.dense?0:1)},'-',{n:'Reset to default',ic:'eye',f:()=>{Object.assign(VS,VS0,{sort:VS.sort,pbase:VS.pbase});lsSet('aqView',VS);draw(true)}}]};
 const viewMenu=b=>{const r=b.getBoundingClientRect();popMenu(r.right,r.bottom+4,viewItems,true);if(b.id==='viewBtn')b.setAttribute('aria-expanded','true')};
 function listenSet(){popClose();rmenuClose();stkEdit=null;vsSet('listen',VS.listen?0:1);const b=$('#lisBtn');if(b)b.focus()}
 document.addEventListener('click',e=>{const vb=e.target.closest('#viewBtn,#viewBtn2');if(vb){viewMenu(vb);return}if(e.target.closest('#lisBtn')){listenSet();return}
@@ -892,7 +892,7 @@ let vOpen=null,replaceFor=null,bsOpen=true;
 document.addEventListener('toggle',e=>{if(e.target.id==='bsF')bsOpen=e.target.open},true);
 function verDrawer(s){const A=(s.audio||[]).slice().reverse(),cv=curVer(s);return '<div class="vdrawer" role="list" aria-label="Versions of '+esc(s.title)+'">'+A.map(v=>{const on=P.id===s.id&&P.path===v.path&&P.playing;
   return '<div class="vdr" role="listitem"><button type="button" class="pb" data-vplay="'+esc(s.id)+'|'+esc(v.path)+'" aria-label="'+(on?'Pause':'Play')+' v'+(v.v||'')+'">'+(on?IC.pause:IC.play)+'</button><b>v'+(v.v||'?')+'</b><span class="vdn">'+esc(v.name||'')+'</span><span class="dim">'+esc(fmt(new Date(v.at||0)))+' · '+mmss(v.dur)+(v.stems?' · stems':'')+(dubsOf(v).length?' · '+dubsOf(v).length+' overdub'+(dubsOf(v).length>1?'s':''):'')+'</span>'+
-   (cv&&cv.path===v.path?'<span class="cur">Current</span>':'<button class="b ghost sm" type="button" data-vcur="'+esc(s.id)+'|'+esc(v.path)+'">Make current</button>')+'<button class="b ghost sm" type="button" data-vrep="'+esc(s.id)+'|'+esc(v.path)+'">Replace</button></div>'}).join('')+
+   (cv&&cv.path===v.path?'<span class="cur">Current</span>':'<button class="b ghost sm" type="button" data-vcur="'+esc(s.id)+'|'+esc(v.path)+'">Make current</button>')+'<button class="b ghost sm" type="button" data-vrep="'+esc(s.id)+'|'+esc(v.path)+'">Replace</button>'+outBtn(s,v)+'</div>'}).join('')+
   '<div class="vdr"><button class="b sm" type="button" data-vnew="'+esc(s.id)+'" data-ic="upload">Add a version</button><span class="dim" style="font-size:12px">Replace swaps in a new file and keeps that version’s number and notes.</span></div></div>'}
 async function replaceVersion(id,oldPath,file,say){const s=songs[id];if(!s)return;const v=(s.audio||[]).find(x=>x.path===oldPath);if(!v)return;
   const extra=[];if(v.stems)STEMS.forEach(([k])=>v.stems[k]&&extra.push(v.stems[k].path));dubsOf(v).forEach(d=>extra.push(d.path));
@@ -909,6 +909,35 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-vopen],[da
   else if(t.dataset.vrep){replaceFor={id,path:pth};$('#repIn').click()}},true);
 document.addEventListener('change',e=>{if(e.target.id!=='repIn')return;const f=e.target.files[0];e.target.value='';const r=replaceFor;replaceFor=null;if(!f||!r)return;
   const say=(m,k)=>{const el=$('#upMsg')||$('#libMsg');if(el){el.className='err'+(k==='bad'?'':' ok');el.textContent=m}else toast(m)};replaceVersion(r.id,r.path,f,say)});
+
+/* ---------- take a version out of a song: into its own song, or into another one ---------- */
+const nextV=s=>Math.max(0,...(s.audio||[]).map(v=>v.v||0))+1;
+const outBtn=(s,v)=>{const own=(s.audio||[]).length>1;return own||list().length>1?'<button class="b ghost sm" type="button" data-vout="'+esc(s.id)+'|'+esc(v.path)+'" aria-label="'+(own?'Take v'+(v.v||'')+' out of '+esc(s.title):'Move v'+(v.v||'')+' to another song')+'">'+(own?'Take out':'Move')+'</button>':''};
+/* the file's own name when it is a different song, otherwise the title plus "alt" so later uploads still find the right song */
+function outName(s,v){const f=cleanTitle(v.name),taken=t=>list().some(x=>norm(x.title)===norm(t));if(v.name&&norm(f)&&!taken(f))return f;const b=s.title.slice(0,70)+' (alt';let t=b+')',i=2;while(taken(t))t=b+' '+(i++)+')';return t}
+function outBlock(v){return REC.on||REC.busy?'Finish recording first':upBusy?'Wait for the upload to finish':SPL&&!SPL.err&&SPL.path===v.path?'Stems are being made for this one. Try again when they’re done.':''}
+function outOpen(id,path){const s=songs[id],v=s&&verOf(s,path);if(!v)return;const no=outBlock(v);if(no){toast(no);return}const own=s.audio.length>1,L=list().filter(x=>x.id!==id).sort((a,b)=>String(a.title).localeCompare(b.title)),n='v'+(v.v||1);
+  openSheet(own?'Take '+n+' out of '+s.title:'Move '+n+' to another song','<form id="outF" data-id="'+esc(id)+'" data-path="'+esc(path)+'" style="display:grid;gap:12px"><label class="fld"><span>Where should it go?</span><select id="outTo">'+(own?'<option value="">Make it its own song</option>':'')+L.map(x=>'<option value="'+esc(x.id)+'">'+(own?'Into ':'')+esc(x.title)+'</option>').join('')+'</select></label>'+
+   (own?'<label class="fld" id="outNF"><span>Song title</span><input id="outN" maxlength="80" value="'+esc(outName(s,v))+'"></label>':'')+
+   '<p class="mut" style="margin:0">Its stems, recorded parts and your notes on it go too. '+(own?'Nothing gets deleted.':esc(s.title)+' stays, with no audio on it.')+'</p><p class="err" id="outE" role="alert"></p><div class="row" style="justify-content:flex-end"><button class="b ghost" type="button" id="sheetX2">Cancel</button><button class="b pri" type="submit">'+(own?'Take It Out':'Move It')+'</button></div></form>')}
+/* the new home is saved first, so a failed save can never lose the version */
+async function takeOut(id,path,to,title){const s=songs[id],v=s&&verOf(s,path);if(!v)throw new Error('That version is gone');const no=outBlock(v);if(no)throw new Error(no);
+  const cp=x=>JSON.parse(JSON.stringify(x)),mk=(s.marks||[]).filter(m=>m.ver===path),ids=mk.map(m=>String(m.id)),tk=(s.tasks||[]).filter(t=>t.mark!=null&&ids.includes(String(t.mark)));let d=to?songs[to]:null;if(to&&!d)throw new Error('That song is gone');
+  const n=d?cp(d):{id:uid(),title:String(title||'').trim().slice(0,80)||outName(s,v),w:0,l:0,inAlbum:!!s.inAlbum,order:(s.order??0)+.5,p:{},tasks:[],notes:{},created:Date.now(),alb:s.alb||album.id,...(s.fx?{fx:cp(s.fx)}:{}),...(s.mix?{mix:cp(s.mix)}:{})};
+  if(d&&curVer(d))n.play=curVer(d).path;else n.play=path;
+  n.audio=(n.audio||[]).concat([{...cp(v),v:nextV(n)}]);n.marks=(n.marks||[]).concat(cp(mk));n.tasks=(n.tasks||[]).concat(cp(tk));
+  const k='s'+n.id;clearTimeout(timers[k]);timers[k]=null;while(busy[k])await new Promise(r=>setTimeout(r,60));
+  busy[k]=true;try{await rpc('aq_save_song',{p_token:token(),p_id:n.id,p_data:n})}finally{busy[k]=false}n.saved=true;
+  if(d)Object.assign(d,n);else songs[n.id]=d=n;
+  if(again[k]){again[k]=null;saveSong(n.id,0)}s.audio=s.audio.filter(x=>x.path!==path);s.marks=(s.marks||[]).filter(m=>m.ver!==path);{const go=tk.map(t=>t.id);s.tasks=(s.tasks||[]).filter(t=>!go.includes(t.id))}if(s.play===path)s.play=null;saveSong(id,0);
+  if(!to&&d.inAlbum)reorder(tracks().map(x=>x.id));
+  if(viewVer===path)viewVer=null;if(QT&&QT.path===path)QT=null;
+  if(P.id===id&&P.path===path){if(BG.on)BG.on.id=d.id;if(to&&!BG.on)load(d.id,P.playing,P.buf?pos():0,path);else P.id=P.vid=d.id}
+  draw(true);drawPlayer();if(typeof stemPump==='function')setTimeout(stemPump,800);return d}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-vout]');if(!t)return;e.stopImmediatePropagation();const [id,p]=t.dataset.vout.split('|');outOpen(id,p)},true);
+document.addEventListener('change',e=>{if(e.target.id!=='outTo')return;const f=$('#outNF');if(f)f.hidden=!!e.target.value});
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='outF')return;e.preventDefault();const b=f.querySelector('[type=submit]');if(b.disabled)return;b.disabled=true;const to=$('#outTo').value;
+  try{const d=await takeOut(f.dataset.id,f.dataset.path,to,to?'':$('#outN').value);if(f.isConnected)closeSheet();toast(to?'Moved into '+d.title:d.title+' is its own song now')}catch(er){b.disabled=false;const x=$('#outE');if(x)x.textContent=up(er);else toast(up(er))}});
 
 /* ---------- the ⋯ menu on each song, and simple reordering ---------- */
 function rmenuOpen(btn){const s=songs[btn.dataset.rmenu];if(!s)return;let p=$('#rpop');if(!p){p=document.createElement('div');p.id='rpop';p.setAttribute('role','menu');document.body.appendChild(p)}
@@ -972,7 +1001,7 @@ function vTrack(V){
     '<div class="panel"><h3>Checklist <span class="dim" style="text-transform:none;letter-spacing:0;font-weight:500">'+ckSum(ckOf(s,'s'))+'</span></h3>'+ckHTML(ckOf(s,'s'),s.id)+'</div>'+
     '<div class="panel"><div class="row" role="tablist">'+[['lyrics','Lyrics'],['chords','Chords'],['gen','Notes']].map(([k,n])=>'<button type="button" class="pill" role="tab" data-nt="'+k+'" aria-selected="'+(noteTab===k)+'" aria-pressed="'+(noteTab===k)+'">'+n+((s.notes||{})[k]?' ·':'')+'</button>').join('')+'</div>'+
      '<label class="sr" for="noteIn">'+noteTab+'</label><textarea id="noteIn" data-k="'+noteTab+'" placeholder="'+(noteTab==='lyrics'?'Lyrics':noteTab==='chords'?'Chords, capo, tuning':'Anything about this song')+'">'+esc((s.notes||{})[noteTab]||'')+'</textarea></div>'+
-    '<div class="panel"><h3>Files</h3><div class="vlist">'+A.slice().reverse().map(v=>'<div class="vrow"><div style="min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">v'+(v.v||'?')+' · '+esc(v.name||'')+'</div><div class="vm">'+fmtY(new Date(v.at||0))+' · '+(v.bps||16)+'-bit '+Math.round((v.sr||44100)/100)/10+'k · '+mb(v.bytes||0)+(v.fx?' · bounce':'')+(v.stems?' · 4 stems':'')+'</div></div><div class="row" style="gap:2px;flex-wrap:nowrap"><button class="b ghost sm" type="button" data-vrep="'+esc(s.id)+'|'+esc(v.path)+'">Replace</button><a class="b ghost ib sm" href="'+esc(audioURL(v.path))+'" download aria-label="Download v'+(v.v||'')+'">'+IC.down+'</a><button class="b ghost ib sm bad" type="button" data-delv="'+esc(v.path)+'" aria-label="Delete v'+(v.v||'')+'">'+IC.trash+'</button></div></div>').join('')+'</div>'+
+    '<div class="panel"><h3>Files</h3><div class="vlist">'+A.slice().reverse().map(v=>'<div class="vrow"><div style="min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">v'+(v.v||'?')+' · '+esc(v.name||'')+'</div><div class="vm">'+fmtY(new Date(v.at||0))+' · '+(v.bps||16)+'-bit '+Math.round((v.sr||44100)/100)/10+'k · '+mb(v.bytes||0)+(v.fx?' · bounce':'')+(v.stems?' · 4 stems':'')+'</div></div><div class="row" style="gap:2px;flex-wrap:nowrap"><button class="b ghost sm" type="button" data-vrep="'+esc(s.id)+'|'+esc(v.path)+'">Replace</button>'+outBtn(s,v)+'<a class="b ghost ib sm" href="'+esc(audioURL(v.path))+'" download aria-label="Download v'+(v.v||'')+'">'+IC.down+'</a><button class="b ghost ib sm bad" type="button" data-delv="'+esc(v.path)+'" aria-label="Delete v'+(v.v||'')+'">'+IC.trash+'</button></div></div>').join('')+'</div>'+
      '<div class="row"><button class="b sm" type="button" id="tUp" data-ic="upload">Upload new version</button><button class="b ghost sm bad" type="button" id="tDel">Delete song</button></div></div>'+
    '</aside></div>';
   drawVers();drawQ();drawFeed();drawSongTasks();if(P.id===s.id&&P.buf)drawBig();else drawBigPk();
@@ -1033,7 +1062,7 @@ document.addEventListener('click',e=>{const pb=e.target.closest('.tpHead [data-p
 let CALM=(()=>{try{return localStorage.getItem('aqCalm')==='1'}catch(e){return false}})();
 function calmApply(){document.body.classList.toggle('calm',CALM);const b=$('#calmBtn');if(b)b.setAttribute('aria-pressed',CALM)}
 setTimeout(calmApply,0);
-document.addEventListener('click',e=>{if(!e.target.closest('#calmBtn'))return;CALM=!CALM;try{localStorage.setItem('aqCalm',CALM?'1':'0')}catch(er){}calmApply();if(CALM&&view==='plan')go('tracks');else draw(true);toast(CALM?'Calm mode on: dates, deadlines and business stuff are hidden':'Calm mode off')});
+document.addEventListener('click',e=>{if(!e.target.closest('#calmBtn'))return;CALM=!CALM;try{localStorage.setItem('aqCalm',CALM?'1':'0')}catch(er){}calmApply();if(CALM&&view==='plan')go('tracks');else draw(true);toast(CALM?'Calm mode on: progress, dates, deadlines and business stuff are hidden':'Calm mode off')});
 
 /* ---------- STOKED: how you feel about each song, with fire ---------- */
 const stokeOf=s=>Math.max(1,Math.min(10,+s.stoke||5)),STKC=['#7d8592','#8a8f98','#7c9fc7','#4f86e8','#3fa66a','#9bbf3a','#e9b62f','#f2a03d','#f08a4b','#e2553f'];
@@ -1069,16 +1098,16 @@ function progBy(k){const g=progress(),T=tracks(),n=T.length,at=(l,w)=>{const d=T
    case 'rel':{const r=relWork();return of(r.a,r.b,'released','release boxes')}case 'tasks':{const A=allTasks();return of(A.filter(t=>t.done).length,A.length,'done','tasks')}case 'plan':return of(album.sched.filter(isDone).length,album.sched.length,'of the plan done','milestones');
    case 'written':return at(1,'written');case 'demo':return at(2,'demoed');case 'tracked':return at(4,'tracked');case 'mixed':return at(6,'mixed');case 'mastered':return at(8,'mastered');
    case 'stoke':{const a=n?T.reduce((x,s)=>x+stokeOf(s),0)/n:0;return {f:a/10,t:(Math.round(a*10)/10)+' of 10 stoked',d:'Average of '+n+' song'+(n===1?'':'s')}}}
-  return {f:g.all,t:pct(g.all)+'% made',d:'Songs '+pct(g.songs3)+'% · Recordings '+pct(g.parts)+'% · Released '+pct(g.rel.f)+'%'}}
+  return {f:g.all,t:pct(g.all)+'% finished',d:'Songs '+pct(g.songs3)+'% · Recordings '+pct(g.parts)+'% · Released '+pct(g.rel.f)+'%'}}
 const pbKey=()=>PBASE[VS.pbase]?VS.pbase:'all';
 function progStrip(){if(!tracks().length)return '';const k=pbKey(),g=progBy(k),to={parts:'sheet',tasks:'todo',plan:'plan'}[k]||'prog';
-  return '<div class="pstrip"><button type="button" class="psgo" data-goview="'+to+'" aria-label="Album progress: '+esc(g.t)+', '+esc(g.d)+'. Open"><b>'+esc(g.t)+(g.f>=.8?' 🔥':'')+'</b><span class="pb2"><i style="width:'+pct(g.f)+'%"></i></span><span class="dim psd">'+esc(g.d)+'</span></button>'+(VS.listen?'':'<button type="button" class="b ghost sm" id="pbBtn" aria-haspopup="menu" title="Choose what the bar measures">'+esc(PBASE[k])+'<span class="car" aria-hidden="true"></span></button>')+'</div>'}
+  return '<div class="pstrip ncr"><button type="button" class="psgo" data-goview="'+to+'" aria-label="Album progress: '+esc(g.t)+', '+esc(g.d)+'. Open"><b>'+esc(g.t)+(g.f>=.8?' 🔥':'')+'</b><span class="pb2"><i style="width:'+pct(g.f)+'%"></i></span><span class="dim psd">'+esc(g.d)+'</span></button>'+(VS.listen?'':'<button type="button" class="b ghost sm" id="pbBtn" aria-haspopup="menu" title="Choose what the bar measures">'+esc(PBASE[k])+'<span class="car" aria-hidden="true"></span></button>')+'</div>'}
 const pbItems=()=>[{h:'Measure progress by'},...Object.entries(PBASE).map(([k,n])=>({n,pick:pbKey()===k,f:()=>vsSet('pbase',k)})),'-',{n:'Hide the progress bar',ic:'eye',f:()=>{vsSet('prog',0);toast('Hidden. Turn it back on under View')}}];
 document.addEventListener('click',e=>{const b=e.target.closest('#pbBtn');if(b){const r=b.getBoundingClientRect();popMenu(r.right,r.bottom+4,pbItems,true)}});
 let stSort='order';
 function vProg(V){const g=progress(),T=tracks(),L=stSort==='stoke'?T.slice().sort((a,b)=>stokeOf(b)-stokeOf(a)):T,hot=T.filter(s=>stokeOf(s)>=9).length;
   V.innerHTML='<div class="kicker">Progress</div><h1 style="margin:0 0 18px">'+esc(album.title||'Your record')+'</h1>'+
-   '<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="font-size:22px">'+pct(g.all)+'% made'+(g.all>=.8?' 🔥':'')+'</h2><span class="dim">'+g.n+' track'+(g.n===1?'':'s')+(hot?' · '+hot+' on fire':'')+'</span></div>'+
+   '<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="font-size:22px">'+pct(g.all)+'% finished'+(g.all>=.8?' 🔥':'')+'</h2><span class="dim">'+g.n+' track'+(g.n===1?'':'s')+(hot?' · '+hot+' on fire':'')+'</span></div>'+
     '<div class="pb2 pbig" style="margin-top:12px" role="progressbar" aria-valuenow="'+pct(g.all)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Whole record"><i style="width:'+pct(g.all)+'%"></i></div>'+
     '<div class="pgrid">'+[['tracks','Songs',g.wr,g.n,g.songs3,'written'],['sheet','Recordings',g.pd,g.pa,g.parts,'parts recorded'],['todo','Released',g.rel.a,g.rel.b,g.rel.f,'release steps done']].map(([v,n,a,b,f,w])=>'<button type="button" class="stat pst" data-goview="'+v+'"><span class="lbl">'+n+'</span><span class="big">'+pct(f)+'%</span><span class="pb2"><i style="width:'+pct(f)+'%"></i></span><span class="lbl">'+a+' of '+b+' '+w+'</span></button>').join('')+'</div>'+
     '<p class="dim" style="font-size:12px;margin:12px 0 0">The total is the average of these three. Tap one to work on it.</p></div>'+

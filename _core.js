@@ -77,9 +77,9 @@ async function uploadAudio(id,file,say,opt){
     s.audio=s.audio||[];const meta={path,name:(opt&&opt.name||file.name).slice(0,120),bytes:blob.size,dur:Math.round(dur*10)/10,sr:p.sr,bps:p.bps,ch:p.ch,src:p.src,at:Date.now(),...(opt&&opt.fx?{fx:true}:{})};
     if(opt&&opt.replace){const v=s.audio.find(x=>x.path===opt.replace);if(!v)throw new Error('That version is gone');const old=v.path;['pk','stems','nostems','dubs','base','fx'].forEach(k=>delete v[k]);Object.assign(v,meta,{replaced:Date.now()});
       if(s.play===old)s.play=path;(s.marks||[]).forEach(m=>{if(m.ver===old)m.ver=path});saveSong(id,0);say('Replaced v'+(v.v||'')+' with '+file.name+'.','done');draw();if(typeof stemPump==='function')setTimeout(stemPump,800);return true}
-    s.audio.push({...meta,v:s.audio.length+1});
+    const vn=Math.max(0,...s.audio.map(x=>x.v||0))+1;s.audio.push({...meta,v:vn});
     s.play=path;saveSong(id,0);
-    say('Saved v'+s.audio.length+' as '+p.bps+'-bit FLAC, '+mb(blob.size)+(note.length?' ('+note.join(', ')+')':'')+'.','done');
+    say('Saved v'+vn+' as '+p.bps+'-bit FLAC, '+mb(blob.size)+(note.length?' ('+note.join(', ')+')':'')+'.','done');
     draw();if(typeof stemPump==='function'&&!SQ.bad[path])setTimeout(stemPump,800);return true;
   }catch(e){say(up(e),'bad');return false}
   finally{upBusy=false}
