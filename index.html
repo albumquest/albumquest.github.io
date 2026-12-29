@@ -431,6 +431,29 @@ div.pstrip{cursor:default;padding:6px 8px 6px 16px;gap:8px}.psgo{flex:1;min-widt
 }
 .tk.rec,[data-recbtn]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.tk.rec.punching{background:#ffdcd6!important;box-shadow:0 0 0 3px #e0352b55!important}
 .recsp{font-size:11px;font-weight:600;color:var(--accTx)}
+.xtop{gap:10px;margin:0 0 16px;flex-wrap:wrap}.xtop input{width:220px}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px 16px}
+.xcard{min-width:0}.xart{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--hov),var(--pan2));border:1px solid var(--line);margin:0 0 8px}
+.xart img{width:100%;height:100%;object-fit:cover;display:block}.xph{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}.xph svg{width:40%;height:40%}
+.xpb{position:absolute;right:10px;bottom:10px;box-shadow:0 6px 16px var(--shade)}
+.xopen{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--tx);font-size:11px;font-weight:700}.xopen svg{width:13px;height:13px}
+.xopen.st{position:static;background:var(--pan2)}
+.xt{display:block;background:none;border:0;padding:0;color:var(--tx);font-weight:600;font-size:15px;text-align:left;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xt:hover{color:var(--accTx)}
+.xby{font-size:12px;color:var(--mut);margin:2px 0 0;overflow:hidden;text-overflow:ellipsis}.lnk{background:none;border:0;padding:0;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.xstats{display:flex;gap:12px;margin:6px 0 0}.xs{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:2px 0;color:var(--mut);font-size:12px;cursor:pointer}.xs svg{width:15px;height:15px}.xs.on{color:#e0355a}.xs:hover{color:var(--tx)}
+.b.on svg{color:#e0355a}
+.xhead{display:flex;gap:22px;align-items:flex-end;margin:4px 0 14px}.xbig{width:200px;height:200px;flex:none;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--hov),var(--pan2));position:relative;box-shadow:0 10px 30px var(--shade)}.xbig img{width:100%;height:100%;object-fit:cover}
+.xtitle{font-size:32px;margin:2px 0 4px;overflow-wrap:anywhere}.xnote{white-space:pre-wrap;margin:0 0 14px;color:var(--mut);max-width:70ch}
+.xwave{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--pan);padding:12px 12px 6px}.xwave canvas{width:100%;height:80px;display:block;cursor:pointer}.xwave .marks{position:absolute;left:12px;right:12px;top:4px;height:10px}
+.xwave .mk{position:absolute;top:0;width:10px;height:10px;margin-left:-5px;border-radius:50%;border:0;background:var(--blu);cursor:pointer;padding:0}
+.xcf{display:grid;gap:8px;margin:0 0 14px}.xcf textarea{width:100%;resize:vertical}
+.xcl{list-style:none;margin:0;padding:0;display:grid;gap:12px}.xcl li{border-top:1px solid var(--line);padding-top:10px}.xch{display:flex;align-items:center;gap:8px;font-size:13px}.xcl p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.xrr{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;padding:6px;border-radius:10px;cursor:pointer;text-align:left;color:var(--tx)}.xrr:hover{background:var(--pan2)}
+.xrart{width:44px;height:44px;border-radius:8px;overflow:hidden;flex:none;background:var(--pan2);display:grid;place-items:center;color:var(--dim)}.xrart img{width:100%;height:100%;object-fit:cover}.xrart svg{width:22px}
+.xrr b{display:block;font-weight:600}.xrr small{color:var(--mut);font-size:12px}
+.xpf{display:grid;gap:12px}.xpf label:not(.sw){display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}.xpf textarea{resize:vertical}
+.xpick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;max-height:50vh;overflow:auto}.xrep{display:grid;gap:10px;max-height:65vh;overflow:auto}
+@media (max-width:760px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.xtop input{width:100%}.xtop form{width:100%;margin:0!important}.xhead{flex-direction:column;align-items:flex-start}.xbig{width:150px;height:150px}.xtitle{font-size:24px}}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -657,6 +680,7 @@ body.shv #player{left:0}
     <button type="button" id="brand" title="All albums" aria-label="HAQ, go to all albums"><img class="haqlogo" src="logo.png" alt=""></button>
     <div class="sgrp"><nav id="nav" aria-label="Sections" style="display:grid;gap:2px">
       <button type="button" class="sitem" data-view="home"><span class="th" data-ic="home"></span><span class="lab">Albums</span></button>
+      <button type="button" class="sitem" data-view="explore"><span class="th" data-ic="compass"></span><span class="lab">Explore</span></button>
       <h3 id="navAlb"></h3>
       <button type="button" class="sitem" data-view="tracks"><span class="th" data-ic="list"></span><span class="lab">Tracks</span></button>
       <button type="button" class="sitem" data-view="prog"><span class="th" data-ic="flame"></span><span class="lab">Progress</span><span class="badge" id="progN" hidden></span></button>
@@ -747,6 +771,12 @@ const IC={play:sv('<path d="M7 4.5v15l13-7.5z"/>',1),pause:sv('<rect x="6" y="4.
  open:sv('<path d="M9 6l6 6-6 6"/>'),
  guitar:sv('<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 14v5.500M15 14v5.500"/><path d="M9 5v8M15 5v8" stroke-width="3.400" stroke-linecap="butt"/>'),
  folder:sv('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>').replace('class="i"','class="i" style="display:inline;vertical-align:-3px;margin-right:4px"'),
+ compass:sv('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
+ heart:sv('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
+ heartF:sv('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',1),
+ remix:sv('<path d="M4 8h11l-3-3M20 16H9l3 3"/><path d="M15 8a5 5 0 0 1 5 5M9 16a5 5 0 0 1-5-5"/>'),
+ flag:sv('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
+ msg:sv('<path d="M4 5h16v11H9l-5 4z"/>'),
  check:sv('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.5l3 3 5-6"/>'),
  plus:sv('<path d="M12 5v14M5 12h14"/>'),disc:sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>'),dots:sv('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',1),
  chev:sv('<path d="M15 18l-6-6 6-6"/>'),msg:sv('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),send:sv('<path d="M4 12l16-8-6 16-2-7z"/>'),link:sv('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
@@ -1086,15 +1116,15 @@ setInterval(()=>{if(P.playing||BG.on)msPos()},2000);
 let CVc=null;const CV=()=>{if(CVc)return CVc;const g=getComputedStyle(document.documentElement),v=k=>g.getPropertyValue(k).trim();return CVc={off:v('--wOff'),on:v('--acc'),head:v('--head'),loop:v('--loop')||'#5fcf9b22',dim:v('--dim'),mini:v('--wOff'),mini0:v('--line')}};
 /* ---------- navigation ---------- */
 let view='home',trackId=null;
-const VIEWS={home:vHome,prog:vProg,sheet:vSheet,tracks:vTracks,todo:vTodo,track:vTrack,plan:vPlan,deck:vDeck,share:vShare};
-function go(v,arg){if(REC.on&&v!=='deck'&&!(v==='track'&&arg===REC.id))recStop();if(!(v==='track'&&arg===trackId))QT=null,['lyrics','chords'].forEach(k=>QE[k]=false),CSEL=null;if(v==='track'&&!songs[arg])v='tracks';view=VIEWS[v]?v:'home';stkEdit=null;popClose();trackId=v==='track'?arg:null;try{history.replaceState(null,'','#'+view+(trackId?'/'+trackId:''))}catch(e){}
+const VIEWS={explore:vExplore,post:vPost,home:vHome,prog:vProg,sheet:vSheet,tracks:vTracks,todo:vTodo,track:vTrack,plan:vPlan,deck:vDeck,share:vShare};
+function go(v,arg){if(REC.on&&v!=='deck'&&!(v==='track'&&arg===REC.id))recStop();if(!(v==='track'&&arg===trackId))QT=null,['lyrics','chords'].forEach(k=>QE[k]=false),CSEL=null;if(v==='track'&&!songs[arg])v='tracks';view=VIEWS[v]?v:'home';stkEdit=null;popClose();trackId=v==='track'?arg:null;if(v==='post'&&arg!=null)XP.postId=+arg;try{history.replaceState(null,'','#'+view+(trackId?'/'+trackId:view==='post'&&XP.postId?'/'+XP.postId:''))}catch(e){}
   document.body.classList.remove('sideOpen');draw(true);window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('#nav [data-view]');if(b)go(b.dataset.view)});
 function draw(full){if(SHV)return;drawSide();const V=$('#view');if(full||!V.contains(document.activeElement)||document.activeElement===document.body){VIEWS[view](V);paintIcons(V)}drawPlayer()}
 function onTick(){if(view==='deck')drawDeck();else if(view==='track')drawBig();else miniHead()}
 function onLoaded(){if(view==='deck')draw(true);else if(view==='track'){drawBig();drawVers()}draw(false)}
 function drawSide(){
-  $$('#nav [data-view]').forEach(b=>b.setAttribute('aria-current',(b.dataset.view===view||(view==='track'&&b.dataset.view==='tracks'))?'page':'false'));
+  $$('#nav [data-view]').forEach(b=>b.setAttribute('aria-current',(b.dataset.view===view||(view==='track'&&b.dataset.view==='tracks')||(view==='post'&&b.dataset.view==='explore'))?'page':'false'));
   const R=recList().filter(r=>r.cur||!r.a.archived).sort((x,y)=>x.cur?-1:y.cur?1:(y.a.created||0)-(x.a.created||0));
   $('#recNav').innerHTML=R.map(r=>'<button type="button" class="sitem" data-sw="'+esc(r.id)+'"'+(r.cur&&view!=='home'?' aria-current="true"':'')+' data-cur="'+(r.cur?1:0)+'"><span class="th">'+(artOf(r)?'<img src="'+artOf(r)+'" alt="">':IC.disc)+'</span><span class="lab">'+esc(r.a.title||'Untitled record')+'</span></button>').join('')+
    '<button type="button" class="sitem" id="recNew"><span class="th">'+IC.plus+'</span><span class="lab">New album</span></button>';
@@ -1272,7 +1302,7 @@ let vOpen=null,replaceFor=null,bsOpen=true;
 document.addEventListener('toggle',e=>{if(e.target.id==='bsF')bsOpen=e.target.open},true);
 function verDrawer(s){const A=(s.audio||[]).slice().reverse(),cv=curVer(s);return '<div class="vdrawer" role="list" aria-label="Versions of '+esc(s.title)+'">'+A.map(v=>{const on=P.id===s.id&&P.path===v.path&&P.playing;
   return '<div class="vdr" role="listitem"><button type="button" class="pb" data-vplay="'+esc(s.id)+'|'+esc(v.path)+'" data-title="v'+(v.v||'')+'" aria-label="'+(on?'Pause':'Play')+' v'+(v.v||'')+'">'+(on?IC.pause:IC.play)+'</button><b>v'+(v.v||'?')+'</b><span class="vdn">'+esc(v.name||'')+'</span><span class="dim">'+esc(fmt(new Date(v.at||0)))+' · '+mmss(v.dur)+(v.stems?' · stems':'')+(dubsOf(v).length?' · '+dubsOf(v).length+' overdub'+(dubsOf(v).length>1?'s':''):'')+'</span>'+
-   (cv&&cv.path===v.path?'<span class="cur">Current</span>':'<button class="b ghost sm" type="button" data-vcur="'+esc(s.id)+'|'+esc(v.path)+'">Make current</button>')+'<button class="b ghost sm" type="button" data-vrep="'+esc(s.id)+'|'+esc(v.path)+'">Replace</button>'+outBtn(s,v)+'</div>'}).join('')+
+   (cv&&cv.path===v.path?'<span class="cur">Current</span>':'<button class="b ghost sm" type="button" data-vcur="'+esc(s.id)+'|'+esc(v.path)+'">Make current</button>')+(v.foreign?'<span class="dim" style="font-size:12px">'+esc(v.by||'')+'’s original</span>':'<button class="b ghost sm" type="button" data-vrep="'+esc(s.id)+'|'+esc(v.path)+'">Replace</button>'+outBtn(s,v))+'</div>'}).join('')+
   '<div class="vdr"><button class="b sm" type="button" data-vnew="'+esc(s.id)+'" data-ic="upload">Add a version</button><span class="dim" style="font-size:12px">Replace swaps in a new file and keeps that version’s number and notes.</span></div></div>'}
 async function replaceVersion(id,oldPath,file,say){const s=songs[id];if(!s)return;const v=(s.audio||[]).find(x=>x.path===oldPath);if(!v)return;
   const extra=[];if(v.stems)STEMS.forEach(([k])=>v.stems[k]&&extra.push(v.stems[k].path));dubsOf(v).forEach(d=>{if(!dubUsed(d.path,(_,x)=>x===v))extra.push(d.path)});
@@ -1322,7 +1352,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='outF')r
 /* ---------- the ⋯ menu on each song, and simple reordering ---------- */
 function rmenuOpen(btn){const s=songs[btn.dataset.rmenu];if(!s)return;let p=$('#rpop');if(!p){p=document.createElement('div');p.id='rpop';p.setAttribute('role','menu');document.body.appendChild(p)}
   const T=tracks(),i=T.findIndex(x=>x.id===s.id),rec=s.inAlbum&&!VS.sort,it=(k,ic,lab,dis,cls)=>'<button type="button" role="menuitem" data-ract="'+k+'"'+(dis?' disabled':'')+(cls?' class="'+cls+'"':'')+'>'+IC[ic]+lab+'</button>';
-  p.innerHTML=it('open','open','Open song')+it('rename','edit','Rename')+it('tags','tag','Tags...')+it('inst','guitar','Instruments...')+it('upload','upload','Upload a new version')+it('dl','down','Download current version',!curVer(s))+
+  p.innerHTML=it('open','open','Open song')+it('rename','edit','Rename')+it('xpost','compass','Post to Explore')+it('tags','tag','Tags...')+it('inst','guitar','Instruments...')+it('upload','upload','Upload a new version')+it('dl','down','Download current version',!curVer(s))+
    (rec?'<hr>'+it('up','up','Move up',i<=0)+it('down','dn','Move down',i>=T.length-1)+it('top','up','Move to the top',i<=0)+it('bottom','dn','Move to the bottom',i>=T.length-1):'')+
    '<hr>'+it('rec',s.inAlbum?'folder':'plus',s.inAlbum?'Move to B-sides':'Put on the record')+it('del','trash','Delete song',false,'bad');
   p.hidden=false;p.dataset.for=s.id;const r=btn.getBoundingClientRect(),h=p.offsetHeight,w=p.offsetWidth;p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';p.style.top=(r.bottom+4+h>innerHeight-90?Math.max(8,r.top-h-4):r.bottom+4)+'px';
@@ -1342,7 +1372,7 @@ async function deleteSong(id){const s=songs[id];if(!s)return;const A=s.audio||[]
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rmenu]');if(b){e.stopPropagation();const p=$('#rpop');if(p&&!p.hidden&&p.dataset.for===b.dataset.rmenu){rmenuClose();return}rmenuOpen(b);return}
   const a=e.target.closest('#rpop [data-ract]');if(!a){if(!e.target.closest('#rpop'))rmenuClose();return}e.stopImmediatePropagation();const id=$('#rpop').dataset.for,s=songs[id];rmenuClose();if(!s)return;const ids=tracks().map(x=>x.id),i=ids.indexOf(id);
   switch(a.dataset.ract){case 'dl':dlSong(s);break;case 'open':go('track',id);break;case 'rename':renameInline(id);break;case 'tags':{const d=document.querySelector('[data-vfor="'+CSS.escape(id)+'"]');if(d)vibePop(d);break}case 'inst':{const d=document.querySelector('[data-rmenu="'+CSS.escape(id)+'"]');if(d)instPop(d,id);break}
-   case 'upload':pickFor=id;$('#fileIn').click();break;case 'up':moveTrack(id,i-1);break;case 'down':moveTrack(id,i+1);break;case 'top':moveTrack(id,0);break;case 'bottom':moveTrack(id,ids.length);break;
+   case 'xpost':postSheet(id);break;case 'upload':pickFor=id;$('#fileIn').click();break;case 'up':moveTrack(id,i-1);break;case 'down':moveTrack(id,i+1);break;case 'top':moveTrack(id,0);break;case 'bottom':moveTrack(id,ids.length);break;
    case 'rec':s.inAlbum=!s.inAlbum;if(s.inAlbum)s.order=tracks().length;saveSong(id,0);reorder(tracks().map(x=>x.id));draw(true);toast(s.inAlbum?'On the record':'Moved to B-sides');break;case 'del':deleteSong(id)}},true);
 document.addEventListener('keydown',e=>{const p=$('#rpop');if(!p||p.hidden)return;if(e.key==='Escape'){const id=p.dataset.for;rmenuClose();const b=document.querySelector('[data-rmenu="'+CSS.escape(id)+'"]');if(b)b.focus()}
   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const B=[...p.querySelectorAll('button:not([disabled])')],k=B.indexOf(document.activeElement);B[(k+(e.key==='ArrowDown'?1:-1)+B.length)%B.length].focus()}});
@@ -1366,7 +1396,7 @@ function vTrack(V){
   const l=lvlOf(s);
   V.innerHTML='<button class="b ghost sm back" type="button" data-goview="tracks" data-ic="chev">'+esc(album.title||'Record')+'</button>'+
    '<div class="tpHead">'+(cv?'<button class="b pri circle" type="button" data-playing="'+esc(s.id)+'" data-title="'+esc(s.title)+'" aria-label="Play">'+IC.play+'</button>':'')+'<div style="flex:1;min-width:0"><label class="sr" for="tTitle">Title</label><input class="titleIn" id="tTitle" value="'+esc(s.title)+'" maxlength="80"><div class="pmeta" style="margin:2px 0 0">'+stageTag(s)+'<span>'+(s.inAlbum?'Track '+(tracks().findIndex(x=>x.id===s.id)+1)+'<span class="otr"> on the record</span>':'Not on the record')+'</span><span>'+A.length+' version'+(A.length===1?'':'s')+'</span></div></div>'+
-   '<button class="b" type="button" id="tOn">'+(s.inAlbum?'On the record ✓':'Add to record')+'</button></div>'+
+   '<button class="b" type="button" data-xpost="'+esc(s.id)+'" data-ic="compass">'+((s.posts||[]).length?'Posted ✓':'Post to Explore')+'</button><button class="b" type="button" id="tOn">'+(s.inAlbum?'On the record ✓':'Add to record')+'</button></div>'+
    '<div class="tp"><div>'+
     '<div class="wavebox">'+(A.length?'<canvas id="bigWave" width="1600" height="264" aria-label="Waveform. Click to play from that spot."></canvas><div class="marks" id="marks"></div><div class="wtime"><span id="wCur">0:00</span><span id="wDur">'+mmss((A.find(v=>v.path===viewVer)||cv||{}).dur)+'</span></div>':'<div class="drop" id="tDrop" role="button" tabindex="0" style="margin:0"><b>Drop the first version here</b> or click to upload.</div>')+'</div>'+
     '<div class="vers" id="vers" role="group" aria-label="Versions"></div><div id="quick"></div>'+
@@ -1380,7 +1410,7 @@ function vTrack(V){
     '<div class="panel"><div class="row" style="justify-content:space-between"><h3>Instruments</h3><span class="dim" style="font-size:12px">'+(s.inst||[]).length+' picked</span></div><div class="stages" role="group" aria-label="Instruments you want on this song">'+instDefs().map(x=>'<button type="button" class="pill" data-instt="'+esc(s.id)+'|'+esc(x.id)+'" aria-pressed="'+(s.inst||[]).includes(x.id)+'">'+esc(x.n)+'</button>').join('')+'</div><p class="dim" style="font-size:12px;margin:0">What you pick here shows up in the Tracker as a part to record.</p><form class="row" data-instadd="'+esc(s.id)+'" style="flex-wrap:nowrap"><label class="sr" for="instNew">Add an instrument</label><input id="instNew" placeholder="Add one, like Theremin" maxlength="24"><button class="b sm" type="submit">Add</button></form></div>'+
     '<div class="panel"><h3>Checklist <span class="dim" style="text-transform:none;letter-spacing:0;font-weight:500">'+ckSum(ckOf(s,'s'))+'</span></h3>'+ckHTML(ckOf(s,'s'),s.id)+'</div>'+
     '<div class="panel"><h3>Notes</h3><label class="sr" for="noteIn">Notes</label><textarea id="noteIn" data-k="gen" placeholder="Anything about this song">'+esc((s.notes||{}).gen||'')+'</textarea></div>'+
-    '<div class="panel"><h3>Files</h3><div class="vlist">'+A.slice().reverse().map(v=>'<div class="vrow"><div style="min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">v'+(v.v||'?')+' · '+esc(v.name||'')+'</div><div class="vm">'+fmtY(new Date(v.at||0))+' · '+(v.bps||16)+'-bit '+Math.round((v.sr||44100)/100)/10+'k · '+mb(v.bytes||0)+(v.fx?' · bounce':'')+(v.stems?' · 4 stems':'')+'</div></div><div class="row" style="gap:2px;flex-wrap:nowrap"><button class="b ghost sm" type="button" data-vrep="'+esc(s.id)+'|'+esc(v.path)+'">Replace</button>'+outBtn(s,v)+'<a class="b ghost ib sm" href="'+esc(audioURL(v.path))+'" download aria-label="Download v'+(v.v||'')+'">'+IC.down+'</a><button class="b ghost ib sm bad" type="button" data-delv="'+esc(v.path)+'" aria-label="Delete v'+(v.v||'')+'">'+IC.trash+'</button></div></div>').join('')+'</div>'+
+    '<div class="panel"><h3>Files</h3><div class="vlist">'+A.slice().reverse().map(v=>'<div class="vrow"><div style="min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">v'+(v.v||'?')+' · '+esc(v.name||'')+'</div><div class="vm">'+fmtY(new Date(v.at||0))+' · '+(v.bps||16)+'-bit '+Math.round((v.sr||44100)/100)/10+'k · '+mb(v.bytes||0)+(v.fx?' · bounce':'')+(v.stems?' · 4 stems':'')+'</div></div><div class="row" style="gap:2px;flex-wrap:nowrap">'+(v.foreign?'<span class="dim" style="font-size:12px;padding:0 6px">'+esc(v.by||'')+'’s original</span>':'<button class="b ghost sm" type="button" data-vrep="'+esc(s.id)+'|'+esc(v.path)+'">Replace</button>'+outBtn(s,v)+'<a class="b ghost ib sm" href="'+esc(audioURL(v.path))+'" download aria-label="Download v'+(v.v||'')+'">'+IC.down+'</a>')+'<button class="b ghost ib sm bad" type="button" data-delv="'+esc(v.path)+'" aria-label="Delete v'+(v.v||'')+'">'+IC.trash+'</button></div></div>').join('')+'</div>'+
      '<div class="row"><button class="b sm" type="button" id="tUp" data-ic="upload">Upload new version</button><button class="b ghost sm bad" type="button" id="tDel">Delete song</button></div></div>'+
    '</aside></div>';
   drawVers();drawQ();drawFeed();drawSongTasks();if(P.id===s.id&&P.buf)drawBig();else drawBigPk();
@@ -1762,7 +1792,7 @@ async function stemBufs(v){if(STEMBUF[v.path])return STEMBUF[v.path];ensureCtx()
   Object.keys(STEMBUF).forEach(k=>{if(k!==P.path)delete STEMBUF[k]});return STEMBUF[v.path]=o}
 async function stemsSet(on){const v=curV();if(!on||!v||!v.stems){P.stem.on=false;if(P.playing)startSrc(pos());drawSnd();drawPlayer();return}
   P.stem.on=true;P.stem.path=v.path;if(!P.stem.bufs){drawSnd();try{const b=await stemBufs(v);if(P.path!==v.path)return;P.stem.bufs=b}catch(er){P.stem.on=false;P.stem.bad=v.path;toast(up(er))}}
-  if(P.playing)startSrc(pos());drawSnd();drawPlayer()}
+  if(P.playing)startSrc(pos());drawSnd();drawPlayer();if(view==='deck'&&!REC.on)draw(true)}
 function afterLoad(id,v){const s=songs[id];if(s&&v.stems&&(!s.mix||s.mix.on!==false)&&(view==='deck'||!mixFlat(s)||!$('#snd').hidden&&sndTab==='stems'))stemsSet(true);drawSnd()}
 /* ---------- stems, always on: every song's current version gets split in the background, one at a time ---------- */
 const SQ={run:false,pause:false,full:false,first:null,force:false,bad:{},fails:0},STEM_ROOM=104857600;let SW=null;
@@ -1966,6 +1996,140 @@ async function punchIn(){const s=curSong(),v=curV();if(!s||!v||!P.buf||REC.on||R
  document.addEventListener('pointerup',up2,true);document.addEventListener('pointercancel',up2,true);
  document.addEventListener('click',e=>{if(REC.skipClick&&e.target.closest&&e.target.closest(holdSel)){e.stopImmediatePropagation();e.preventDefault();REC.skipClick=false}},true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(holdSel))e.preventDefault()},true)}
+
+/* ---------- EXPLORE: songs HAQ artists share; listen, comment, like, remix the open ones ---------- */
+const XP={sort:'new',q:'',items:[],off:0,done:false,loading:false,loaded:false,err:null,post:null,postId:null,admin:null,el:null,playing:null,played:{}};
+const xRpc=(fn,a)=>rpc(fn,Object.assign({p_token:token()},a||{}));
+const timeAgo=t=>{const d=(Date.now()-new Date(t))/1000;return d<60?'just now':d<3600?Math.floor(d/60)+'m ago':d<86400?Math.floor(d/3600)+'h ago':d<604800?Math.floor(d/86400)+'d ago':fmt(new Date(t))};
+function xAudio(){if(!XP.el){const a=XP.el=new Audio();a.preload='metadata';a.crossOrigin='anonymous';['play','pause','ended','timeupdate','loadedmetadata'].forEach(ev=>a.addEventListener(ev,()=>{if(ev==='ended')XP.playing=null;xSync()}))}return XP.el}
+/* only one thing plays at a time: Explore pauses your own player and the other way round */
+function xPlay(post){const a=xAudio();if(isOn())toggle();if(XP.playing===post.id&&!a.paused){a.pause();return}
+  if(XP.playing!==post.id){a.src=audioURL(post.path);XP.playing=post.id;XP.cur=post;if(!XP.played[post.id]){XP.played[post.id]=1;xRpc('aq_post_play',{p_id:post.id}).catch(()=>{})}}
+  a.play().catch(er=>toast('Couldn’t play that: '+up(er)))}
+setInterval(()=>{if(XP.el&&!XP.el.paused&&isOn())XP.el.pause()},400);
+function xSync(){const a=XP.el,on=a&&!a.paused;$$('[data-xplay]').forEach(b=>{const me=on&&+b.dataset.xplay===XP.playing;b.innerHTML=me?IC.pause:IC.play;b.setAttribute('aria-label',(me?'Pause ':'Play ')+(b.dataset.t||''))});
+  if(view==='post')xWave()}
+function xCard(p){return '<article class="xcard"><div class="xart">'+(p.art?'<img src="'+esc(p.art)+'" alt="">':'<span class="xph">'+IC.disc+'</span>')+
+  '<button type="button" class="b pri circle xpb" data-xplay="'+p.id+'" data-t="'+esc(p.title)+'" aria-label="Play '+esc(p.title)+'">'+(XP.playing===p.id&&XP.el&&!XP.el.paused?IC.pause:IC.play)+'</button>'+(p.allow_remix?'<span class="xopen" title="The artist is open to remixes">'+IC.remix+'Open</span>':'')+'</div>'+
+  '<button type="button" class="xt" data-xopen="'+p.id+'">'+esc(p.title)+'</button><div class="xby">'+esc(p.artist)+(p.mine?' · you':'')+' · '+timeAgo(p.created)+'</div>'+
+  (p.orig?'<div class="xby">Remix of <button type="button" class="lnk" data-xopen="'+p.orig.id+'">'+esc(p.orig.title)+'</button> by '+esc(p.orig.artist)+'</div>':'')+
+  '<div class="xstats"><button type="button" class="xs'+(p.liked?' on':'')+'" data-xlike="'+p.id+'" aria-pressed="'+!!p.liked+'" aria-label="Like '+esc(p.title)+'">'+(p.liked?IC.heartF:IC.heart)+'<span>'+p.likes+'</span></button><button type="button" class="xs" data-xopen="'+p.id+'" aria-label="Comments">'+IC.msg+'<span>'+p.comments+'</span></button>'+(p.remixes?'<span class="xs" title="Remixes">'+IC.remix+'<span>'+p.remixes+'</span></span>':'')+'</div></article>'}
+async function xLoad(more){if(XP.loading)return;XP.loading=true;XP.err=null;if(!more){XP.off=0;XP.done=false}
+  try{const r=await xRpc('aq_explore',{p_sort:XP.sort,p_offset:XP.off,p_q:XP.q||null});const L=Array.isArray(r)?r:[];XP.items=more?XP.items.concat(L):L;XP.off+=L.length;XP.done=L.length<24;XP.loaded=true}
+  catch(er){XP.err=up(er)}XP.loading=false;if(view==='explore')draw(true)}
+function vExplore(V){if(!XP.loaded&&!XP.loading){xLoad();if(XP.admin==null)xRpc('aq_admin_reports').then(r=>{XP.admin=true;XP.reports=r||[];if(view==='explore')draw(true)}).catch(()=>{XP.admin=false})}
+  const tabs=[['new','New'],['top','Most liked'],['remixes','Remixes'],['open','Open to remix'],['mine','My posts']];
+  V.innerHTML='<div class="kicker">Explore</div><div class="row" style="justify-content:space-between;margin:0 0 6px"><h1>Explore</h1><div class="row">'+(XP.admin?'<button class="b ghost" type="button" id="xRep" data-ic="flag">Reports'+((XP.reports||[]).length?' ('+XP.reports.length+')':'')+'</button>':'')+'<button class="b pri" type="button" id="xNew" data-ic="compass">Post a song</button></div></div>'+
+   '<p class="mut" style="margin:0 0 14px">Songs other HAQ artists shared. Listen, leave notes at the moment you’re hearing, and remix the ones marked Open.</p>'+
+   '<div class="row xtop"><div class="row" role="group" aria-label="Show">'+tabs.map(([k,n])=>'<button type="button" class="pill" data-xsort="'+k+'" aria-pressed="'+(XP.sort===k)+'">'+n+'</button>').join('')+'</div>'+
+   '<form id="xSearchF" class="row" style="flex-wrap:nowrap;margin-left:auto"><label class="sr" for="xQ">Search Explore</label><input id="xQ" type="search" placeholder="Search songs or artists" value="'+esc(XP.q)+'" maxlength="60"></form></div>'+
+   (XP.err?'<p class="err">'+esc(XP.err)+' <button class="b ghost sm" type="button" id="xRetry">Try again</button></p>':'')+
+   (!XP.loaded?'<p class="mut">Loading…</p>':XP.items.length?'<div class="xgrid">'+XP.items.map(xCard).join('')+'</div>'+(XP.done?'':'<div style="text-align:center;margin:18px 0"><button class="b" type="button" id="xMore">'+(XP.loading?'Loading…':'Load more')+'</button></div>'):
+     '<div class="card" style="text-align:center;padding:28px"><b>'+(XP.q?'Nothing matches that.':XP.sort==='mine'?'You haven’t posted anything yet.':'Nothing here yet.')+'</b><p class="mut" style="margin:6px 0 14px">Post a song from its page, or from the ⋯ menu on any track.</p><button class="b pri" type="button" id="xNew2">Post a song</button></div>');
+}
+/* the post page */
+async function xOpen(id){XP.postId=+id;XP.post=null;XP.perr=null;go('post',id);try{XP.post=await xRpc('aq_post_get',{p_id:+id})}catch(er){XP.perr=up(er)}if(view==='post'&&XP.postId===+id)draw(true)}
+function vPost(V){const p=XP.post;if(!p||p.id!==XP.postId){if(!XP.perr&&XP.postId&&!XP.loadingPost){XP.loadingPost=true;xRpc('aq_post_get',{p_id:XP.postId}).then(r=>{XP.post=r}).catch(er=>{XP.perr=up(er)}).finally(()=>{XP.loadingPost=false;if(view==='post')draw(true)})}
+    V.innerHTML='<button class="b ghost sm back" type="button" data-goview="explore" data-ic="chev">Explore</button>'+(XP.perr?'<p class="err">'+esc(XP.perr)+'</p>':'<p class="mut">Loading…</p>');return}
+  const can=!p.mine&&p.allow_remix;
+  V.innerHTML='<button class="b ghost sm back" type="button" data-goview="explore" data-ic="chev">Explore</button>'+
+   (p.hidden?'<p class="err" style="margin:0 0 12px">This post is hidden from Explore.</p>':'')+
+   '<div class="xhead"><div class="xbig">'+(p.art?'<img src="'+esc(p.art)+'" alt="Cover art">':'<span class="xph">'+IC.disc+'</span>')+'</div><div style="min-width:0;flex:1"><div class="kicker">'+(p.orig?'Remix':'Song')+'</div><h1 class="xtitle">'+esc(p.title)+'</h1>'+
+    '<div class="xby" style="font-size:14px">'+esc(p.artist)+(p.mine?' (you)':'')+' · '+timeAgo(p.created)+(p.plays?' · '+p.plays+' play'+(p.plays===1?'':'s'):'')+'</div>'+
+    (p.orig?'<div class="xby" style="font-size:14px">Remix of <button type="button" class="lnk" data-xopen="'+p.orig.id+'">'+esc(p.orig.title)+'</button> by '+esc(p.orig.artist)+'</div>':'')+
+    '<div class="row" style="margin-top:12px;gap:8px"><button class="b pri circle" type="button" data-xplay="'+p.id+'" data-t="'+esc(p.title)+'" aria-label="Play">'+IC.play+'</button>'+
+     '<button class="b'+(p.liked?' on':'')+'" type="button" data-xlike="'+p.id+'" aria-pressed="'+!!p.liked+'">'+(p.liked?IC.heartF:IC.heart)+'<span>'+p.likes+'</span></button>'+
+     (can?'<button class="b" type="button" data-xremix="'+p.id+'" data-ic="remix">Remix in my Lab</button>':p.allow_remix&&p.mine?'<span class="xopen st">'+IC.remix+'Open to remixes</span>':'')+
+     '<button class="b ghost ib" type="button" data-xmenu="'+p.id+'" aria-haspopup="menu" aria-label="More">'+IC.dots+'</button></div></div></div>'+
+   (p.note?'<p class="xnote">'+esc(p.note)+'</p>':'')+
+   '<div class="xwave"><canvas id="xWave" width="1600" height="160" aria-label="Waveform. Click to play from that spot."></canvas><div class="marks" id="xMarks"></div><div class="wtime"><span id="xCur">0:00</span><span>'+mmss(p.dur)+'</span></div></div>'+
+   '<div class="tp" style="margin-top:18px"><div><div class="panel"><h3>Comments <span class="dim" style="text-transform:none;letter-spacing:0">'+p.comments.length+'</span></h3>'+
+    '<form id="xComF" class="xcf"><label class="sr" for="xCom">Comment</label><textarea id="xCom" rows="2" maxlength="1000" placeholder="Say something about the song"></textarea><div class="row" style="justify-content:space-between"><label class="sw"><input type="checkbox" id="xAtT"> at <b id="xAtTT">0:00</b></label><button class="b pri sm" type="submit">Comment</button></div></form>'+
+    (p.comments.length?'<ul class="xcl">'+p.comments.map(c=>'<li><div class="xch"><b>'+esc(c.name)+'</b>'+(c.t!=null?'<button type="button" class="chip" data-xseek="'+c.t+'">'+mmss(c.t)+'</button>':'')+'<span class="dim">'+timeAgo(c.created)+'</span><span style="margin-left:auto" class="row">'+(c.can_delete?'<button class="b ghost ib sm" type="button" data-xcdel="'+c.id+'" aria-label="Delete comment">'+IC.trash+'</button>':'')+(c.mine?'':'<button class="b ghost ib sm" type="button" data-xcrep="'+c.id+'" aria-label="Report comment">'+IC.flag+'</button>')+'</span></div><p>'+esc(c.body)+'</p></li>').join('')+'</ul>':'<p class="mut" style="margin:0">No comments yet. Be the first.</p>')+'</div></div>'+
+   '<div><div class="panel"><h3>Remixes <span class="dim" style="text-transform:none;letter-spacing:0">'+p.remixes.length+'</span></h3>'+(p.remixes.length?p.remixes.map(r=>'<button type="button" class="xrr" data-xopen="'+r.id+'"><span class="xrart">'+(r.art?'<img src="'+esc(r.art)+'" alt="">':IC.disc)+'</span><span><b>'+esc(r.title)+'</b><small>'+esc(r.artist)+' · '+timeAgo(r.created)+'</small></span></button>').join(''):'<p class="mut" style="margin:0">'+(p.allow_remix?'No remixes yet.'+(can?' Make the first one.':''):'The artist hasn’t opened this one up for remixes.')+'</p>')+'</div></div></div>';
+  xWave()}
+function xWave(){const c=$('#xWave'),p=XP.post;if(!c||!p)return;const g=c.getContext('2d'),W=c.width,H=c.height,pk=p.peaks?unpackPeaks(p.peaks):null,a=XP.el,on=a&&XP.playing===p.id,dur=p.dur||(on&&a.duration)||1,t=on?a.currentTime:0,cut=t/dur*W,cv=CV();
+  g.clearRect(0,0,W,H);const n=pk&&pk.length?pk.length:120,bw=W/n;for(let i=0;i<n;i++){const v=pk&&pk.length?Math.max(.04,pk[i]):.08,h=v*H*.9,x=i*bw;g.fillStyle=x<cut?cv.on:cv.off;g.fillRect(x+1,(H-h)/2,Math.max(1,bw-2),h)}
+  const ct=$('#xCur');if(ct)ct.textContent=mmss(t);const tt=$('#xAtTT');if(tt)tt.textContent=mmss(t);
+  const m=$('#xMarks');if(m&&!m._done){m._done=1;m.innerHTML=p.comments.filter(x=>x.t!=null).map(x=>'<button type="button" class="mk" data-xseek="'+x.t+'" style="left:'+Math.min(100,x.t/dur*100)+'%" title="'+esc(x.name+': '+x.body.slice(0,80))+'" aria-label="Comment at '+mmss(x.t)+'"></button>').join('')}}
+function xSeek(t){const p=XP.post;if(!p)return;const a=xAudio();if(XP.playing!==p.id){xPlay(p);a.addEventListener('loadedmetadata',()=>{a.currentTime=t},{once:true})}else{a.currentTime=t;if(a.paused){if(isOn())toggle();a.play()}}}
+function xFind(id){return (XP.post&&XP.post.id===id&&XP.post)||XP.items.find(x=>x.id===id)}
+/* posting one of your songs */
+async function thumbOf(src){if(!src)return null;return new Promise(res=>{const im=new Image();im.onload=()=>{const n=320,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),sd=Math.min(im.width,im.height);g.drawImage(im,(im.width-sd)/2,(im.height-sd)/2,sd,sd,0,0,n,n);let q=.82,o=c.toDataURL('image/jpeg',q);while(o.length>85000&&q>.4){q-=.1;o=c.toDataURL('image/jpeg',q)}res(o.length<=88000?o:null)};im.onerror=()=>res(null);im.src=src})}
+function postSheet(id){const s=songs[id];if(!s){toast('Open the album this song is in first');return}const own=(s.audio||[]).filter(v=>!v.foreign),cv=curVer(s),pick=own.find(v=>cv&&v.path===cv.path)||own[own.length-1];
+  if(!own.length){openSheet('Post to Explore',(s.remixOf?'<p style="margin:0 0 14px">Your remix still plays '+esc(s.remixOf.artist)+'’s original. Open it in the Lab, add your parts, then press <b>Bounce to a new version</b>. That bounce is what gets posted.</p><button class="b pri" type="button" id="xToLab" data-sid="'+esc(s.id)+'">Open in the Lab</button>':'<p style="margin:0">Upload a version of this song first.</p>'));return}
+  const remix=s.remixOf;
+  openSheet(remix?'Post your remix':'Post to Explore','<form id="xPostF" data-sid="'+esc(s.id)+'" class="xpf">'+
+   '<label>Version<select id="xpVer">'+own.slice().reverse().map(v=>'<option value="'+esc(v.path)+'"'+(pick&&v.path===pick.path?' selected':'')+'>v'+(v.v||'')+' · '+esc((v.name||'').slice(0,40))+' · '+mmss(v.dur)+'</option>').join('')+'</select></label>'+
+   '<label>Title<input id="xpTitle" maxlength="120" value="'+esc(s.title)+'"></label>'+
+   '<label>A note for listeners <span class="dim">(optional)</span><textarea id="xpNote" rows="3" maxlength="1000" placeholder="What is it, what you want feedback on"></textarea></label>'+
+   (remix?'<p class="dim" style="font-size:13px;margin:0">This posts as a remix of <b>'+esc(remix.title)+'</b> by '+esc(remix.artist)+'.</p>':'')+
+   '<label class="sw"><input type="checkbox" id="xpRemix"> Allow remixes</label><p class="dim" style="font-size:12px;margin:-6px 0 0">Other HAQ artists can open it in their Lab, rebalance the stems, change the speed and tape sound, and record their own parts on top. They can’t download your file.</p>'+
+   '<label class="sw" id="xpStemsL"><input type="checkbox" id="xpStems" checked> Share this version’s stems with remixers</label>'+
+   '<p class="dim" style="font-size:12px;margin:0">Only people signed in to HAQ can see Explore. You can delete your post any time.</p>'+
+   '<p class="err" id="xpMsg" aria-live="polite"></p><div class="row"><button class="b pri" type="submit">Post</button><button class="b ghost" type="button" id="sheetCancel">Cancel</button></div></form>');
+  const upd=()=>{const v=own.find(x=>x.path===$('#xpVer').value),r=$('#xpRemix').checked,hs=!!(v&&v.stems&&!v.stemsForeign);$('#xpStemsL').hidden=!(r&&hs)};$('#xpVer').addEventListener('change',upd);$('#xpRemix').addEventListener('change',upd);upd()}
+async function postSubmit(f){const s=songs[f.dataset.sid];if(!s)return;const v=(s.audio||[]).find(x=>x.path===$('#xpVer').value),m=$('#xpMsg');if(!v||v.foreign)return;
+  const title=$('#xpTitle').value.trim();if(!title){m.textContent='Give it a title';return}const allow=$('#xpRemix').checked;
+  let stems=null;if(allow&&$('#xpStems').checked&&v.stems&&!v.stemsForeign){stems={};STEMS.forEach(([k])=>{if(v.stems[k]&&v.stems[k].path)stems[k]=v.stems[k].path});if(!Object.keys(stems).length)stems=null}
+  m.className='err ok';m.textContent='Posting…';
+  try{const art=await thumbOf(COVER);const id=await xRpc('aq_post_create',{p_song:s.id,p_path:v.path,p_title:title,p_note:$('#xpNote').value,p_allow_remix:allow,p_remix_of:s.remixOf?s.remixOf.post:null,p_art:art,p_dur:v.dur||null,p_peaks:v.pk||null,p_stems:stems});
+    s.posts=(s.posts||[]).concat([{id:+id,path:v.path,at:Date.now()}]);saveSong(s.id,0);closeSheet();XP.loaded=false;toast('Posted to Explore');xOpen(+id)}
+  catch(er){m.className='err';m.textContent=up(er)}}
+/* remixing someone's open song: a copy in your B-sides that plays their file, with their stems if they shared them */
+async function xRemix(id){const p=XP.post&&XP.post.id===+id?XP.post:await xRpc('aq_post_get',{p_id:+id}).catch(er=>{toast(up(er));return null});if(!p)return;if(!p.allow_remix||p.mine)return;
+  const sid=uid(),st=p.stems&&Object.keys(p.stems).length?Object.assign({at:Date.now()},...Object.entries(p.stems).map(([k,v])=>({[k]:{path:v}}))):null;
+  songs[sid]={id:sid,title:(p.title+' (remix)').slice(0,80),w:0,l:0,inAlbum:false,order:tracks().length,p:{},tasks:[],notes:{},created:Date.now(),alb:album.id,
+    remixOf:{post:p.id,title:p.title,artist:p.artist},audio:[{path:p.path,name:p.title,dur:p.dur,v:1,at:Date.now(),foreign:true,by:p.artist,pk:p.peaks||undefined,...(st?{stems:st,stemsForeign:true}:{})}],mix:{on:!!st}};
+  saveSong(sid,0);await flushSong(sid).catch(()=>{});toast('Saved to the B-sides of '+(album.title||'this album')+'. Record your parts, then bounce and post it.');load(sid,false);go('deck')}
+/* reports (everyone) and the admin view */
+function xMenu(btn){const p=XP.post;if(!p)return;let m=$('#rpop');if(!m){m=document.createElement('div');m.id='rpop';m.setAttribute('role','menu');document.body.appendChild(m)}
+  const it=(k,ic,lab,cls)=>'<button type="button" role="menuitem" data-xact="'+k+'"'+(cls?' class="'+cls+'"':'')+'>'+IC[ic]+lab+'</button>';
+  m.innerHTML=it('link','share','Copy link')+(p.mine?it('remix','remix',p.allow_remix?'Close to remixes':'Open to remixes')+it('note','edit','Edit title and note')+it('del','trash','Delete post','bad'):it('report','flag','Report'))+(p.admin&&!p.mine?it('hide','x',p.hidden?'Show on Explore':'Hide from Explore','bad')+it('adel','trash','Delete post (admin)','bad'):'');
+  m.hidden=false;m.dataset.for='x';const r=btn.getBoundingClientRect(),h=m.offsetHeight,w=m.offsetWidth;m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';m.style.top=(r.bottom+4+h>innerHeight-90?Math.max(8,r.top-h-4):r.bottom+4)+'px'}
+function reportSheet(kind,id){openSheet('Report','<form id="xRepF" data-kind="'+kind+'" data-id="'+id+'"><p style="margin:0 0 10px">Tell us what’s wrong. The artist won’t see who reported it.</p><label class="sr" for="xRepWhy">Reason</label><textarea id="xRepWhy" rows="3" maxlength="500" placeholder="Spam, harassment, not their song…"></textarea><p class="err" id="xRepMsg"></p><div class="row"><button class="b pri" type="submit">Send report</button><button class="b ghost" type="button" id="sheetCancel">Cancel</button></div></form>')}
+function adminSheet(){const L=XP.reports||[];openSheet('Reports',L.length?'<div class="xrep">'+L.map(r=>'<div class="card" style="padding:12px"><div class="dim" style="font-size:12px">'+esc(r.by)+' · '+timeAgo(r.created)+'</div>'+(r.reason?'<p style="margin:4px 0">“'+esc(r.reason)+'”</p>':'')+
+   (r.comment?'<p style="margin:4px 0"><b>Comment by '+esc(r.comment.name)+':</b> '+esc(r.comment.body)+(r.comment.hidden?' <span class="dim">(hidden)</span>':'')+'</p>':'')+(r.post?'<p style="margin:4px 0"><b>Post:</b> '+esc(r.post.title)+' by '+esc(r.post.artist)+(r.post.hidden?' <span class="dim">(hidden)</span>':'')+'</p>':'<p class="dim">The post is gone.</p>')+
+   '<div class="row" style="gap:6px">'+(r.post?'<button class="b sm" type="button" data-aopen="'+r.post.id+'">Open</button>':'')+(r.comment?'<button class="b sm bad" type="button" data-ahide="comment|'+r.comment.id+'|'+(!r.comment.hidden)+'">'+(r.comment.hidden?'Show comment':'Hide comment')+'</button>':r.post?'<button class="b sm bad" type="button" data-ahide="post|'+r.post.id+'|'+(!r.post.hidden)+'">'+(r.post.hidden?'Show post':'Hide post')+'</button>':'')+'<button class="b ghost sm" type="button" data-ares="'+r.id+'">Done</button></div></div>').join('')+'</div>':'<p class="mut" style="margin:0">No open reports.</p>')}
+async function adminRefresh(){try{XP.reports=await xRpc('aq_admin_reports')}catch(e){}}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-xplay],[data-xopen],[data-xlike],[data-xsort],[data-xremix],[data-xmenu],[data-xact],[data-xseek],[data-xcdel],[data-xcrep],[data-xpost],[data-aopen],[data-ahide],[data-ares],#xMore,#xNew,#xNew2,#xRetry,#xRep,#xToLab,#sheetCancel');if(!t)return;
+  try{
+  if(t.dataset.xplay){const p=xFind(+t.dataset.xplay);if(p)xPlay(p)}
+  else if(t.dataset.xopen){e.stopPropagation();xOpen(+t.dataset.xopen)}
+  else if(t.dataset.xlike){const id=+t.dataset.xlike,p=xFind(id);if(!p)return;const on=!p.liked;p.liked=on;p.likes+=on?1:-1;draw(true);const n=await xRpc('aq_post_like',{p_id:id,p_on:on});p.likes=+n;const o=XP.items.find(x=>x.id===id);if(o&&o!==p){o.liked=on;o.likes=+n}draw(true)}
+  else if(t.dataset.xsort){XP.sort=t.dataset.xsort;XP.loaded=false;XP.items=[];draw(true);xLoad()}
+  else if(t.id==='xMore')xLoad(true);else if(t.id==='xRetry'){XP.loaded=false;xLoad()}
+  else if(t.id==='xNew'||t.id==='xNew2'){const L=list().filter(x=>(x.audio||[]).some(v=>!v.foreign));openSheet('Post a song',L.length?'<p style="margin:0 0 10px">Which song?</p><div class="xpick">'+L.map(x=>'<button type="button" class="b" data-xpost="'+esc(x.id)+'">'+esc(x.title)+'</button>').join('')+'</div><p class="dim" style="font-size:12px">Songs from '+esc(album.title||'this album')+'. Switch albums to post from another one.</p>':'<p style="margin:0">Upload a song first, then post it here.</p>')}
+  else if(t.dataset.xpost){e.stopPropagation();closeSheet();postSheet(t.dataset.xpost)}
+  else if(t.id==='xToLab'){closeSheet();const sid=t.dataset.sid;if(songs[sid]){load(sid,false);go('deck')}}
+  else if(t.id==='sheetCancel')closeSheet();
+  else if(t.dataset.xremix)xRemix(+t.dataset.xremix);
+  else if(t.dataset.xmenu){e.stopPropagation();xMenu(t)}
+  else if(t.dataset.xact){const p=XP.post,k=t.dataset.xact;$('#rpop').hidden=true;if(!p)return;
+    if(k==='link'){const u=location.origin+location.pathname+'#post/'+p.id;try{await navigator.clipboard.writeText(u);toast('Link copied. It opens for people signed in to HAQ.')}catch(er){prompt('Copy this link',u)}}
+    else if(k==='remix'){await xRpc('aq_post_update',{p_id:p.id,p_title:null,p_note:null,p_allow_remix:!p.allow_remix});p.allow_remix=!p.allow_remix;toast(p.allow_remix?'Open to remixes':'Closed to remixes');draw(true)}
+    else if(k==='note')openSheet('Edit post','<form id="xEditF"><label>Title<input id="xeTitle" maxlength="120" value="'+esc(p.title)+'"></label><label>Note<textarea id="xeNote" rows="4" maxlength="1000">'+esc(p.note||'')+'</textarea></label><div class="row"><button class="b pri" type="submit">Save</button><button class="b ghost" type="button" id="sheetCancel">Cancel</button></div></form>');
+    else if(k==='del'||k==='adel'){if(!confirm('Delete this post from Explore? Comments and likes go with it. Your song stays in your album.'))return;await xRpc('aq_post_delete',{p_id:p.id});XP.loaded=false;toast('Post deleted');go('explore')}
+    else if(k==='report')reportSheet('post',p.id);
+    else if(k==='hide'){await xRpc('aq_admin_hide',{p_kind:'post',p_id:p.id,p_hidden:!p.hidden});p.hidden=!p.hidden;XP.loaded=false;toast(p.hidden?'Hidden from Explore':'Back on Explore');draw(true)}}
+  else if(t.dataset.xseek)xSeek(+t.dataset.xseek);
+  else if(t.dataset.xcdel){if(!confirm('Delete this comment?'))return;await xRpc('aq_post_comment_delete',{p_cid:+t.dataset.xcdel});XP.post=await xRpc('aq_post_get',{p_id:XP.post.id});draw(true)}
+  else if(t.dataset.xcrep)reportSheet('comment',+t.dataset.xcrep);
+  else if(t.id==='xRep'){await adminRefresh();adminSheet()}
+  else if(t.dataset.aopen){closeSheet();xOpen(+t.dataset.aopen)}
+  else if(t.dataset.ahide){const [k,id,h]=t.dataset.ahide.split('|');await xRpc('aq_admin_hide',{p_kind:k,p_id:+id,p_hidden:h==='true'});await adminRefresh();adminSheet();XP.loaded=false}
+  else if(t.dataset.ares){await xRpc('aq_admin_resolve',{p_report:+t.dataset.ares});await adminRefresh();adminSheet();if(view==='explore')draw(true)}
+  }catch(er){toast(up(er))}},true);
+document.addEventListener('submit',async e=>{const f=e.target;
+  if(f.id==='xSearchF'){e.preventDefault();XP.q=$('#xQ').value.trim();XP.loaded=false;draw(true);xLoad()}
+  else if(f.id==='xPostF'){e.preventDefault();postSubmit(f)}
+  else if(f.id==='xComF'){e.preventDefault();const b=$('#xCom').value.trim(),p=XP.post;if(!b||!p)return;const a=XP.el,t=$('#xAtT').checked&&a&&XP.playing===p.id?a.currentTime:null;
+    try{await xRpc('aq_post_comment',{p_id:p.id,p_t:t,p_body:b});XP.post=await xRpc('aq_post_get',{p_id:p.id});draw(true)}catch(er){toast(up(er))}}
+  else if(f.id==='xRepF'){e.preventDefault();try{await xRpc('aq_report',{p_post:f.dataset.kind==='post'?+f.dataset.id:null,p_comment:f.dataset.kind==='comment'?+f.dataset.id:null,p_reason:$('#xRepWhy').value});closeSheet();toast('Thanks. We’ll take a look.')}catch(er){$('#xRepMsg').textContent=up(er)}}
+  else if(f.id==='xEditF'){e.preventDefault();const p=XP.post;try{await xRpc('aq_post_update',{p_id:p.id,p_title:$('#xeTitle').value,p_note:$('#xeNote').value,p_allow_remix:null});p.title=$('#xeTitle').value.trim()||p.title;p.note=$('#xeNote').value.trim();closeSheet();draw(true)}catch(er){toast(up(er))}}},true);
+document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('#xWave');if(!c||!XP.post)return;const r=c.getBoundingClientRect();xSeek((e.clientX-r.left)/r.width*(XP.post.dur||(XP.el&&XP.el.duration)||0))});
+/* check the time box automatically once you've been listening */
+document.addEventListener('focusin',e=>{if(e.target.id==='xCom'&&XP.el&&!XP.el.paused&&XP.post&&XP.playing===XP.post.id){const c=$('#xAtT');if(c)c.checked=true}});
 
 /* ---------- chords over the words: s.chd holds each chord and the letter it sits on, s.chx the ones made ahead ---------- */
 const CHRE=/^[A-G](?:#|b|♯|♭)?(?:maj|min|dim|aug|sus|add|no|m|M|\+|°|ø|Δ|\d|[#b](?=\d)|\([#b\d,a-z]*\))*(?:\/[A-G](?:#|b|♯|♭)?)?$/;
