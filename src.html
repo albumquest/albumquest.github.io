@@ -619,6 +619,19 @@ body.shv #player{left:0}
   #pSeekRow{grid-column:1/-1;grid-row:2;max-width:none;width:100%;grid-template-columns:34px minmax(0,1fr) 34px;gap:8px}
   #pTime{display:none}
 }
+/* song page on a phone: title gets the full width, the waveform is one slim row with the times beside it */
+.marks:empty{display:none}
+@media (max-width:760px){
+  .tpHead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;margin:0 0 12px}.tpHead>div{display:contents}
+  .tpHead .circle{grid-column:1;grid-row:1/3;width:44px;height:44px;min-width:44px;padding:0}
+  .tpHead .titleIn{grid-column:2/-1;grid-row:1;font-size:18px;margin-left:0;text-overflow:ellipsis}
+  .tpHead .pmeta{grid-column:2;grid-row:2;align-self:center;padding-left:7px;gap:4px 10px;font-size:13px}.tpHead .pmeta .otr{display:none}
+  .tpHead #tOn{grid-column:3;grid-row:2;height:30px;padding:0 12px;font-size:12px}
+  .wavebox{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:6px 10px}.wavebox>.drop{grid-column:1/-1}
+  #bigWave{height:52px;grid-column:2;grid-row:1}.marks{grid-column:2;grid-row:2;margin-top:0}.wtime{display:contents}
+  .wtime span{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}#wCur{grid-column:1;grid-row:1}#wDur{grid-column:3;grid-row:1}
+  .vers{margin:10px 0 4px}
+}
 @media (max-width:340px){#pPrev,#pNext{display:none}#pArt{display:none}}
 </style>
 </head>
@@ -1025,7 +1038,7 @@ function vTrack(V){
   const A=(s.audio||[]),cv=curVer(s);if(!viewVer||!A.some(v=>v.path===viewVer))viewVer=P.id===s.id&&P.path?P.path:cv&&cv.path;
   const l=lvlOf(s);
   V.innerHTML='<button class="b ghost sm back" type="button" data-goview="tracks" data-ic="chev">'+esc(album.title||'Record')+'</button>'+
-   '<div class="tpHead">'+(cv?'<button class="b pri circle" type="button" data-playing="'+esc(s.id)+'" data-title="'+esc(s.title)+'" aria-label="Play">'+IC.play+'</button>':'')+'<div style="flex:1;min-width:0"><label class="sr" for="tTitle">Title</label><input class="titleIn" id="tTitle" value="'+esc(s.title)+'" maxlength="80"><div class="pmeta" style="margin:2px 0 0">'+stageTag(s)+'<span>'+(s.inAlbum?'Track '+(tracks().findIndex(x=>x.id===s.id)+1)+' on the record':'Not on the record')+'</span><span>'+A.length+' version'+(A.length===1?'':'s')+'</span></div></div>'+
+   '<div class="tpHead">'+(cv?'<button class="b pri circle" type="button" data-playing="'+esc(s.id)+'" data-title="'+esc(s.title)+'" aria-label="Play">'+IC.play+'</button>':'')+'<div style="flex:1;min-width:0"><label class="sr" for="tTitle">Title</label><input class="titleIn" id="tTitle" value="'+esc(s.title)+'" maxlength="80"><div class="pmeta" style="margin:2px 0 0">'+stageTag(s)+'<span>'+(s.inAlbum?'Track '+(tracks().findIndex(x=>x.id===s.id)+1)+'<span class="otr"> on the record</span>':'Not on the record')+'</span><span>'+A.length+' version'+(A.length===1?'':'s')+'</span></div></div>'+
    '<button class="b" type="button" id="tOn">'+(s.inAlbum?'On the record ✓':'Add to record')+'</button></div>'+
    '<div class="tp"><div>'+
     '<div class="wavebox">'+(A.length?'<canvas id="bigWave" width="1600" height="264" aria-label="Waveform. Click to play from that spot."></canvas><div class="marks" id="marks"></div><div class="wtime"><span id="wCur">0:00</span><span id="wDur">'+mmss((A.find(v=>v.path===viewVer)||cv||{}).dur)+'</span></div>':'<div class="drop" id="tDrop" role="button" tabindex="0" style="margin:0"><b>Drop the first version here</b> or click to upload.</div>')+'</div>'+
@@ -1037,7 +1050,7 @@ function vTrack(V){
     '<div class="panel"><h3>Stage</h3><div class="stages" role="radiogroup" aria-label="Stage">'+LVS.map((n,i)=>'<button type="button" class="pill" role="radio" data-lv="'+i+'" aria-checked="'+(i===l)+'">'+n.toLowerCase().replace(/^./,c=>c.toUpperCase())+'</button>').join('')+'</div></div>'+
     '<div class="panel"><h3>How stoked are you?</h3>'+stokeHTML(s)+'</div>'+
     '<div class="panel"><div class="row" style="justify-content:space-between"><h3>Tags</h3>'+(vibeOf(s)?'<span class="row" style="gap:6px">'+(s.color?'<button type="button" class="b ghost sm" data-scol="'+esc(s.id)+'|">Use tag colors</button>':'')+'<input type="color" data-scolin="'+esc(s.id)+'" value="'+esc(vibeOf(s).own?s.color:'#f08a4b')+'" aria-label="Pick your own color for this song" title="Pick your own color" style="width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer"><span class="tagsw" style="--vc:'+esc(vibeOf(s).c)+'" title="This song’s color"></span></span>':'<input type="color" data-scolin="'+esc(s.id)+'" value="#f08a4b" aria-label="Pick your own color for this song" title="Pick your own color" style="width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer">')+'</div><div class="stages" role="group" aria-label="Tags">'+tagDefs().map(x=>'<button type="button" class="pill tagp" data-tagt="'+esc(s.id)+'|'+esc(x.id)+'" aria-pressed="'+(s.tags||[]).includes(x.id)+'" style="--vc:'+tagColor(x)+'"><i></i>'+esc(tagLabel(x))+'</button>').join('')+'<button type="button" class="pill" data-vedit="1">Edit tags</button></div><p class="dim" style="font-size:12px;margin:0">Slower tags make the color darker, more driving ones make it brighter.</p></div>'+
-    '<div class="panel"><div class="row" style="justify-content:space-between"><h3>Instruments</h3><span class="dim" style="font-size:12px">'+(s.inst||[]).length+' picked</span></div><div class="stages" role="group" aria-label="Instruments you want on this song">'+instDefs().map(x=>'<button type="button" class="pill" data-instt="'+esc(s.id)+'|'+esc(x.id)+'" aria-pressed="'+(s.inst||[]).includes(x.id)+'">'+esc(x.n)+'</button>').join('')+'</div><form class="row" data-instadd="'+esc(s.id)+'" style="flex-wrap:nowrap"><label class="sr" for="instNew">Add an instrument</label><input id="instNew" placeholder="Add one, like Theremin" maxlength="24"><button class="b sm" type="submit">Add</button></form></div>'+
+    '<div class="panel"><div class="row" style="justify-content:space-between"><h3>Instruments</h3><span class="dim" style="font-size:12px">'+(s.inst||[]).length+' picked</span></div><div class="stages" role="group" aria-label="Instruments you want on this song">'+instDefs().map(x=>'<button type="button" class="pill" data-instt="'+esc(s.id)+'|'+esc(x.id)+'" aria-pressed="'+(s.inst||[]).includes(x.id)+'">'+esc(x.n)+'</button>').join('')+'</div><p class="dim" style="font-size:12px;margin:0">What you pick here shows up in the Tracker as a part to record.</p><form class="row" data-instadd="'+esc(s.id)+'" style="flex-wrap:nowrap"><label class="sr" for="instNew">Add an instrument</label><input id="instNew" placeholder="Add one, like Theremin" maxlength="24"><button class="b sm" type="submit">Add</button></form></div>'+
     '<div class="panel"><h3>Checklist <span class="dim" style="text-transform:none;letter-spacing:0;font-weight:500">'+ckSum(ckOf(s,'s'))+'</span></h3>'+ckHTML(ckOf(s,'s'),s.id)+'</div>'+
     '<div class="panel"><h3>Notes</h3><label class="sr" for="noteIn">Notes</label><textarea id="noteIn" data-k="gen" placeholder="Anything about this song">'+esc((s.notes||{}).gen||'')+'</textarea></div>'+
     '<div class="panel"><h3>Files</h3><div class="vlist">'+A.slice().reverse().map(v=>'<div class="vrow"><div style="min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">v'+(v.v||'?')+' · '+esc(v.name||'')+'</div><div class="vm">'+fmtY(new Date(v.at||0))+' · '+(v.bps||16)+'-bit '+Math.round((v.sr||44100)/100)/10+'k · '+mb(v.bytes||0)+(v.fx?' · bounce':'')+(v.stems?' · 4 stems':'')+'</div></div><div class="row" style="gap:2px;flex-wrap:nowrap"><button class="b ghost sm" type="button" data-vrep="'+esc(s.id)+'|'+esc(v.path)+'">Replace</button>'+outBtn(s,v)+'<a class="b ghost ib sm" href="'+esc(audioURL(v.path))+'" download aria-label="Download v'+(v.v||'')+'">'+IC.down+'</a><button class="b ghost ib sm bad" type="button" data-delv="'+esc(v.path)+'" aria-label="Delete v'+(v.v||'')+'">'+IC.trash+'</button></div></div>').join('')+'</div>'+
@@ -1062,8 +1075,8 @@ function bigPeaks(){const s=songs[trackId];if(!s)return null;if(P.id===s.id&&P.p
 function drawBigPk(){drawBig()}
 function drawBig(){const c=$('#bigWave');if(!c)return;const s=songs[trackId],g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
   const pk=bigPeaks(),here=P.id===s.id&&P.path===viewVer&&P.buf,d=here?P.buf.duration:(verOf(s,viewVer)||{}).dur||1,t=here?pos():0,cut=t/d*W;
-  const n=pk?Math.min(pk.length,200):120,bw=W/n;
-  for(let i=0;i<n;i++){const v=pk?pk[Math.floor(i*pk.length/n)]:.08;const h=Math.max(4,v*(H-8));g.fillStyle=i*bw<cut?CV().on:CV().off;const x=Math.round(i*bw);g.beginPath();g.roundRect?g.roundRect(x+2,(H-h)/2,Math.max(2,bw-4),h,3):g.rect(x+2,(H-h)/2,Math.max(2,bw-4),h);g.fill()}
+  const slim=c.clientHeight<80,n=pk?Math.min(pk.length,slim?110:200):120,bw=W/n,top=slim&&pk?Array.from({length:n},(_,i)=>pk[Math.floor(i*pk.length/n)]).sort((a,b)=>a-b)[Math.floor(n*.96)]:1,k=1/Math.max(.1,top);/* the slim phone wave is stretched to fill its row */
+  for(let i=0;i<n;i++){const v=pk?Math.min(1,pk[Math.floor(i*pk.length/n)]*k):.08;const h=Math.max(4,v*(H-8));g.fillStyle=i*bw<cut?CV().on:CV().off;const x=Math.round(i*bw);g.beginPath();g.roundRect?g.roundRect(x+2,(H-h)/2,Math.max(2,bw-4),h,3):g.rect(x+2,(H-h)/2,Math.max(2,bw-4),h);g.fill()}
   if(here&&P.loopA!=null){const a=P.loopA/d*W,b=(P.loopB??d)/d*W;g.fillStyle=CV().loop;g.fillRect(a,0,b-a,H)}
   if(here){g.fillStyle=CV().head;g.fillRect(Math.round(cut)-1,0,2,H)}
   const wc=$('#wCur');if(wc)wc.textContent=mmss(t);const wd=$('#wDur');if(wd)wd.textContent=mmss(d);
@@ -1121,7 +1134,26 @@ document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.sto
 const PCOLS0=['Drums','Bass','Guitar 1','Guitar 2','Acoustic','Keys','Percussion','Vocals 1','Vocals 2','Vocals 3'];
 function sheetCols(){if(!Array.isArray(album.cols)||!album.cols.length)return PCOLS0.map((n,i)=>({id:'c'+i,name:n.toUpperCase()}));return album.cols}
 const colsMine=()=>{if(!Array.isArray(album.cols)||!album.cols.length)album.cols=sheetCols().map(c=>({...c}));return album.cols};
-const cellOf=(s,c)=>(s.parts||{})[c.id]||'';
+/* a part made from an instrument pick (c.inst) is only needed on the songs that picked it */
+const cellOf=(s,c)=>(s.parts||{})[c.id]||(c.inst&&!(s.inst||[]).includes(c.inst)?'na':'');
+/* the same part goes by different names on the two pages: Electric guitar is Guitar 1, Harmonies is Vocals 2 */
+function partKey(n){n=String(n||'').toLowerCase().trim();if(/^(lead )?(vocals?|vox)( 1)?$/.test(n))return 'lead vocal';if(/^((backing |harmony )?(vocals?|vox)|harmony|harmonies|bgvs?)( \d+)?$/.test(n))return 'harmonies';n=n.replace(/ \d+$/,'');
+  return /^(electrics?|guitars?|electric guitars?)$/.test(n)?'electric guitar':/^acoustics?( guitars?)?$/.test(n)?'acoustic guitar':n==='bass guitar'?'bass':n==='perc'?'percussion':/^keyboards?$/.test(n)?'keys':n}
+const colFits=(c,x)=>c.inst?c.inst===x.id:partKey(c.name)===partKey(x.n),instCols=x=>sheetCols().filter(c=>colFits(c,x));
+function instColAdd(x){colsMine().push({id:'c'+uid(),name:x.n.toUpperCase().slice(0,20),inst:x.id});album.noInst=(album.noInst||[]).filter(i=>i!==x.id);saveAlbum()}
+/* picking an instrument makes it a part to record; unpicking dashes it. A part that's already recorded stays recorded */
+function instSet(s,id,on){const L=s.inst=s.inst||[],x=instDefs().find(d=>d.id===id),i=L.indexOf(id);if(!x)return;if(on&&i<0)L.push(id);if(!on&&i>=0)L.splice(i,1);
+  const C=instCols(x),P=s.parts=s.parts||{};
+  if(on){if(!C.length){if(s.inAlbum)instColAdd(x)}else if(C.every(c=>P[c.id]==='na'))delete P[C[0].id]}
+  else{C.forEach(c=>{if(!c.inst&&!P[c.id])P[c.id]='na'});const own=C.find(c=>c.inst);if(own&&own.name===x.n.toUpperCase().slice(0,20)&&!list().some(o=>(o.inst||[]).includes(id)||(o.parts||{})[own.id])){album.cols=colsMine().filter(c=>c!==own&&c.id!==own.id);saveAlbum()}}
+  saveSong(s.id,0)}
+/* songs picked before this existed, or moved onto the record since */
+function instFill(){const no=album.noInst||[];tracks().forEach(s=>(s.inst||[]).forEach(id=>{const x=instDefs().find(d=>d.id===id);if(x&&!no.includes(id)&&!instCols(x).length)instColAdd(x)}))}
+/* a tap in the Tracker keeps the song's own instrument list in step */
+function cellTap(s,c){const P=s.parts=s.parts||{},v=cellOf(s,c),nv=v===''?'x':v==='x'?'na':'',x=instDefs().find(d=>colFits(c,d)),L=s.inst;
+  if(nv==='x')P[c.id]='x';else if(nv==='na'&&!c.inst)P[c.id]='na';else delete P[c.id];
+  if(x&&(c.inst||Array.isArray(L))){const has=(L||[]).includes(x.id);if(nv==='na'&&has&&(c.inst||instCols(x).every(k=>P[k.id]==='na')))L.splice(L.indexOf(x.id),1);else if(nv===''&&!has)(s.inst=L||[]).push(x.id)}
+  saveSong(s.id,0)}
 function progress(){const T=tracks(),cols=sheetCols();let st=0,pa=0,pd=0,ca=0,cd=0;
   T.forEach(s=>{st+=lvlOf(s)/8;cols.forEach(c=>{const v=cellOf(s,c);if(v!=='na'){pa++;if(v==='x')pd++}});const [a,b]=ckCount(ckOf(s,'s'));cd+=a;ca+=b});
   const stage=T.length?st/T.length:0,parts=pa?pd/pa:0,check=ca?cd/ca:0,wr=T.filter(s=>lvlOf(s)>=1).length,rw=relWork(),songs3=T.length?wr/T.length:0,all=T.length?(songs3+parts+rw.f)/3:0;
@@ -1156,7 +1188,7 @@ document.addEventListener('click',e=>{if(view!=='prog')return;const t=e.target.c
 
 /* ---------- TRACK SHEET: every song against every part, X it when it's recorded ---------- */
 let sheetEdit=null;
-function vSheet(V){const cols=sheetCols(),T=tracks();let all=0,done=0;
+function vSheet(V){instFill();const cols=sheetCols(),T=tracks();let all=0,done=0;
   const rows=T.map(s=>{let n=0,x=0;const vb=vibeOf(s);const cells=cols.map(c=>{const v=cellOf(s,c);if(v!=='na'){n++;if(v==='x')x++}
       return '<td><button type="button" class="pc '+(v==='x'?'done':v==='na'?'na':'')+'" data-pc="'+esc(s.id)+'" data-c="'+esc(c.id)+'" aria-label="'+esc(s.title)+', '+esc(c.name)+': '+(v==='x'?'done':v==='na'?'not needed':'to do')+'"></button></td>'}).join('');
     all+=n;done+=x;const p=n?Math.round(x/n*100):0;
@@ -1164,16 +1196,16 @@ function vSheet(V){const cols=sheetCols(),T=tracks();let all=0,done=0;
   const foot=cols.map(c=>{const need=T.filter(s=>cellOf(s,c)!=='na').length,x=T.filter(s=>cellOf(s,c)==='x').length;return '<td>'+x+'/'+need+'</td>'}).join('')+'<td></td><td></td>';
   const ec=sheetEdit&&sheetEdit!=='new'?cols.find(c=>c.id===sheetEdit):null;
   V.innerHTML='<div class="kicker">Tracker</div><div class="row" style="justify-content:space-between;margin:0 0 6px"><h1>Parts recorded</h1><span class="count" style="font-weight:700">'+done+' of '+all+' done</span></div>'+
-   '<p class="mut" style="margin:0 0 14px">Tap a box to X it out when that part is recorded. Tap again for a dash if the song doesn’t need that part, and once more to clear it. Tap a part’s name to rename or remove it.</p>'+
+   '<p class="mut" style="margin:0 0 14px">Tap a box to X it out when that part is recorded. Tap again for a dash if the song doesn’t need that part, and once more to clear it. Tap a part’s name to rename or remove it. Instruments you pick on a song show up here by themselves.</p>'+
    (T.length?'<div class="wbWrap"><table class="wb"><caption class="sr">Tracker</caption><thead><tr><th class="corner">Song</th>'+cols.map(c=>'<th scope="col"><button type="button" class="ch" data-cedit="'+esc(c.id)+'" aria-label="Rename or remove '+esc(c.name)+'"><span>'+esc(c.name)+'</span></button></th>').join('')+'<th scope="col" class="addc"><button type="button" class="b sm ib" data-cadd="1" aria-label="Add a part" style="margin:0 6px">'+IC.plus+'</button></th><th scope="col" style="vertical-align:bottom;padding:0 12px 10px;font-size:11px;color:var(--dim);text-transform:uppercase">Done</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><th scope="row">Parts done</th>'+foot+'</tr></tfoot></table></div>':'<p class="mut">Put some songs on the record and they’ll show up here.</p>')+
    (sheetEdit?'<form id="colF" class="row card" style="margin-top:14px;padding:12px;flex-wrap:nowrap"><label class="sr" for="colN">'+(ec?'Rename part':'New part')+'</label><input id="colN" maxlength="20" value="'+esc(ec?cap(ec.name):'')+'" placeholder="Strings, horns, synth pad..."><button class="b pri sm" type="submit">'+(ec?'Save':'Add')+'</button>'+(ec?'<button class="b ghost sm bad" type="button" data-crm="'+esc(ec.id)+'">Remove</button>':'')+'<button class="b ghost sm" type="button" data-cx="1">Cancel</button></form>':'');
   if(sheetEdit)setTimeout(()=>{const n=$('#colN');if(n){n.focus();n.select()}},0);
 }
 document.addEventListener('click',e=>{if(view!=='sheet')return;const t=e.target.closest('button');if(!t)return;
   if(t.dataset.cedit){sheetEdit=t.dataset.cedit;draw(true)}else if(t.dataset.cadd){sheetEdit='new';draw(true)}else if(t.dataset.cx){sheetEdit=null;draw(true)}
-  else if(t.dataset.pc){const s=songs[t.dataset.pc];if(!s)return;s.parts=s.parts||{};const v=s.parts[t.dataset.c]||'',nv=v===''?'x':v==='x'?'na':'';if(nv)s.parts[t.dataset.c]=nv;else delete s.parts[t.dataset.c];saveSong(s.id,0);
+  else if(t.dataset.pc){const s=songs[t.dataset.pc];if(!s)return;const c=sheetCols().find(c=>c.id===t.dataset.c);if(!c)return;cellTap(s,c);
     const sc=document.querySelector('.wbWrap'),sl=sc&&sc.scrollLeft,stp=sc&&sc.scrollTop;draw(true);const w=document.querySelector('.wbWrap');if(w){w.scrollLeft=sl;w.scrollTop=stp}const f=document.querySelector('[data-pc="'+CSS.escape(t.dataset.pc)+'"][data-c="'+CSS.escape(t.dataset.c)+'"]');if(f)f.focus()}
-  else if(t.dataset.crm){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Sure?';return}album.cols=colsMine().filter(c=>c.id!==t.dataset.crm);sheetEdit=null;saveAlbum();draw(true)}
+  else if(t.dataset.crm){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Sure?';return}{const c=colsMine().find(c=>c.id===t.dataset.crm);instDefs().forEach(x=>{if(c&&colFits(c,x)&&instCols(x).length<2)album.noInst=[...new Set((album.noInst||[]).concat(x.id))]})}album.cols=colsMine().filter(c=>c.id!==t.dataset.crm);sheetEdit=null;saveAlbum();draw(true)}
   else if(t.dataset.song&&songs[t.dataset.song])go('track',t.dataset.song)});
 document.addEventListener('submit',e=>{if(e.target.id!=='colF')return;e.preventDefault();const v=$('#colN').value.trim().toUpperCase().slice(0,20);if(!v)return;const C=colsMine(),ec=sheetEdit&&sheetEdit!=='new'?C.find(c=>c.id===sheetEdit):null;if(ec)ec.name=v;else C.push({id:'c'+uid(),name:v});sheetEdit=null;saveAlbum();draw(true)});
 
@@ -1203,10 +1235,10 @@ const instNames=s=>(s.inst||[]).map(id=>(instDefs().find(x=>x.id===id)||{}).n).f
 function instPop(btn,id){const s=songs[id];if(!s)return;let p=$('#vpop');if(!p){p=document.createElement('div');p.id='vpop';p.setAttribute('role','menu');document.body.appendChild(p)}
   p.innerHTML='<div class="vph">Instruments on '+esc(s.title)+'</div>'+instDefs().map(x=>'<button type="button" role="menuitemcheckbox" aria-checked="'+(s.inst||[]).includes(x.id)+'" data-instt="'+esc(id)+'|'+esc(x.id)+'">'+esc(x.n)+'<span class="tk" aria-hidden="true">✓</span></button>').join('');
   p.style.maxHeight='min(70vh,520px)';p.style.overflow='auto';p.hidden=false;p.dataset.for=id;p.dataset.kind='inst';const r=btn.getBoundingClientRect(),h=p.offsetHeight,w=p.offsetWidth;p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';p.style.top=(r.bottom+4+h>innerHeight-90?Math.max(8,r.top-h-4):r.bottom+4)+'px'}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-instt]');if(!t)return;e.stopImmediatePropagation();const [id,k]=t.dataset.instt.split('|'),s=songs[id];if(!s)return;const L=s.inst=s.inst||[],i=L.indexOf(k);if(i>=0)L.splice(i,1);else L.push(k);saveSong(id,0);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-instt]');if(!t)return;e.stopImmediatePropagation();const [id,k]=t.dataset.instt.split('|'),s=songs[id];if(!s)return;instSet(s,k,!(s.inst||[]).includes(k));const L=s.inst;
   const p=$('#vpop'),inPop=p&&!p.hidden&&p.contains(t);draw(true);if(inPop){t.setAttribute('aria-checked',L.includes(k));const b=document.querySelector('[data-rmenu="'+CSS.escape(id)+'"]');if(b)instPop(b,id);const f=document.querySelector('#vpop [data-instt="'+CSS.escape(t.dataset.instt)+'"]');if(f)f.focus()}else{const f=document.querySelector('[data-instt="'+CSS.escape(t.dataset.instt)+'"]');if(f)f.focus()}},true);
 document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||!f.dataset.instadd)return;e.preventDefault();const s=songs[f.dataset.instadd],n=$('#instNew').value.trim();if(!s||!n)return;const D=instMine();let x=D.find(d=>d.n.toLowerCase()===n.toLowerCase());if(!x){x={id:uid(),n:n.slice(0,24)};D.push(x);saveAlbum()}
-  s.inst=s.inst||[];if(!s.inst.includes(x.id))s.inst.push(x.id);saveSong(s.id,0);draw(true);setTimeout(()=>$('#instNew')&&$('#instNew').focus(),0)});
+  instSet(s,x.id,true);draw(true);setTimeout(()=>$('#instNew')&&$('#instNew').focus(),0)});
 
 /* ---------- TAGS: describe a song's shape and feel; together they make its color (slower = darker, more driving = brighter) ---------- */
 const TAGS0=[['soft','Starts soft',-1,200],['longintro','Long intro',-1,245],['acoustic','Acoustic',-1,32],['ballad','Ballad',-2,335],['slow','Slow',-2,222],['exp','Experimental',0,282],['inst','Instrumental',0,172],['intro','Intro',-.5,192],['outro','Outro',-.5,262],['lyrics','Lyrics',0,48],['prolific','Prolific',.5,128],['weird','Weird',0,305],['quirky','Quirky',.5,78],['band','Full band',1.5,4],['fast','Fast',2,22]];
@@ -2029,7 +2061,7 @@ const TOUR=[
   v:()=>'<div class="tfiles"><span>New Recording 47.m4a</span><span>chorus idea maybe.wav</span><span>final_v3.wav</span><span>final_FINAL_real.wav</span></div><span class="tarr" aria-hidden="true">'+IC.chev+'</span><div class="talb"><span class="tcov">'+IC.disc+'</span><b>Your album</b><small>11 songs, 4 mixed</small></div>'},
  {t:'It knows what’s left to do',a:'You get a list of songs. It can’t tell you how close any of them are.',b:'Every song has a stage, from idea to mastered. Add tasks, check off parts as you record them and watch the whole album fill in. You can even mark how stoked you are on each one, because that matters too.',
   v:()=>'<div class="tcard tlst">'+[['Front Porch','Mastered',100,9],['Slow Leak','Mixing',62,7],['Untitled 3','Idea',8,4]].map(([n,s,w,k])=>'<div><b>'+n+'</b><span class="tstg">'+s+'</span><span class="tprg"><i style="width:'+w+'%"></i></span><span class="tstk">'+k+'</span></div>').join('')+'</div>'},
- {t:'See the whole record at a glance',a:'Every song is one more line in a list, and they all look alike.',b:'Tag a song slow, sad or whatever fits, and it gets its own color, so you can see how the record flows. Pick the instruments each song needs, then check off the parts in the Tracker as you record them.',
+ {t:'See the whole record at a glance',a:'Every song is one more line in a list, and they all look alike.',b:'Tag a song slow, sad or whatever fits, and it gets its own color, so you can see how the record flows. Pick the instruments each song needs and they show up in the Tracker, ready to check off as you record them.',
   v:()=>'<div class="tcard tcol">'+[['Front Porch','Slow','#3b6fb5','Acoustic, pedal steel'],['Slow Leak','Driving','#d9603f','Drums, bass, electric'],['Untitled 3','Weird','#8a4fc0','Synth, tape loops']].map(([n,t,c,i])=>'<div style="--c:'+c+'"><i></i><b>'+n+'</b><span class="tstg">'+t+'</span><small>'+i+'</small></div>').join('')+'</div>'},
  {t:'It gives you a finish line',a:'The songs sit there until you find the time.',b:'Pick a theoretical release date and HAQ works backwards from that point to make you a schedule and help keep your project on time.',
   v:()=>'<div class="tcard tpl">'+[['Finish writing',1],['Track',1],['Mix',0],['Master',0],['Release day',0]].map(([n,d],i)=>'<div class="'+(d?'d':'')+(i===4?' rel':'')+'"><span></span>'+n+'</div>').join('')+'</div>'},
