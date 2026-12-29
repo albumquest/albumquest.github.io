@@ -1,4 +1,4 @@
-/* Album Quest: turns a WAV (or anything the browser can decode, sent as PCM) into lossless FLAC, off the main thread.
+/* HAQ: turns a WAV (or anything the browser can decode, sent as PCM) into lossless FLAC, off the main thread.
    In:  {sr, ch, bps, pcm: Int32Array (interleaved), frames}
    Out: {progress: 0..1} while working, then {blob} or {error} */
 self.FLAC_SCRIPT_LOCATION = 'vendor/';

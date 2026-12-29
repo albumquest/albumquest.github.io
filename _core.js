@@ -49,8 +49,8 @@ function queue(key,f,ms){clearTimeout(timers[key]);timers[key]=setTimeout(()=>{t
 function run(key,f){if(busy[key]){again[key]=f;return}busy[key]=true;f().then(()=>setSaved(true)).catch(e=>{setSaved(false);toast('NOT SAVED: '+up(e).toUpperCase())}).finally(()=>{busy[key]=false;if(again[key]){const g=again[key];again[key]=null;run(key,g)}})}
 let savedOk=true;function setSaved(ok){savedOk=ok}
 const saveAlbum=()=>queue('album',()=>rpc('aq_save_album',{p_token:token(),p_data:album}));
-const saveSong=(id,ms)=>queue('s'+id,()=>songs[id]?(songs[id].alb=songs[id].alb||album.id||'main',rpc('aq_save_song',{p_token:token(),p_id:id,p_data:songs[id]})):Promise.resolve(),ms);
-function flushSong(id){if(timers['s'+id]){clearTimeout(timers['s'+id]);timers['s'+id]=null;return rpc('aq_save_song',{p_token:token(),p_id:id,p_data:songs[id]})}return Promise.resolve()}
+const saveSong=(id,ms)=>queue('s'+id,()=>{const s=songs[id]||SHELFS[id];if(!s)return Promise.resolve();s.alb=s.alb||album.id||'main';return rpc('aq_save_song',{p_token:token(),p_id:id,p_data:s})},ms);
+function flushSong(id){if(timers['s'+id]){clearTimeout(timers['s'+id]);timers['s'+id]=null;return rpc('aq_save_song',{p_token:token(),p_id:id,p_data:songs[id]||SHELFS[id]})}return Promise.resolve()}
 
 /* ---------- audio files ---------- */
 const AUDIO_MAX=52428800,AUDIO_TOTAL=943718400;
@@ -65,7 +65,7 @@ async function uploadAudio(id,file,say,opt){
   const s=songs[id];if(!s||!file)return false;upBusy=true;
   try{
     say('Reading '+file.name+'...');
-    let p=await anyToPcm(file);const dur=p.frames/p.sr,note=[];
+    let p=opt&&opt.pcm||await anyToPcm(file);const dur=p.frames/p.sr,note=[];
     say('Making lossless FLAC... 0%');
     let blob=await encodeFlac(p,f=>say('Making lossless FLAC... '+Math.round(f*100)+'%'));
     if(blob.size>AUDIO_MAX&&p.bps>16){note.push('saved at 16-bit to fit the 50 MB limit');p=to16(p);blob=await encodeFlac(p,f=>say('Too big at 24-bit. Making 16-bit FLAC... '+Math.round(f*100)+'%'))}
@@ -75,12 +75,12 @@ async function uploadAudio(id,file,say,opt){
     await putFile(path,blob,f=>say('Uploading... '+Math.round(f*100)+'%'));
     const r=await rpc('aq_audio_finish',{p_token:token(),p_path:path});audioUsed=+r.used||audioUsed;
     s.audio=s.audio||[];const meta={path,name:(opt&&opt.name||file.name).slice(0,120),bytes:blob.size,dur:Math.round(dur*10)/10,sr:p.sr,bps:p.bps,ch:p.ch,src:p.src,at:Date.now(),...(opt&&opt.fx?{fx:true}:{})};
-    if(opt&&opt.replace){const v=s.audio.find(x=>x.path===opt.replace);if(!v)throw new Error('That version is gone');const old=v.path;['pk','stems','dubs','base','fx'].forEach(k=>delete v[k]);Object.assign(v,meta,{replaced:Date.now()});
-      if(s.play===old)s.play=path;(s.marks||[]).forEach(m=>{if(m.ver===old)m.ver=path});saveSong(id,0);say('Replaced v'+(v.v||'')+' with '+file.name+'.','done');draw();return true}
+    if(opt&&opt.replace){const v=s.audio.find(x=>x.path===opt.replace);if(!v)throw new Error('That version is gone');const old=v.path;['pk','stems','nostems','dubs','base','fx'].forEach(k=>delete v[k]);Object.assign(v,meta,{replaced:Date.now()});
+      if(s.play===old)s.play=path;(s.marks||[]).forEach(m=>{if(m.ver===old)m.ver=path});saveSong(id,0);say('Replaced v'+(v.v||'')+' with '+file.name+'.','done');draw();if(typeof stemPump==='function')setTimeout(stemPump,800);return true}
     s.audio.push({...meta,v:s.audio.length+1});
     s.play=path;saveSong(id,0);
     say('Saved v'+s.audio.length+' as '+p.bps+'-bit FLAC, '+mb(blob.size)+(note.length?' ('+note.join(', ')+')':'')+'.','done');
-    draw();return true;
+    draw();if(typeof stemPump==='function'&&!SQ.bad[path])setTimeout(stemPump,800);return true;
   }catch(e){say(up(e),'bad');return false}
   finally{upBusy=false}
 }
@@ -104,7 +104,7 @@ const tRate=()=>1+PRM.pitch/100;
 const applyLive=()=>{if(P.ctx)applyPrm(P.ch,P.ctx,P.playing)};
 function ensureCtx(){
   if(P.ctx)return P.ctx;
-  const c=P.ctx=new (window.AudioContext||window.webkitAudioContext)();P.ch=buildChain(c);P.ch.out.connect(c.destination);P.baseG=c.createGain();P.baseG.connect(P.ch.hp);P.an=c.createAnalyser();P.an.fftSize=1024;P.ch.lim.connect(P.an);P.anSink=c.createGain();P.anSink.gain.value=0;P.an.connect(P.anSink);P.anSink.connect(c.destination);applyPrm(P.ch,c,false);
+  const c=P.ctx=new (window.AudioContext||window.webkitAudioContext)();P.ch=buildChain(c);P.ch.out.connect(c.destination);P.baseG=c.createGain();P.baseG.connect(P.ch.hp);P.an=c.createAnalyser();P.an.fftSize=1024;P.ch.lim.connect(P.an);P.anSink=c.createGain();P.anSink.gain.value=0;P.an.connect(P.anSink);P.anSink.connect(c.destination);applyPrm(P.ch,c,false);if(typeof meterInit==='function')meterInit(c);
   c.addEventListener('statechange',()=>{if(document.hidden&&c.state!=='running')bgStart()});return c}
 function pos(){if(!P.playing)return P.pos;let t=P.pos+Math.max(0,P.ctx.currentTime-P.t0)*P.rate0;if(P.loopA!=null&&P.loopB!=null&&t>P.loopB){const L=P.loopB-P.loopA;t=P.loopA+((t-P.loopA)%L)}return Math.min(t,P.buf?P.buf.duration:t)}
 function stopSrc(){(P.srcs.length?P.srcs:P.src?[P.src]:[]).forEach(x=>{try{x.onended=null;x.stop()}catch(e){}try{P.ch.wowG.disconnect(x.playbackRate);P.ch.fltG.disconnect(x.playbackRate)}catch(e){}x.disconnect()});P.src=null;P.srcs=[]}
@@ -139,7 +139,7 @@ function toggle(){bgPrime();if(BG.on){BG.el.paused?BG.el.play():BG.el.pause();re
   if(P.playing){P.pos=pos();stopSrc();P.playing=false;applyLive();drawPlayer();msMeta()}else startSrc(P.pos>=P.buf.duration-.05?0:P.pos)}
 function stopAll(){stopSrc();P.playing=false;P.id=null;P.buf=null;P.path=null;drawPlayer();msMeta(true)}
 function seekTo(t){if(!P.buf)return;t=Math.max(0,Math.min(P.buf.duration-.05,t));if(P.playing)startSrc(t);else P.pos=t;drawPlayer();onTick()}
-const queueList=()=>{if(SHV)return SHV.order.map(id=>SHV.songs[id]);const T=tracks().filter(s=>curVer(s));return T.length&&(!P.id||T.some(s=>s.id===P.id))?T:list().filter(s=>curVer(s)).sort((a,b)=>String(a.title).localeCompare(b.title))};
+const queueList=()=>{if(SHV)return SHV.order.map(id=>SHV.songs[id]);const T=(typeof sortRows==='function'?sortRows(tracks()):tracks()).filter(s=>curVer(s));return T.length&&(!P.id||T.some(s=>s.id===P.id))?T:list().filter(s=>curVer(s)).sort((a,b)=>String(a.title).localeCompare(b.title))};
 function next(d,auto){const L=queueList(),i=L.findIndex(s=>s.id===P.id);
   if(!auto&&d<0&&P.buf&&pos()>3){seekTo(0);return}
   const n=L[i+d];if(n)load(n.id,true);else{P.pos=0;drawPlayer();msMeta()}}
@@ -166,6 +166,7 @@ function drawPlayer(fast){
   const pv=s&&((s.audio||[]).find(x=>x.path===P.path)||curVer(s));$('#pName').innerHTML=s?'<b>'+esc(s.title)+'</b><small>'+(P.loading?'Loading...':(pv?'v'+(pv.v||1)+' · '+esc((SHV?SHV.album.title:album.title)||''):''))+'</small>':'<b class="mut">Nothing playing</b><small>Press play to hear the record</small>';$('#pArt').innerHTML=COVER?'<img src="'+COVER+'" alt="">':'';
   const pp=$('#pPlay');pp.innerHTML=on?IC.pause:IC.play;pp.setAttribute('aria-label',on?'Pause':'Play');
   {const ch=$('#pChips'),hh=typeof chipsHTML==='function'?chipsHTML():'';if(ch.innerHTML!==hh)ch.innerHTML=hh}if(typeof drawSnd==='function'&&!$('#snd').hidden&&!$('#snd').contains(document.activeElement))drawSnd();
+  if(typeof kitSync==='function')kitSync();
   const L=$('#pLoop');if(P.loopA!=null&&P.loopB!=null&&d){L.hidden=false;L.style.left=(P.loopA/d*100)+'%';L.style.width=((P.loopB-P.loopA)/d*100)+'%'}else L.hidden=true;
   
   $$('[data-playing]').forEach(b=>{const me=b.dataset.playing===P.id&&on;b.innerHTML=me?IC.pause:IC.play;b.closest('.trow')&&b.closest('.trow').classList.toggle('now',b.dataset.playing===P.id);b.setAttribute('aria-label',(me?'Pause ':'Play ')+(b.dataset.title||''))});
