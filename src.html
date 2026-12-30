@@ -497,6 +497,7 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 .b.bail{background:transparent;color:#d23b3b;border:1px solid #d23b3b;box-shadow:none}.b.bail:hover{background:color-mix(in srgb,#d23b3b 8%,transparent)}
 #diceOv .dlab{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
 .nws{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nwsong{color:var(--accTx)}.nwsep{margin:0 8px;color:var(--dim);font-weight:400}
+#toast.calm{background:#f08a24;color:#fff;box-shadow:0 8px 30px rgba(240,138,36,.35)}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -798,7 +799,8 @@ const token=()=>{try{return localStorage.getItem(TOKEN)}catch(e){return null}};
 const setToken=t=>{try{t?localStorage.setItem(TOKEN,t):localStorage.removeItem(TOKEN)}catch(e){}};
 function rpc(fn,args){return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})})
   .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok)throw new Error((j&&j.message)||'Something went wrong');return j}))}
-let toastT=null;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+let toastT=null,toastF=null;function toast(m,o){o=o||{};const t=$('#toast');t.textContent=m;t.className=o.tone||'';t.hidden=false;clearTimeout(toastT);clearTimeout(toastF);t.style.transition='none';t.style.opacity=1;
+  toastT=setTimeout(()=>{const f=o.fade||0;if(!f){t.hidden=true;return}t.style.transition='opacity '+f+'ms ease';t.style.opacity=0;toastF=setTimeout(()=>{t.hidden=true;t.style.opacity=1},f)},o.ms||2600)}
 const uid=()=>(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).replace(/[^a-z0-9]/g,'');
 const up=e=>String(e&&e.message||e).replace(/\.$/,'')+'.';
 /* icons */
@@ -1356,7 +1358,7 @@ document.addEventListener('click',e=>{const pb=e.target.closest('.tpHead [data-p
 let CALM=(()=>{try{return localStorage.getItem('aqCalm')==='1'}catch(e){return false}})();
 function calmApply(){document.body.classList.toggle('calm',CALM);const b=$('#calmBtn');if(b)b.setAttribute('aria-pressed',CALM)}
 setTimeout(calmApply,0);
-document.addEventListener('click',e=>{if(!e.target.closest('#calmBtn'))return;CALM=!CALM;try{localStorage.setItem('aqCalm',CALM?'1':'0')}catch(er){}calmApply();if(CALM&&view==='plan')go('tracks');else draw(true);toast(CALM?'Calm mode on: progress, dates, deadlines and business stuff are hidden':'Calm mode off')});
+document.addEventListener('click',e=>{if(!e.target.closest('#calmBtn'))return;CALM=!CALM;try{localStorage.setItem('aqCalm',CALM?'1':'0')}catch(er){}calmApply();if(CALM&&view==='plan')go('tracks');else draw(true);toast(CALM?'Calm mode on: progress, dates, deadlines and business stuff are now hidden':'Calm mode off',{ms:5200,fade:1600,tone:'calm'})});
 
 /* ---------- STOKED: how you feel about each song, with fire ---------- */
 const stokeOf=s=>Math.max(1,Math.min(10,+s.stoke||5)),STKC=['#7d8592','#8a8f98','#7c9fc7','#4f86e8','#3fa66a','#9bbf3a','#e9b62f','#f2a03d','#f08a4b','#e2553f'];
