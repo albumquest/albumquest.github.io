@@ -71,7 +71,7 @@ function paint(){const s=STEPS[i],end=i>=STEPS.length,off=s&&!done&&!here(s),k=[
   if(min){box.innerHTML='<button type="button" class="b" data-dm="max">Demo'+(s?' · '+(i+1)+' of '+STEPS.length:'')+(done?' ✓':'')+'</button>';if(had)box.querySelector('button').focus();return}
   box.innerHTML='<div class="dmh"><span>Demo'+(s?' · '+(i+1)+' of '+STEPS.length:'')+'</span><button type="button" class="b ghost ib sm" data-dm="min" aria-label="Shrink the guide">'+IC.dn+'</button></div>'+
    (s?'<div class="dmp" aria-hidden="true">'+STEPS.map((x,j)=>'<i class="'+(j<i||j===i&&done?'on':'')+'"></i>').join('')+'</div>':'')+
-   '<div aria-live="polite"><h2>'+(end?'That’s HAQ':done?s.y+' ✓':s.t)+'</h2><p>'+(end?'Poke around as long as you like. Everything here gets thrown away when you leave.'+(inn?'':' When you’re ready, start your own.'):done?s.d:s.p)+'</p></div>'+
+   '<div aria-live="polite"><h2>'+(end?'That’s HAQ':done?s.y+' ✓':s.t)+'</h2><p>'+(end?'Poke around as long as you like. Everything here gets thrown away when you leave.'+(inn?'':' When you’re ready, start on your own album journey.'):done?s.d:s.p)+'</p></div>'+
    '<div class="row">'+(end?(inn?'<button type="button" class="b pri sm" data-dm="x">Back to my albums</button>':'<button type="button" class="b pri sm" data-dm="join">Create an account</button>')+'<button type="button" class="b ghost sm" data-dm="again">Start over</button>':
     done?'<button type="button" class="b pri sm" data-dm="n">'+(i===STEPS.length-1?'Finish':'Next')+'</button>':(off?'<button type="button" class="b pri sm" data-dm="go">Take me there</button>':'')+'<button type="button" class="b sm" data-dm="n">Skip</button>')+
     (end?'':'<button type="button" class="b ghost sm dmx" data-dm="x">Leave demo</button>')+'</div>';
