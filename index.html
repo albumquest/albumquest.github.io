@@ -714,7 +714,7 @@ input[type=text].titleIn{font:600 26px/1.2 var(--ui);height:auto;background:tran
 /* player */
 #player{position:fixed;left:var(--sw);right:0;bottom:0;z-index:50;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 20px calc(10px + var(--sab));display:grid;grid-template-columns:minmax(180px,280px) minmax(0,1fr) auto;gap:20px;align-items:center}
 #pLeft{display:flex;gap:12px;align-items:center;min-width:0;cursor:pointer}
-#pArt{width:44px;height:44px;border-radius:6px;overflow:hidden;background:var(--pan2);flex:none}#pArt img{width:100%;height:100%;object-fit:cover}
+#pArt{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;width:44px;height:44px;border-radius:6px;overflow:hidden;background:var(--pan2);flex:none}#pArt img{width:100%;height:100%;object-fit:cover}
 #pName{min-width:0;display:grid}#pName b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pName small{color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pMid{display:grid;gap:4px;justify-items:center}
 #pTr{display:flex;gap:10px;align-items:center}
@@ -1338,7 +1338,7 @@ const secFor=l=>l<2?0:l<=4?1:l<=6?2:3;
 function stepOf(s,L){const at=secFor(lvlOf(s)),has=x=>x.items.some(i=>!i.d);return L.slice(at).find(has)||L.slice(0,at).reverse().find(has)||null}
 function nextCands(){const C=[];
   tracks().forEach(s=>{const st=stokeOf(s),open=(s.tasks||[]).filter(t=>!t.done);open.forEach(t=>C.push({k:'t|'+s.id+'|'+t.id,sid:s.id,text:t.text,st,real:1,pr:t.pr||0}));
-    const l=lvlOf(s),sec=ckOf(s,'s')[secFor(l)];let ck=0;ckOf(s,'s').forEach(x=>{let n=0;x.items.forEach(i=>{if(i.d)return;const nx=x===sec&&!open.length&&n++<3;if(!nx&&!(i.pr>1))return;ck++;C.push({k:'c|'+s.id+'|'+x.id+'|'+i.id,sid:s.id,text:i.t,st,real:.7,pr:i.pr||0})})});
+    const l=lvlOf(s),sec=ckOf(s,'s')[secFor(l)];let ck=0;ckOf(s,'s').forEach(x=>{let n=0;x.items.forEach(i=>{if(i.d)return;const nx=x===sec&&!open.length&&n++<3;if(!nx&&!(i.pr>1))return;ck++;C.push({k:'c|'+s.id+'|'+x.id+'|'+i.id,sid:s.id,text:ckTxt(i.t),st,real:.7,pr:i.pr||0})})});
     if(!open.length&&!ck&&l<8)C.push({k:'l|'+s.id,sid:s.id,text:l>=2&&l<=4&&!(s.inst||[]).length?'Pick the instruments it needs':STAGE_DO[l+1],st,real:.5})});
   (album.tasks||[]).filter(t=>!t.done).forEach(t=>C.push({k:'r|'+t.id,sid:null,text:t.text,st:5,real:1,pr:t.pr||0}));return C}
 /* next up and the dice skip the one you're already on */
@@ -1685,7 +1685,7 @@ function rmenuOpen(btn){const s=songs[btn.dataset.rmenu];if(!s)return;let p=$('#
   const T=tracks(),i=T.findIndex(x=>x.id===s.id),rec=s.inAlbum&&!VS.sort,it=(k,ic,lab,dis,cls)=>'<button type="button" role="menuitem" data-ract="'+k+'"'+(dis?' disabled':'')+(cls?' class="'+cls+'"':'')+'>'+IC[ic]+lab+'</button>';
   p.innerHTML=it('open','open','Open song')+it('rename','edit','Rename')+it('xpost','compass','Post to Explore')+it('tags','tag','Tags...')+it('inst','guitar','Instruments...')+it('upload','upload','Upload a new version')+it('dl','down','Download current version',!curVer(s))+
    (rec?'<hr>'+it('up','up','Move up',i<=0)+it('down','dn','Move down',i>=T.length-1)+it('top','up','Move to the top',i<=0)+it('bottom','dn','Move to the bottom',i>=T.length-1):'')+
-   '<hr>'+it('rec',s.inAlbum?'folder':'plus',s.inAlbum?'Move to B-sides':'Put on the record')+it('del','trash','Delete song',false,'bad')+(curVer(s)?'<hr>'+it('viz','film','Visualizer'):'');
+   '<hr>'+it('rec',s.inAlbum?'folder':'plus',s.inAlbum?'Move to B-sides':'Put on the record')+it('del','trash','Delete song',false,'bad');
   p.hidden=false;p.dataset.for=s.id;const r=btn.getBoundingClientRect(),h=p.offsetHeight,w=p.offsetWidth;p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';p.style.top=(r.bottom+4+h>innerHeight-90?Math.max(8,r.top-h-4):r.bottom+4)+'px';
   p.querySelector('button:not([disabled])').focus()}
 const rmenuClose=()=>{const p=$('#rpop');if(p)p.hidden=true};
@@ -1705,8 +1705,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rmenu]');i
   switch(a.dataset.ract){case 'dl':dlSong(s);break;case 'open':go('track',id);break;case 'rename':renameInline(id);break;case 'tags':{const d=document.querySelector('[data-vfor="'+CSS.escape(id)+'"]');if(d)vibePop(d);break}case 'inst':{const d=document.querySelector('[data-rmenu="'+CSS.escape(id)+'"]');if(d)instPop(d,id);break}
    case 'xpost':postSheet(id);break;case 'upload':pickFor=id;$('#fileIn').click();break;case 'up':moveTrack(id,i-1);break;case 'down':moveTrack(id,i+1);break;case 'top':moveTrack(id,0);break;case 'bottom':moveTrack(id,ids.length);break;
    case 'rec':s.inAlbum=!s.inAlbum;if(s.inAlbum)s.order=tracks().length;saveSong(id,0);reorder(tracks().map(x=>x.id));draw(true);toast(s.inAlbum?'On the record':'Moved to B-sides');break;case 'del':deleteSong(id);break;case 'viz':vizLoad(id)}},true);
-/* the visualizer is its own file, fetched the first time somebody opens it */
-let vizP=null;function vizLoad(id){const b=document.querySelector('[data-rmenu="'+CSS.escape(id)+'"]');vizP=vizP||new Promise((ok,no)=>{const x=document.createElement('script');x.src='visualizer.js?v=214fa9cd';x.onload=ok;x.onerror=()=>{vizP=null;x.remove();no()};document.head.appendChild(x)});vizP.then(()=>vizOpen(id,b),()=>toast('Couldn’t load the visualizer. Try again'))}
+/* the visualizer is its own app now (visualizer/). In here it's an Easter egg: hold the cover in the player, or type "visualizer" in Search */
+const vizSong=()=>{const ok=id=>id&&ownS(id)&&curVer(ownS(id));return ok(P.id)?P.id:ok(trackId)?trackId:(Object.keys(songs).find(ok)||null)};
+{let t=0,x=0,y=0,hit=0;const off=()=>{clearTimeout(t);t=0};
+ document.addEventListener('pointerdown',e=>{hit=0;if(SHV||e.button||!e.target.closest||!e.target.closest('#pArt')||!vizSong())return;x=e.clientX;y=e.clientY;off();t=setTimeout(()=>{t=0;hit=1;vizLoad(vizSong())},700)});
+ document.addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-x,e.clientY-y)>10)off()});['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,off));
+ document.addEventListener('contextmenu',e=>{if((t||hit)&&e.target.closest&&e.target.closest('#pArt'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('#pArt'))e.preventDefault()});
+ document.addEventListener('click',e=>{if(!hit)return;hit=0;if(e.target.closest&&e.target.closest('#player')){e.preventDefault();e.stopImmediatePropagation()}},true)}
+/* it's its own file, fetched the first time somebody opens it */
+let vizP=null;function vizLoad(id){const b=document.querySelector('[data-rmenu="'+CSS.escape(id)+'"]');vizP=vizP||new Promise((ok,no)=>{const x=document.createElement('script');x.src='visualizer.js?v=67709644';x.onload=ok;x.onerror=()=>{vizP=null;x.remove();no()};document.head.appendChild(x)});vizP.then(()=>vizOpen(id,b),()=>toast('Couldn’t load the visualizer. Try again'))}
 document.addEventListener('keydown',e=>{const p=$('#rpop');if(!p||p.hidden)return;if(e.key==='Escape'){const id=p.dataset.for;rmenuClose();const b=document.querySelector('[data-rmenu="'+CSS.escape(id)+'"]');if(b)b.focus()}
   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const B=[...p.querySelectorAll('button:not([disabled])')],k=B.indexOf(document.activeElement);B[(k+(e.key==='ArrowDown'?1:-1)+B.length)%B.length].focus()}});
 /* drag the grip (mouse or finger) to reorder; arrow keys on the grip move a track too */
@@ -2002,6 +2009,8 @@ function ckRec(o,L){const sec=L.find(x=>x.rec)||L.find(x=>x.name==='Recording');
   sec.items=sec.items.filter(it=>!it.inst||want.includes(it.inst)||it.d);
   want.forEach(id=>{const it=sec.items.find(x=>x.inst===id);if(!it){const at=sec.items.filter(x=>x.inst).length;sec.items.splice(at,0,{id:uid(),t:trackOf(D.find(d=>d.id===id).n),d:false,inst:id})}})}
 function ckOf(o,kind){if(kind==='s')ckMigrate(o);if(!Array.isArray(o.check))Object.defineProperty(o,'_ck',{value:o._ck||ckMake(kind==='s'?CK_SONG:CK_REC),configurable:true,writable:true});const L=Array.isArray(o.check)?o.check:o._ck;if(kind==='s')ckRec(o,L);return L}
+/* "Rev 1 – " is a place to type mix notes on the checklist. Anywhere it stands alone as a task, it reads as one */
+const ckTxt=t=>{t=String(t||'').trim();const m=/^rev(?:ision)?\.?\s*(\d+)\s*[–—:.-]*\s*(.*)$/i.exec(t);return m?(m[2]?'Mix revision '+m[1]+': '+m[2]:+m[1]===1?'Do a mix revision':'Do mix revision '+m[1]):t||'Untitled'};
 const ckCount=L=>{let a=0,b=0;L.forEach(x=>x.items.forEach(i=>{b++;if(i.d)a++}));return [a,b]};
 const ckSum=L=>{const [a,b]=ckCount(L);return b?a+' of '+b:''};
 function ckHTML(L,own){
@@ -2045,7 +2054,7 @@ document.addEventListener('click',e=>{const b=e.target.closest("[data-where]");i
 function nowGet(){const k=album&&album.now&&album.now.k;if(!k)return null;const [kind,a,b,d]=k.split('|');let text,s=null,pr=0,aid=album.id;
   if(kind==='t'){s=ownS(a);const t=s&&(s.tasks||[]).find(x=>x.id===b);if(!t||t.done)return null;text=t.text;pr=t.pr||0}
   else if(kind==='r'){const t=recTask(a);if(!t||t.done)return null;aid=recTaskAlb(a);text=t.text;pr=t.pr||0}
-  else if(kind==='c'){const w=ckOwner(a),it=w&&((w.L.find(x=>x.id===b)||{}).items||[]).find(x=>x.id===d);if(!it||it.d)return null;text=String(it.t).trim()||'Untitled';pr=it.pr||0;if(a.slice(0,3)==='rec')aid=a.slice(4);else s=ownS(a)}
+  else if(kind==='c'){const w=ckOwner(a),it=w&&((w.L.find(x=>x.id===b)||{}).items||[]).find(x=>x.id===d);if(!it||it.d)return null;text=ckTxt(it.t);pr=it.pr||0;if(a.slice(0,3)==='rec')aid=a.slice(4);else s=ownS(a)}
   else return null;if(s)aid=songAlb(s);return {k,text,s,pr,aid}}
 const whereBtn=(aid,s)=>'<button type="button" class="tsub" data-where="'+esc(s?'s|'+s.id:'a|'+aid)+'" title="Open '+esc(s?s.title:'the album')+'">'+esc(whereOf(aid,s))+'</button>';
 /* the bar names the song plainly, then the album */
@@ -2347,6 +2356,7 @@ function findRun(q){FD.q=q;FD.i=0;const w=q.trim().toLowerCase().split(/\s+/).fi
     add('Albums',live.filter(r=>hit((r.a.title||'Untitled album')+' '+artistOf(r.a))).map(r=>({ic:artOf(r),n:r.a.title||'Untitled album',d:artistOf(r.a),f:()=>goAlb(r.id)})),5);
     if(!CALM)add('Tasks',everyTask().filter(x=>!x.done&&hit(x.t.text)).map(x=>({i:'check',n:x.t.text,d:whereOf(x.aid,x.song),f:()=>x.song?goSong(x.song.id):go('todo')})),6);
     add('Lyrics',S.map(({s,r})=>{const l=String((s.notes||{}).lyrics||'').split('\n').find(hit);return l&&{ic:artOf(r),n:l.trim(),d:s.title+' · '+(r.a.title||'Untitled album'),f:()=>goSong(s.id)}}).filter(Boolean),5)}
+  if(w.length===1&&w[0].length>3&&'visualizer'.startsWith(w[0])&&vizSong()){const id=vizSong();add('You found it',[{i:'film',n:'Visualizer',d:'Make a video for '+ownS(id).title,f:()=>vizLoad(id)}],1)}
   add('Go to',FPAGES.filter(p=>!w.length||hit(p[1])).filter(p=>!CALM||CALM_OK.includes(p[0])).map(([v,n,i])=>({i,n,f:()=>go(v)})),w.length?6:5);
   FD.L=R.flatMap(x=>x[1]);let k=0;$('#findL').innerHTML=FD.L.length?R.map(([g,L])=>'<div class="fg">'+g+'</div>'+L.map(o=>{const i=k++;return '<button type="button" role="option" id="fo'+i+'" class="fo" data-fo="'+i+'" tabindex="-1"><span class="th">'+(o.ic?'<img src="'+o.ic+'" alt="">':IC[o.i||'disc'])+'</span><span><b>'+esc(o.n)+'</b>'+(o.d?'<small>'+esc(o.d)+'</small>':'')+'</span></button>'}).join('')).join(''):'<p class="mut" style="padding:18px 14px;margin:0">Nothing matches “'+esc(q.trim())+'”.</p>';findSel(0)}
 function findSel(i){const n=FD.L.length;if(!n){$('#findQ').removeAttribute('aria-activedescendant');return}FD.i=(i+n)%n;$$('.fo').forEach((b,j)=>b.setAttribute('aria-selected',j===FD.i));const b=$('#fo'+FD.i);b.scrollIntoView({block:'nearest'});$('#findQ').setAttribute('aria-activedescendant','fo'+FD.i)}
@@ -2457,7 +2467,7 @@ function goPlan(id){if(id!==album.id)switchRec(id,null,true);go('plan')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hplay]');if(!b)return;const id=b.dataset.hplay;if(P.id===id){toggle();draw(true)}else load(id,true).then(()=>{if(view==='today')draw(true)})});
 /* the Tasks page covers every album that isn't archived */
 function everyTask(){const out=[],now=album.now&&album.now.k,add=(L,own,song,aid)=>{const step=song&&stepOf(song,L),at=song&&L[secFor(lvlOf(song))],ahead=!!at&&at.rec&&!at.items.length;/* no instruments picked yet, so mixing isn't really next */
-    L.forEach(sec=>sec.items.forEach(i=>{const k='c|'+own+'|'+sec.id+'|'+i.id;out.push({t:{id:i.id,text:String(i.t).trim()||'Untitled',done:i.d,doneAt:i.dAt,pr:i.pr,at:9e15},song,aid,ck:k,ahead,later:!i.d&&sec!==step&&!i.pr&&nowKey(k)!==now})}))};
+    L.forEach(sec=>sec.items.forEach(i=>{const k='c|'+own+'|'+sec.id+'|'+i.id;out.push({t:{id:i.id,text:ckTxt(i.t),done:i.d,doneAt:i.dAt,pr:i.pr,at:9e15},song,aid,ck:k,ahead,later:!i.d&&sec!==step&&!i.pr&&nowKey(k)!==now})}))};
   recList().filter(r=>r.cur||!r.a.archived).sort((x,y)=>x.cur?-1:y.cur?1:0).forEach(r=>{(r.a.tasks||[]).forEach(t=>out.push({t,song:null,aid:r.id}));
     recSongs(r.id).slice().sort((a,b)=>(a.order??0)-(b.order??0)).forEach(s=>{(s.tasks||[]).forEach(t=>out.push({t,song:s,aid:r.id}));if(s.inAlbum){const w=ckOwner(s.id);if(w)add(w.L,s.id,s,r.id)}});
     const own=r.cur?'rec':'rec@'+r.id,w=ckOwner(own);if(w)add(w.L,own,null,r.id)});
@@ -2678,11 +2688,19 @@ function mkDubChain(c,dest){const B=dubBus(c,dest),g=c.createGain(),lo=c.createB
 const dubFxOn=d=>{const f=d.fx||{};return !!(f.comp||f.lo||f.hi||f.echo||f.space)};
 function setDubChain(L,d,c,solo,now){const f=d.fx||{},t=c.currentTime,sv=(prm,v)=>{if(now)prm.value=v;else prm.setTargetAtTime(v,t,.02)},a=+f.comp||0;
   sv(L.g.gain,d.m||(solo&&!d.s)?0:dbG(d.v||0));sv(L.lo.gain,+f.lo||0);sv(L.hi.gain,+f.hi||0);sv(L.cp.threshold,-a*.36);sv(L.cp.ratio,1+a*.07);if(L.pn.pan)sv(L.pn.pan,d.pan||0);sv(L.es.gain,(+f.echo||0)/100*.75);sv(L.rs.gain,(+f.space||0)/100)}
+/* one pass of the loop for a recorded part, padded with silence so it's exactly as long as the loop. Looping the part on its own would wrap at the part's end and slide out of line */
+const dubLoops=new WeakMap();
+function dubLoop(c,b,st,dr,A,B){const key=[st,dr,A,B].join(),o=dubLoops.get(b);if(o&&o.key===key)return o.buf;const sr=b.sampleRate,n=Math.ceil((B-A)/dr*sr)+2,buf=c.createBuffer(b.numberOfChannels,n,sr),k=Math.round((A-st)/dr*sr),from=Math.max(0,k),to=Math.min(b.length,k+n);
+  if(to>from)for(let ch=0;ch<b.numberOfChannels;ch++)buf.getChannelData(ch).set(b.getChannelData(ch).subarray(from,to),from-k);dubLoops.set(b,{key,buf});return buf}
 function layerSrcs(c,at,t0,lp,mk){const {v,D}=labActive();if(!v||!D.length)return [];P.layer=P.layer||{};const out=[];
   D.forEach(d=>{const b=dubBuf(d);if(!b)return;let L=P.layer[d.id];if(!L)L=P.layer[d.id]=mkDubChain(c,P.ch.hp);
-    /* like tape: a take recorded with the pitch at rate dr covers dr seconds of song per second of audio */const dr=+d.rate||1,st=d.st+(d.nudge||0)/1000,off=at-st;if(off>=b.duration*dr)return;const x=mk(b,L.g);x.playbackRate.value=tRate()/dr;
-    if(lp&&P.loopA>=st){x.loop=true;x.loopStart=(P.loopA-st)/dr;x.loopEnd=Math.max(x.loopStart+.05,Math.min(b.duration,(P.loopB-st)/dr))}else{x.loop=false}
-    if(off<0)x.start(t0+(-off)/tRate(),0);else x.start(t0,off/dr);out.push(x)});return out}
+    /* like tape: a take recorded with the pitch at rate dr covers dr seconds of song per second of audio */const dr=+d.rate||1,st=d.st+(d.nudge||0)/1000,off=at-st,A=P.loopA,B=P.loopB,r=tRate(),end=st+b.duration*dr;
+    if(lp){if(st>=B||end<=A)return;
+      if(B-A<=60){const x=mk(dubLoop(c,b,st,dr,A,B),L.g);x.playbackRate.value=r/dr;x.loop=true;x.loopStart=0;x.loopEnd=(B-A)/dr;x.start(t0,(at-A)/dr);out.push(x);return}
+      /* a long loop: line up each pass on its own instead of copying minutes of silence */
+      for(let k=0;k<20;k++){const w=k?A:at,a=Math.max(st,w),z=Math.min(end,B);if(z<=a)continue;const x=mk(b,L.g);x.playbackRate.value=r/dr;x.loop=false;x.start(t0+((k?B-at+(k-1)*(B-A):0)+a-w)/r,(a-st)/dr,(z-a)/dr);out.push(x)}return}
+    if(off>=b.duration*dr)return;const x=mk(b,L.g);x.playbackRate.value=r/dr;x.loop=false;
+    if(off<0)x.start(t0+(-off)/r,0);else x.start(t0,off/dr);out.push(x)});return out}
 function labGains(){if(!P.ctx)return;const {v,D,solo}=labActive();const t=P.ctx.currentTime;
   if(P.baseG){const b=v?baseOf(v):{v:0,m:0,s:0};P.baseG.gain.setTargetAtTime(b.m||(solo&&!b.s)?0:dbG(b.v),t,.02)}
   D.forEach(d=>{const L=P.layer&&P.layer[d.id];if(L)setDubChain(L,d,P.ctx,solo)})}
