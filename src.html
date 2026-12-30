@@ -544,6 +544,27 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 .hsg{list-style:none;margin:0;padding:0}.hsg li{display:flex;align-items:center;gap:12px;padding:9px 8px;border-bottom:1px solid var(--line)}.hsg .tl{font-weight:600}.hsg .tx{flex:1;min-width:0}
 @media (max-width:1000px){.hmg{grid-template-columns:1fr}.hmg>.hmc:last-child{order:0}}@media (max-width:760px){.hmh{font-size:25px;margin-bottom:18px}}
 
+.hmtop{display:flex;align-items:flex-start;gap:16px}.hmtop>div{flex:1;min-width:0}
+.hstk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center}.hfl{width:58px;height:66px;display:block}.hfl .fo{transform-origin:50% 100%;animation:hfl 1.8s ease-in-out infinite}.hfl .fi{transform-origin:50% 100%;animation:hfl 1.3s ease-in-out infinite reverse}@keyframes hfl{50%{transform:scale(.94,1.06) rotate(1.5deg)}}
+.hfl.off{filter:grayscale(1);opacity:.4}.hfl.off *{animation:none}.hsn{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.15}.hss{font-size:13px;color:var(--mut)}
+/* the lawn */
+body.hasLawn #app>div:last-child{display:flex;flex-direction:column;min-height:100vh}body.hasLawn #main{flex:1;display:flex;flex-direction:column;padding-bottom:0}body.hasLawn #view{width:100%}
+#lawn{position:relative;z-index:0;isolation:isolate;margin:auto -36px 0;padding-top:16px;user-select:none;-webkit-user-select:none}#lawnS{position:relative;overflow:hidden}#lawnS canvas{position:absolute;left:0;top:0;width:100%;pointer-events:none}#lawnF{z-index:200}
+#lawnI{position:absolute;inset:0;z-index:10}.lit{position:absolute;transform-origin:50% 100%}.lit svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 1px #0002)}
+#lawn.edit #lawnI{z-index:210}#lawn.edit .lit{cursor:grab;touch-action:none;border-radius:8px;outline:1.5px dashed transparent;outline-offset:5px}#lawn.edit .lit:hover{outline-color:var(--dim)}#lawn.edit .lit.sel,#lawn.edit .lit:focus-visible{outline-color:var(--tx)}#lawn.edit .lit.drag{cursor:grabbing}
+.lx{position:absolute;right:-17px;top:-17px;width:26px;height:26px;border-radius:50%;border:0;background:var(--tx);color:var(--bg);display:none;place-items:center;padding:0;cursor:pointer}.lx svg{width:13px!important;height:13px!important;filter:none!important}.lit.sel .lx,.lit:hover>.lx{display:grid}
+.lit.hop{animation:lhop .5s ease-out}@keyframes lhop{30%{transform:translateY(-12px) scale(.97,1.05)}60%{transform:translateY(0) scale(1.05,.95)}}
+.lspin{transform-box:view-box;transform-origin:45px 46px;animation:lspin 9s linear infinite}@keyframes lspin{to{transform:rotate(360deg)}}
+.lwag{transform-box:view-box;transform-origin:48px 25px;animation:lwag .55s ease-in-out infinite alternate}@keyframes lwag{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}
+.lflap{transform-box:view-box;transform-origin:8px 20px;animation:lflap 2.2s ease-in-out infinite}@keyframes lflap{50%{transform:skewY(5deg) scaleX(.96)}}
+.lsway{transform-box:view-box;transform-origin:48px 38px;animation:lsway 3.6s ease-in-out infinite}.lsway2{transform-box:view-box;transform-origin:62px 60px;animation:lsway 3s ease-in-out infinite}@keyframes lsway{50%{transform:rotate(4deg)}}
+.i-balloon svg{animation:lbob 5s ease-in-out infinite}@keyframes lbob{50%{transform:translateY(-9px)}}.lbeam{opacity:0}html[data-theme=dark] .lbeam{animation:lbeam 5s ease-in-out infinite}@keyframes lbeam{0%,100%{opacity:.08}50%{opacity:.42}}
+#lawnE{position:absolute;right:36px;bottom:var(--lp,14px);z-index:220;background:var(--glass);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#lawnT{position:relative;z-index:230;margin:0 36px 12px;padding:12px;background:var(--pan);border:1px solid var(--line);border-radius:14px}.lth{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;margin:0 0 10px;font-size:13px}.lth .b{margin-left:auto}
+.lwrow{display:flex;gap:6px;overflow-x:auto;padding:0 0 4px}.lti{flex:none;width:88px;display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 4px;border:1px solid transparent;border-radius:10px;background:none;color:var(--tx);font-size:12px;cursor:pointer}.lti:hover:not(:disabled){background:var(--pan2)}.lti:disabled{cursor:default;color:var(--mut)}.lti:disabled .ltp{filter:grayscale(1);opacity:.35}.ltp{height:50px;display:grid;place-items:end center}.lti small{font-size:11px;color:var(--mut)}.lwrow .lbeam{display:none}.lwrow *{animation:none!important}
+@media (max-width:760px){#lawn{margin:auto -14px 0}#lawnE{right:14px}#lawnT{margin:0 14px 10px}.hmtop .b .lg{display:none}}
+@media (prefers-reduced-motion:reduce){#lawn *,.hfl *{animation:none!important}}
+
 /* project header */
 .phead{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;align-items:end;margin:0 0 26px}
 .cover{width:168px;height:168px;border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,var(--hov),var(--pan2));display:grid;place-items:center;color:var(--dim);box-shadow:0 10px 30px var(--shade);border:1px solid var(--line)}
@@ -779,7 +800,7 @@ body.shv #player{left:0}
   <div>
     <div id="stick"><header id="mobTop"><button class="b ghost ib" type="button" id="menuBtn" aria-label="Open the menu" data-ic="menu"></button><span class="t" id="mobT"></span><button class="b ghost ib" type="button" id="mobUp" aria-label="Upload audio" data-ic="upload"></button></header>
     <section id="nowBar" aria-label="Task in progress" hidden></section></div>
-    <main id="main"><div class="wrap" id="view"></div></main>
+    <main id="main"><div class="wrap" id="view"></div><div id="lawn" hidden><div id="lawnT" hidden></div><div id="lawnS"><canvas id="lawnB" aria-hidden="true"></canvas><div id="lawnI"></div><canvas id="lawnF" aria-hidden="true"></canvas><button type="button" class="b sm" id="lawnE">Decorate</button></div></div></main>
   </div>
 </div>
 
@@ -872,7 +893,7 @@ const VIEWS={today:vToday,explore:vExplore,post:vPost,home:vHome,prog:vProg,shee
 function go(v,arg){if(REC.on&&v!=='deck'&&!(v==='track'&&arg===REC.id))recStop();if(!(v==='track'&&arg===trackId))QT=null,['lyrics','chords'].forEach(k=>QE[k]=false),CSEL=null;if(v==='track'&&!songs[arg])v='tracks';view=VIEWS[v]?v:'home';stkEdit=null;popClose();trackId=v==='track'?arg:null;if(v==='post'&&arg!=null)XP.postId=+arg;try{history.replaceState(null,'','#'+view+(trackId?'/'+trackId:view==='post'&&XP.postId?'/'+XP.postId:''))}catch(e){}
   document.body.classList.remove('sideOpen');draw(true);window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('#nav [data-view]');if(b)go(b.dataset.view)});
-function draw(full){if(SHV)return;drawSide();const V=$('#view');if(full||!V.contains(document.activeElement)||document.activeElement===document.body){VIEWS[view](V);paintIcons(V)}drawPlayer()}
+function draw(full){if(SHV)return;drawSide();const V=$('#view');if(full||!V.contains(document.activeElement)||document.activeElement===document.body){VIEWS[view](V);paintIcons(V)}drawPlayer();lawnSync()}
 function onTick(){if(view==='deck')drawDeck();else if(view==='track')drawBig();else miniHead()}
 function onLoaded(){if(view==='deck')draw(true);else if(view==='track'){drawBig();drawVers()}draw(false)}
 function drawSide(){
@@ -915,10 +936,16 @@ function doneLog(){const out=[],add=(at,sid)=>{if(at)out.push({at:+at,sid})};
   tracks().concat(list().filter(x=>!x.inAlbum)).forEach(s=>{(s.tasks||[]).forEach(t=>t.done&&add(t.doneAt,s.id));(Array.isArray(s.check)?s.check:[]).forEach(sec=>(sec.items||[]).forEach(i=>i.d&&add(i.dAt,s.id)))});
   (album.tasks||[]).forEach(t=>t.done&&add(t.doneAt,null));(Array.isArray(album.check)?album.check:[]).forEach(sec=>(sec.items||[]).forEach(i=>i.d&&add(i.dAt,null)));return out.sort((a,b)=>b.at-a.at)}
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-function momentum(){const L=doneLog(),days=new Set(L.map(x=>dayKey(x.at))),D=86400000,now=Date.now();let streak=0,t=now;if(!days.has(dayKey(t)))t-=D;while(days.has(dayKey(t))){streak++;t-=D}
+/* everything you've ever finished, on every album, as times (0 when it was ticked before HAQ kept track) */
+function doneAll(){const out=[],o_=o=>{(o.tasks||[]).forEach(t=>t.done&&out.push(+t.doneAt||0));(Array.isArray(o.check)?o.check:[]).forEach(c=>(c.items||[]).forEach(i=>i.d&&out.push(+i.dAt||0)))};
+  recList().forEach(r=>o_(r.a));list().concat(Object.values(SHELFS)).forEach(o_);return out}
+const dayBack=(n,from)=>{const d=new Date(from||Date.now());return new Date(d.getFullYear(),d.getMonth(),d.getDate()-n,12).getTime()};
+function streakOf(){const days={};doneAll().forEach(t=>{if(t){const k=dayKey(t);days[k]=(days[k]||0)+1}});const did=n=>!!days[dayKey(dayBack(n))],today_=did(0);let n=today_?0:1,streak=0;while(did(n)){streak++;n++}
+  let best=0;Object.keys(days).forEach(k=>{const [y,m,d]=k.split('-').map(Number),at=new Date(y,m-1,d,12).getTime();if(days[dayKey(dayBack(1,at))])return;let c=1;while(days[dayKey(dayBack(-c,at))])c++;best=Math.max(best,c)});return {days,streak,best,today:today_}}
+function momentum(){const L=doneLog(),ST=streakOf(),D=86400000,now=Date.now(),streak=ST.streak;
   const last=L[0],idle=last?Math.floor((new Date(dayKey(now))-new Date(dayKey(last.at)))/D):null;let run=0,hot=null;
   if(last&&last.sid){hot=last.sid;const sd=new Set(L.filter(x=>x.sid===hot).map(x=>dayKey(x.at)));let u=last.at;while(sd.has(dayKey(u))){run++;u-=D}}
-  const mode=idle==null||idle>=3?'cold':(streak>=4||run>=3)?'hot':'warm';return {streak,idle,run,hot,mode,today:days.has(dayKey(now))}}
+  const mode=idle==null||idle>=3?'cold':(streak>=4||run>=3)?'hot':'warm';return {streak,idle,run,hot,mode,today:ST.today}}
 /* everything you could do next: your tasks, then the checklist for where each song is, then just moving it to the next stage */
 const STAGE_DO=['','Finish writing it','Make a demo','Start tracking','Finish tracking','Start the mix','Finish the mix','Send it out for mastering','Get the master back'];
 const secFor=l=>l<2?0:l<=4?1:l<=6?2:3;
@@ -1653,6 +1680,7 @@ const TDS=lsGet('aqTd',{sort:'prio'});
 let todoF='open',relOpen=false;
 document.addEventListener('toggle',e=>{if(e.target.id==='relCk')relOpen=e.target.open},true);
 function allTasks(){const out=(album.tasks||[]).map(t=>({t,song:null}));list().forEach(s=>(s.tasks||[]).forEach(t=>out.push({t,song:s})));return out.map(x=>Object.assign({done:!!x.t.done},x))}
+/*@LAWN@*/
 /* ---------- HOME: what to do next, how long you've got, and what you were just working on, across every album ---------- */
 /* read another album with the same code that reads the open one */
 function withRec(id,f){if(id===album.id)return f();const r=recOf(id);if(!r)return null;const keep=songs,S={};recSongs(id).forEach(s=>{s.alb=s.alb||id;S[s.id]=s});return withAlb(id,()=>{songs=S;try{return f()}finally{songs=keep}})}
@@ -1664,23 +1692,32 @@ function doNext(){const now=album.now&&album.now.k,seen={},due=x=>{const d=parse
 function onTheWay(){const now=today();return recList().filter(r=>(r.cur||!r.a.archived)).map(r=>{const rel=parse(r.a.release),d=rel?dayDiff(now,rel):null;
     return withRec(r.id,()=>{const S=(Array.isArray(r.a.sched)?r.a.sched:[]).filter(x=>x.id!=='release'),nx=S.find(x=>!isDone(x));return {r,rel,d,n:tracks().length,f:tracks().length?progress().all:0,open:rel?S.filter(x=>!isDone(x)).map(x=>({x,due:addDays(rel,-7*x.weeks)})):[],nx}})})
    .filter(x=>x&&(x.d==null?x.n>0:x.d>=0)).sort((a,b)=>(a.d??1e6)-(b.d??1e6)||albWhen(b.r)-albWhen(a.r))}
-function vToday(V){
+/* what's on Home. It rides along with whichever album is open, so it's the same everywhere you sign in */
+const HM0={days:0,streak:1,next:1,way:1,up:1,grass:1,season:''};
+const HM=()=>({...HM0,...(album.hm||{})});
+function HMset(k,v,quiet){album.hm={...(album.hm||{}),[k]:v};saveAlbum();if(!quiet)draw(true)}
+const HMN={days:'Days until release',streak:'Streak',next:'Do next',way:'On the way',up:'Coming up',grass:'Lawn'};
+const homeItems=()=>[{h:'Show on Home'},...Object.entries(HMN).filter(([k])=>!CALM||!['days','streak','up'].includes(k)).map(([k,n])=>({n,on:!!HM()[k],f:()=>HMset(k,HM()[k]?0:1)})),...(HM().grass?[{h:'Season'},...[['','Follow the calendar'],...Object.entries(LSEA).map(([k,v])=>[k,v.n])].map(([k,n])=>({n,pick:(HM().season||'')===k,f:()=>HMset('season',k)}))]:[])];
+document.addEventListener('click',e=>{const b=e.target.closest('#hmB');if(!b)return;const r=b.getBoundingClientRect();popMenu(r.right,r.bottom+4,homeItems,true)});
+const FLAME='<path class="fo" d="M29 2c3 12 19 19 19 38 0 14-9 24-20 24S8 54 8 41c0-9 5-14 8-21 3 3 4 6 5 9 6-7 9-16 8-27z" fill="#f08a3c"/><path class="fi" d="M29 28c2 8 9 11 9 21 0 8-4 14-10 14s-10-5-10-13c0-6 3-8 5-12 1 2 2 3 3 5 2-4 4-9 3-15z" fill="#fcd34d"/>';
+function streakHTML(){const M=streakOf(),now=today(),wk=[...Array(7)].map((_,i)=>addDays(now,i-6));
+  return '<section class="ncr"><div class="hstk"><svg class="hfl'+(M.streak?'':' off')+'" viewBox="0 0 56 66" aria-hidden="true">'+FLAME+'</svg><div><div class="hsn">'+(M.streak?M.streak+'-day streak':'No streak yet')+'</div><div class="hss">'+(M.streak?(M.today?'You’re good for today.':'Finish one thing today to keep it going.'):'Finish one thing today to start one.')+(M.best>M.streak?' Your best is '+M.best+' day'+(M.best===1?'':'s')+'.':'')+'</div></div></div>'+
+   '<div class="hwk">'+wk.map((d,i)=>{const n=M.days[dayKey(d)]||0;return '<span class="'+(n?'on':'')+(i===6?' now':'')+'"><i>'+(n||'')+'</i>'+d.toLocaleDateString('en-US',{weekday:'short'}).slice(0,2)+'</span>'}).join('')+'</div></section>'}
+function vToday(V){const O=HM(),DY=O.days&&!CALM;
   const N=doNext(),W=onTheWay(),now=today(),soon=W.find(x=>x.d!=null),all=list().concat(Object.values(SHELFS)),nm=x=>x.r.a.title||'Untitled album';
-  const head=!all.length?'Add some songs and HAQ will tell you what’s left':soon&&!CALM?(soon.d===0?esc(nm(soon))+' is out today':soon.d+' day'+(soon.d===1?'':'s')+' until '+esc(nm(soon))+' comes out'):N.length?N.length+' thing'+(N.length===1?'':'s')+' to work on':'Nothing left on your lists';
+  const hr=new Date().getHours(),hey=(hr<5?'Up late':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(acct&&acct.username?', '+esc(acct.username):'');
+  const head=!all.length?'Add some songs and HAQ will tell you what’s left':soon&&DY?(soon.d===0?esc(nm(soon))+' is out today':soon.d+' day'+(soon.d===1?'':'s')+' until '+esc(nm(soon))+' comes out'):hey;
   /* the next three weeks: plan milestones and tasks with a due date */
-  const up=[];W.forEach(x=>x.open.slice(0,2).forEach((o,i)=>{const n=dayDiff(now,o.due);if(n<=21&&(n>=0||!i))up.push({d:o.due,n,t:o.x.name,sub:whereOf(x.r.id),where:'p|'+x.r.id})}));W.forEach(x=>{if(x.d!=null&&x.d<=21)up.push({d:x.rel,n:x.d,t:'Release day',sub:whereOf(x.r.id),where:'p|'+x.r.id})});
+  const up=[];W.forEach(x=>x.open.slice(0,2).forEach((o,i)=>{const n=dayDiff(now,o.due);if(n<=21&&(n>=0||!i))up.push({d:o.due,n,t:o.x.name,sub:whereOf(x.r.id),where:'p|'+x.r.id})}));if(DY)W.forEach(x=>{if(x.d!=null&&x.d<=21)up.push({d:x.rel,n:x.d,t:'Release day',sub:whereOf(x.r.id),where:'p|'+x.r.id})});
   everyTask().forEach(x=>{const d=parse(x.t.due);if(!d||x.done)return;const n=dayDiff(now,d);if(n<=21)up.push({d,n,t:x.t.text,sub:whereOf(x.aid,x.song),where:x.song?'s|'+x.song.id:'a|'+x.aid})});up.sort((a,b)=>a.d-b.d);
-  const days={};everyTask().forEach(x=>{if(x.done&&x.t.doneAt){const k=dayKey(x.t.doneAt);days[k]=(days[k]||0)+1}});const wk=[...Array(7)].map((_,i)=>addDays(now,i-6)),wkN=wk.reduce((n,d)=>n+(days[dayKey(d)]||0),0);
-  const rec=all.filter(s=>upAt(s)&&recOf(songAlb(s))&&!(recOf(songAlb(s)).a.archived&&songAlb(s)!==album.id)).sort((a,b)=>upAt(b)-upAt(a)).slice(0,4);
-  V.innerHTML='<div class="kicker">'+esc(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1 class="hmh">'+head+'</h1>'+
+  V.innerHTML='<div class="hmtop"><div><div class="kicker">'+esc(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1 class="hmh">'+head+'</h1></div>'+(all.length?'<button type="button" class="b sm" id="hmB" data-ic="sliders" aria-haspopup="menu" aria-label="Customize Home"><span class="lg">Customize</span></button>':'')+'</div>'+
    (!all.length?'<button class="b pri" type="button" data-goview="tracks" data-ic="plus">Add songs</button>':
-   '<div class="hmg"><div class="hmc"><section><div class="sect"><h2>Do next</h2><button type="button" class="lnkb" data-goview="todo">All tasks</button></div>'+
-     (N.length?'<ul class="tdl">'+N.slice(0,6).map(taskRow).join('')+'</ul>':'<p class="mut">'+(nowGet()?'Just the one you’re on.':'Everything’s checked off. Add a task to any song.')+'</p>')+'</section>'+
+   '<div class="hmg"><div class="hmc">'+(O.next?'<section><div class="sect"><h2>Do next</h2><button type="button" class="lnkb" data-goview="todo">All tasks</button></div>'+
+     (N.length?'<ul class="tdl">'+N.slice(0,6).map(taskRow).join('')+'</ul>':'<p class="mut">'+(nowGet()?'Just the one you’re on.':'Everything’s checked off. Add a task to any song.')+'</p>')+'</section>':'')+
     '</div>'+
-    '<div class="hmc">'+(W.length?'<section><div class="sect"><h2>On the way</h2><button type="button" class="lnkb" data-goview="home">All albums</button></div>'+W.slice(0,4).map(x=>{const art=artOf(x.r),due=x.nx&&x.rel?addDays(x.rel,-7*x.nx.weeks):null,pic=art?'<img src="'+art+'" alt="">':'<span class="hrn">'+IC.disc+'</span>',p=pct(x.f);
-       return '<button type="button" class="hrel" data-where="'+(x.d==null?'p|':'a|')+esc(x.r.id)+'"><span class="hrd">'+(x.d==null||CALM?pic:'<b>'+(x.d||'Today')+'</b>'+(x.d?'<small>day'+(x.d===1?'':'s')+' to go</small>':''))+'</span><span style="min-width:0"><span class="hrt" style="display:block">'+esc(nm(x))+'</span><span class="hrm">'+esc(artistOf(x.r.a))+(x.rel?'<span class="ncr"> · '+esc(fmtY(x.rel))+'</span>':'')+'</span><span class="bar ncr" style="display:block"><i style="width:'+p+'%"></i></span><span class="hrm ncr">'+p+'% finished'+(x.d==null?' · Set a release date':x.nx?' · Next: '+esc(x.nx.name)+(due?', '+esc(fmt(due)):''):'')+'</span></span></button>'}).join('')+'</section>':'')+
-     (up.length?'<section class="ncr"><div class="sect"><h2>Coming up</h2></div><ul class="hup">'+up.slice(0,6).map(u=>'<li><span class="d'+(u.n<0?' late':'')+'">'+(u.n===0?'Today':u.n===1?'Tomorrow':esc(fmt(u.d)))+'</span><div style="min-width:0"><span>'+esc(u.t)+(u.n<0?' <span class="dim">(past due)</span>':'')+'</span><button type="button" class="tsub" data-where="'+esc(u.where)+'">'+esc(u.sub)+'</button></div></li>').join('')+'</ul></section>':'')+
-     '<section class="ncr"><div class="sect"><h2>Last 7 days</h2><span class="dim" style="font-size:13px">'+wkN+' done</span></div><div class="hwk">'+wk.map((d,i)=>{const n=days[dayKey(d)]||0;return '<span class="'+(n?'on':'')+(i===6?' now':'')+'"><i>'+(n||'')+'</i>'+d.toLocaleDateString('en-US',{weekday:'short'}).slice(0,2)+'</span>'}).join('')+'</div></section>'+
+    '<div class="hmc">'+(O.streak?streakHTML():'')+(O.way&&W.length?'<section><div class="sect"><h2>On the way</h2><button type="button" class="lnkb" data-goview="home">All albums</button></div>'+W.slice(0,4).map(x=>{const art=artOf(x.r),due=x.nx&&x.rel?addDays(x.rel,-7*x.nx.weeks):null,pic=art?'<img src="'+art+'" alt="">':'<span class="hrn">'+IC.disc+'</span>',p=pct(x.f);
+       return '<button type="button" class="hrel" data-where="'+(x.d==null?'p|':'a|')+esc(x.r.id)+'"><span class="hrd">'+(x.d==null||!DY?pic:'<b>'+(x.d||'Today')+'</b>'+(x.d?'<small>day'+(x.d===1?'':'s')+' to go</small>':''))+'</span><span style="min-width:0"><span class="hrt" style="display:block">'+esc(nm(x))+'</span><span class="hrm">'+esc(artistOf(x.r.a))+(x.rel&&DY?'<span class="ncr"> · '+esc(fmtY(x.rel))+'</span>':'')+'</span><span class="bar ncr" style="display:block"><i style="width:'+p+'%"></i></span><span class="hrm ncr">'+p+'% finished'+(x.d==null?' · Set a release date':x.nx?' · Next: '+esc(x.nx.name)+(due?', '+esc(fmt(due)):''):'')+'</span></span></button>'}).join('')+'</section>':'')+
+     (O.up&&up.length?'<section class="ncr"><div class="sect"><h2>Coming up</h2></div><ul class="hup">'+up.slice(0,6).map(u=>'<li><span class="d'+(u.n<0?' late':'')+'">'+(u.n===0?'Today':u.n===1?'Tomorrow':esc(fmt(u.d)))+'</span><div style="min-width:0"><span>'+esc(u.t)+(u.n<0?' <span class="dim">(past due)</span>':'')+'</span><button type="button" class="tsub" data-where="'+esc(u.where)+'">'+esc(u.sub)+'</button></div></li>').join('')+'</ul></section>':'')+
     '</div></div>');
   artFetch()}
 function goPlan(id){if(id!==album.id)switchRec(id,null,true);go('plan')}
@@ -2538,11 +2575,11 @@ const playRec2=()=>recList().find(r=>r.id===playAlb())||{cur:true,a:album},playA
 function recList(){const out=[{id:album.id,cur:true,a:album}];Object.entries(album.shelf||{}).forEach(([id,a])=>out.push({id,cur:false,a}));return out}
 const recSongs=id=>id===album.id?list():Object.values(SHELFS).filter(s=>(s.alb||'main')===id);
 function switchRec(id,fresh,stay){
-  ART[album.id]=COVER||'';vFilter=null;rowQ='';const shelf=album.shelf||{},cur={...album},nw=album.now;delete cur.shelf;delete cur.now;shelf[cur.id]=cur;
+  ART[album.id]=COVER||'';vFilter=null;rowQ='';const shelf=album.shelf||{},cur={...album},nw=album.now,hw=album.hm;delete cur.shelf;delete cur.now;delete cur.hm;shelf[cur.id]=cur;
   Object.values(songs).forEach(s=>{s.alb=s.alb||cur.id;SHELFS[s.id]=s});songs={};
   let nx;if(fresh)nx={...newAlbum(),...fresh};else{nx=shelf[id];delete shelf[id]}
   Object.values(SHELFS).forEach(s=>{if((s.alb||'main')===nx.id){songs[s.id]=s;delete SHELFS[s.id]}});
-  album={...newAlbum(),...nx,shelf};if(nw)album.now=nw;else delete album.now;album.opened=Date.now();delete album.archived;albumFix();saveAlbum();artLoad();go(stay?'home':'tracks');if(!stay)toast('Now on '+(album.title||'your new album'))}
+  album={...newAlbum(),...nx,shelf};if(nw)album.now=nw;else delete album.now;if(hw)album.hm=hw;else delete album.hm;album.opened=Date.now();delete album.archived;albumFix();saveAlbum();artLoad();go(stay?'home':'tracks');if(!stay)toast('Now on '+(album.title||'your new album'))}
 function openSheet(title,html){$('#sheetT').textContent=title;$('#sheetB').innerHTML=html;$('#sheet').hidden=false;paintIcons($('#sheetB'));setTimeout(()=>{const f=$('#sheetB input');(f||$('#sheetX')).focus()},0)}
 function closeSheet(){$('#sheet').hidden=true}
 document.addEventListener('click',e=>{if(e.target.closest('#sheetX')||e.target.id==='sheet')closeSheet();
