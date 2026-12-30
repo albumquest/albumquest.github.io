@@ -2409,7 +2409,7 @@ const TOUR=[
   v:()=>'<div class="tcard tmix">'+[['Vocals',72],['Drums',50],['Bass',61],['Other',36],['You',84]].map(([n,h])=>'<span><em><i style="height:'+h+'%"></i></em><small>'+n+'</small></span>').join('')+'</div>'},
  {t:'Get feedback',p:'Use HAQ to share a link to your album in whatever state it’s in. People can leave comments at exact moments in a song, and those can then be turned into tasks. Leave comments off to silence the noise and do your thing.',
   v:()=>'<div class="tcard"><div class="tcm"><b>1:04</b><span>Vocal gets buried here</span></div><span class="tarr dn" aria-hidden="true">'+IC.chev+'</span><div class="tcm task"><span class="tck">'+IC.check+'</span><span>Bring the vocal up in the bridge</span><b>1:04</b></div></div>'},
- {t:'Keep every version',p:'Drop in a new mix with the same title and it becomes the next version. Switch between them while it plays and you stay at the same spot, so you’re comparing the mixes and not your memory of them. Go ahead and put your first song in.',
+ {t:'Keep every version',p:'Drop in new mixes and switch between them while listening to compare previous and current versions.',
   v:()=>'<div class="tcard">'+tw(1.7,15)+'<div class="tv"><span>v1<small>Voice memo</small></span><span>v2<small>Rough mix</small></span><span class="on">v3<small>Current</small></span></div></div>'}];
 let tI=-1,tBack=null;
 const tourSeen=()=>{try{return localStorage.getItem('aqTour')==='1'}catch(e){return true}};
