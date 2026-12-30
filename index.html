@@ -785,6 +785,7 @@ body.shv #player{left:0}
     <div class="brand"><img class="haqlogo" src="logo.png" alt="HAQ"></div>
     <div><h1 style="font-size:22px">Your record, start to finish.</h1><button type="button" id="tourBtn2"><span aria-hidden="true">▶</span>See how HAQ works</button><p class="dim" style="font-size:12px;margin:0 0 14px;text-align:center">Takes a minute. No account needed.</p></div>
     <div class="row" role="tablist" aria-label="Log in or sign up"><button type="button" class="pill" role="tab" id="aIn" aria-selected="true" aria-pressed="true">Log in</button><button type="button" class="pill" role="tab" id="aUp" aria-selected="false" aria-pressed="false">Sign up</button></div>
+    <label class="fld" id="nameF" hidden><span>Your first name</span><input id="aName" autocomplete="given-name" maxlength="40" placeholder="What should we call you?"></label>
     <label class="fld"><span id="uLbl">Username or email</span><input id="aUser" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
     <label class="fld" id="mailF" hidden><span>Email</span><input id="aMail" type="email" autocomplete="email"></label>
     <label class="fld"><span>Password</span><input id="aPass" type="password" autocomplete="current-password" required minlength="6"></label>
@@ -2318,7 +2319,10 @@ const LINES={late:['Burning the midnight oil, %','Still up, %?','Night owl hours
  morning:['Good morning, %','Morning, %','Rise and shine, %','Coffee and a fresh start, %?','Hey there, %'],
  day:['Good afternoon, %','Afternoon, %','Hey, %','How’s the day going, %?','Back at it, %'],
  night:['Good evening, %','Evening, %','How was your day, %?','Winding down, %?','Hey there, %']};
-function studioLine(d){const h=d.getHours(),L=LINES[h<5?'late':h<12?'morning':h<17?'day':'night'],nm=(acct&&acct.username)||'friend';return L[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%L.length].replace('%',nm)}
+function studioLine(d){const h=d.getHours(),L=LINES[h<5?'late':h<12?'morning':h<17?'day':'night'],nm=(acct&&(acct.name||acct.username))||'friend';return L[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%L.length].replace('%',nm)}
+function nameSheet(){openSheet('What should we call you?','<form id="nmF"><label class="sr" for="nmI">Your first name</label><input id="nmI" maxlength="40" autocomplete="given-name" value="'+esc(acct.name||'')+'" placeholder="Your first name"><p class="err" id="nmE"></p><div class="row"><button class="b pri" type="submit">Save</button><button class="b ghost" type="button" id="nmX">Not now</button></div></form>');setTimeout(()=>{const i=$('#nmI');i&&i.focus()},30)}
+document.addEventListener('submit',async e=>{if(e.target.id!=='nmF')return;e.preventDefault();try{acct.name=await rpc('aq_name_set',{p_token:token(),p_name:$('#nmI').value})||'';closeSheet();draw(true)}catch(er){$('#nmE').textContent=up(er)}});
+document.addEventListener('click',e=>{if(e.target.closest('#nmX')){try{localStorage.setItem('aqNameAsk','1')}catch(er){}closeSheet();draw(true)}else if(e.target.closest('#nmAsk'))nameSheet()});
 function vToday(V){const O=HM(),DY=O.days&&!CALM;
   const N=doNext(),W=onTheWay(),now=today(),soon=W.find(x=>x.d!=null),all=list().concat(Object.values(SHELFS)),nm=x=>x.r.a.title||'Untitled album';
   const hey=esc(studioLine(new Date()));
@@ -2326,7 +2330,7 @@ function vToday(V){const O=HM(),DY=O.days&&!CALM;
   /* the next three weeks: plan milestones and tasks with a due date */
   const up=[];W.forEach(x=>x.open.slice(0,2).forEach((o,i)=>{const n=dayDiff(now,o.due);if(n<=21&&(n>=0||!i))up.push({d:o.due,n,t:o.x.name,sub:whereOf(x.r.id),where:'p|'+x.r.id})}));if(DY)W.forEach(x=>{if(x.d!=null&&x.d<=21)up.push({d:x.rel,n:x.d,t:'Release day',sub:whereOf(x.r.id),where:'p|'+x.r.id})});
   everyTask().forEach(x=>{const d=parse(x.t.due);if(!d||x.done)return;const n=dayDiff(now,d);if(n<=21)up.push({d,n,t:x.t.text,sub:whereOf(x.aid,x.song),where:x.song?'s|'+x.song.id:'a|'+x.aid})});up.sort((a,b)=>a.d-b.d);
-  V.innerHTML='<div class="hmtop"><div><div class="kicker">'+esc(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1 class="hmh">'+head+'</h1></div>'+(all.length?'<button type="button" class="b sm" id="hmB" data-ic="sliders" aria-haspopup="menu" aria-label="Customize Home"><span class="lg">Customize</span></button>':'')+'</div>'+
+  V.innerHTML='<div class="hmtop"><div><div class="kicker">'+esc(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1 class="hmh">'+head+'</h1>'+(!acct.name&&(()=>{try{return !localStorage.getItem('aqNameAsk')}catch(e){return true}})()?'<button type="button" class="lnkb" id="nmAsk">What should we call you?</button>':'')+'</div>'+(all.length?'<button type="button" class="b sm" id="hmB" data-ic="sliders" aria-haspopup="menu" aria-label="Customize Home"><span class="lg">Customize</span></button>':'')+'</div>'+
    (!all.length?'<button class="b pri" type="button" data-goview="tracks" data-ic="plus">Add songs</button>':
    '<div class="hmg"><div class="hmc">'+(O.next?'<section><div class="sect"><h2>Do next</h2><button type="button" class="lnkb" data-goview="todo">All tasks</button></div>'+
      (N.length?'<ul class="tdl">'+N.slice(0,6).map(taskRow).join('')+'</ul>':'<p class="mut">'+(nowGet()?'Just the one you’re on.':'Everything’s checked off. Add a task to any song.')+'</p>')+'</section>':'')+
@@ -3220,15 +3224,15 @@ document.addEventListener('submit',e=>{if(e.target.id!=='recNewF')return;e.preve
 /* ---------- auth + boot ---------- */
 let authMode='in';
 document.addEventListener('click',e=>{const b=e.target.closest('#aIn,#aUp');if(!b)return;authMode=b.id==='aUp'?'up':'in';['aIn','aUp'].forEach(id=>{const on=(id==='aUp')===(authMode==='up');$('#'+id).setAttribute('aria-pressed',on);$('#'+id).setAttribute('aria-selected',on)});
-  $('#mailF').hidden=$('#pass2F').hidden=authMode!=='up';$('#aPass2').value='';$('#aErr').textContent='';$('#uLbl').textContent=authMode==='up'?'Username':'Username or email';$('#aGo').textContent=authMode==='up'?'Create account':'Log in';$('#aPass').autocomplete=authMode==='up'?'new-password':'current-password'});
+  $('#mailF').hidden=$('#pass2F').hidden=$('#nameF').hidden=authMode!=='up';$('#aPass2').value='';$('#aErr').textContent='';$('#uLbl').textContent=authMode==='up'?'Username':'Username or email';$('#aGo').textContent=authMode==='up'?'Create account':'Log in';$('#aPass').autocomplete=authMode==='up'?'new-password':'current-password'});
 $('#aShow').addEventListener('change',e=>{$('#aPass').type=$('#aPass2').type=e.target.checked?'text':'password'});
 $('#authF').addEventListener('input',e=>{if(authMode==='up'&&(e.target.id==='aPass'||e.target.id==='aPass2')){const a=$('#aPass').value,b=$('#aPass2').value,er=$('#aErr');er.className=b&&a===b&&a.length>5?'err ok':'err';er.textContent=!b||a.startsWith(b)&&a!==b?'':a===b?(a.length>5?'Passwords match.':''):'Those passwords don’t match yet.'}});
 $('#authF').addEventListener('submit',e=>{e.preventDefault();const u=$('#aUser').value.trim(),p=$('#aPass').value,err=$('#aErr');err.className='err';const args={p_username:u,p_password:p};
-  if(authMode==='up'){if(!/^[A-Za-z0-9_]{3,14}$/.test(u)){err.textContent='Username: 3 to 14 letters, numbers or _.';return}const m=$('#aMail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m)){err.textContent='Enter a real email.';return}args.p_email=m}else if(!u){err.textContent='Enter your username or email.';return}
+  if(authMode==='up'){if(!/^[A-Za-z0-9_]{3,14}$/.test(u)){err.textContent='Username: 3 to 14 letters, numbers or _.';return}const m=$('#aMail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m)){err.textContent='Enter a real email.';return}args.p_email=m;if(!$('#aName').value.trim()){err.textContent='What should we call you?';$('#aName').focus();return}}else if(!u){err.textContent='Enter your username or email.';return}
   if(p.length<6){err.textContent='Password: at least 6 characters.';$('#aPass').focus();return}
   if(authMode==='up'&&p!==$('#aPass2').value){err.textContent=$('#aPass2').value?'Those passwords don’t match. Type them again.':'Type your password again to confirm it.';$('#aPass2').focus();return}
   $('#aGo').disabled=true;err.className='err ok';err.textContent=authMode==='up'?'Creating your account…':'Logging in…';
-  rpc(authMode==='up'?'account_signup':'account_login',args).then(j=>{if(j.error)throw new Error(j.error);setToken(j.token);$('#aPass').value=$('#aPass2').value='';boot()}).catch(x=>{err.className='err';err.textContent=up(x)}).finally(()=>$('#aGo').disabled=false)});
+  rpc(authMode==='up'?'account_signup':'account_login',args).then(async j=>{if(j.error)throw new Error(j.error);setToken(j.token);if(authMode==='up'){const nm=$('#aName').value.trim();if(nm)try{await rpc('aq_name_set',{p_token:j.token,p_name:nm})}catch(er){}}$('#aPass').value=$('#aPass2').value='';boot()}).catch(x=>{err.className='err';err.textContent=up(x)}).finally(()=>$('#aGo').disabled=false)});
 $('#logout').addEventListener('click',()=>{const t=token();setToken(null);if(t)rpc('account_logout',{p_token:t}).catch(()=>{});location.hash='';location.reload()});
 /* ---------- the walkthrough: why HAQ isn't another folder of demos. Opens once for a new account, any time from the sidebar or login ---------- */
 const tw=(seed,on)=>'<span class="tw">'+[...Array(34)].map((_,i)=>'<i'+(i<on?' class="p"':'')+' style="height:'+Math.round(22+68*Math.abs(Math.sin(i*seed)*Math.cos(i*.37+seed)))+'%"></i>').join('')+'</span>';
@@ -3273,7 +3277,7 @@ async function boot(){
   if(SHARE)return shareView();
   if(!token()){$('#auth').hidden=false;$('#app').hidden=true;setTimeout(()=>$('#aUser').focus(),0);return}
   try{const j=await rpc('aq_load',{p_token:token()});
-    acct=j.account;album={...newAlbum(),...(j.album||{})};albumFix();
+    acct=j.account;try{acct.name=await rpc('aq_name_get',{p_token:token()})||''}catch(e){acct.name=acct.name||''}album={...newAlbum(),...(j.album||{})};albumFix();
     songs={};SHELFS={};(j.songs||[]).forEach(s=>{if(s&&s.id){s.saved=true;((s.alb||'main')===album.id?songs:SHELFS)[s.id]=s}});
     $('#auth').hidden=true;$('#app').hidden=false;$('#who').textContent='Log out ('+acct.username+')';
     rpc('aq_audio_used',{p_token:token()}).then(n=>{audioUsed=+n||0;if(view==='tracks'||view==='home')draw(true);setTimeout(stemPump,3000)}).catch(()=>{});
