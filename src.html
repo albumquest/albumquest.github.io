@@ -1691,7 +1691,7 @@ const HM0={days:0,streak:1,next:1,way:1,up:1,grass:1,season:''};
 const HM=()=>({...HM0,...(album.hm||{})});
 function HMset(k,v,quiet){album.hm={...(album.hm||{}),[k]:v};saveAlbum();if(!quiet)draw(true)}
 const HMN={days:'Days until release',streak:'Streak',next:'Do next',way:'On the way',up:'Coming up',grass:'Lawn'};
-const homeItems=()=>[{h:'Show on Home'},...Object.entries(HMN).filter(([k])=>!CALM||!['days','streak','up'].includes(k)).map(([k,n])=>({n,on:!!HM()[k],f:()=>HMset(k,HM()[k]?0:1)})),...(HM().grass?[{h:'Season'},...[['','Follow the calendar'],...Object.entries(LSEA).map(([k,v])=>[k,v.n])].map(([k,n])=>({n,pick:(HM().season||'')===k,f:()=>HMset('season',k)}))]:[])];
+const homeItems=()=>[{h:'Show on Home'},...Object.entries(HMN).filter(([k])=>(LAWN_ON||k!=='grass')&&(!CALM||!['days','streak','up'].includes(k))).map(([k,n])=>({n,on:!!HM()[k],f:()=>HMset(k,HM()[k]?0:1)})),...(LAWN_ON&&HM().grass?[{h:'Season'},...[['','Follow the calendar'],...Object.entries(LSEA).map(([k,v])=>[k,v.n])].map(([k,n])=>({n,pick:(HM().season||'')===k,f:()=>HMset('season',k)}))]:[])];
 document.addEventListener('click',e=>{const b=e.target.closest('#hmB');if(!b)return;const r=b.getBoundingClientRect();popMenu(r.right,r.bottom+4,homeItems,true)});
 const FLAME='<path class="fo" d="M29 2c3 12 19 19 19 38 0 14-9 24-20 24S8 54 8 41c0-9 5-14 8-21 3 3 4 6 5 9 6-7 9-16 8-27z" fill="#f08a3c"/><path class="fi" d="M29 28c2 8 9 11 9 21 0 8-4 14-10 14s-10-5-10-13c0-6 3-8 5-12 1 2 2 3 3 5 2-4 4-9 3-15z" fill="#fcd34d"/>';
 function streakHTML(){const M=streakOf(),now=today(),wk=[...Array(7)].map((_,i)=>addDays(now,i-6));

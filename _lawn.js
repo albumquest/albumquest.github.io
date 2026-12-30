@@ -1,5 +1,7 @@
 /* ---------- THE LAWN: grass at the bottom of Home that moves with the wind, turns with the seasons, and holds whatever you put on it ---------- */
 /* need = how many tasks you've finished before it unlocks. w = width on screen, vb = drawing size */
+/* the lawn is put away for now. Set this to true to bring it back, with everything people had on it */
+const LAWN_ON=false;
 const LAWN_IT={
  tulips:{n:'Tulips',need:0,w:46,vb:[46,44],s:'<g stroke="#3f8f4a" stroke-width="2.500" fill="none" stroke-linecap="round"><path d="M10 44V20M23 44V13M36 44V21M10 36q-6-3-7-9M23 38q6-3 7-10M36 38q5-2 6-8"/></g><path d="M4 10q3 3 6-2 3 5 6 2 1 12-6 13Q3 22 4 10z" fill="#e8618c"/><path d="M17 3q3 3 6-3 3 6 6 3 1 13-6 14-7-1-6-14z" fill="#f2b33d"/><path d="M30 11q3 3 6-2 3 5 6 2 1 12-6 13-7-1-6-13z" fill="#a978e0"/>'},
  mushroom:{n:'Mushrooms',need:0,w:40,vb:[40,34],s:'<path d="M11 18h9l1 16H10z" fill="#f4e8d6"/><path d="M1 20Q3 3 15.500 3T30 20q-14 5-29 0z" fill="#d9483b"/><g fill="#fff"><circle cx="10" cy="12" r="2.600"/><circle cx="19" cy="9" r="2"/><circle cx="23" cy="16" r="2.200"/></g><path d="M30 26h5l.6 8h-6z" fill="#f4e8d6"/><path d="M25 27q1-8 7.500-8t7.500 8q-7 3-15 0z" fill="#e2654f"/>'},
@@ -31,7 +33,7 @@ const lawnList=()=>{const h=HM();return Array.isArray(h.lawn)?h.lawn.filter(o=>o
 const lawnDone=()=>doneAll().length;
 /* anything you'd already put out in the first version of the app is yours here too */
 const lawnOpen=(id,n)=>n>=LAWN_IT[id].need||(Array.isArray(album.deco)&&album.deco.includes(id));
-function lawnSync(){const L=$('#lawn');if(!L)return;const on=view==='today'&&HM().grass&&!SHV;document.body.classList.toggle('hasLawn',on);L.hidden=!on;if(!on){LW.edit=false;return}
+function lawnSync(){const L=$('#lawn');if(!L)return;const on=LAWN_ON&&view==='today'&&HM().grass&&!SHV;document.body.classList.toggle('hasLawn',on);L.hidden=!on;if(!on){LW.edit=false;return}
   const pl=$('#player'),pad=pl.hidden?0:pl.offsetHeight,se=seasonNow(),W=L.clientWidth,dk=document.documentElement.dataset.theme==='dark',key=[W,pad,se,dk].join();
   L.classList.toggle('edit',LW.edit);if(LW.key!==key){LW.key=key;LW.pad=pad;LW.sea=se;LW.dark=dk;lawnBuild(W)}lawnItems();lawnTray();if(!LW.raf)LW.raf=requestAnimationFrame(lawnFrame)}
 const LG=()=>LW.W<=760?{h:170,top:92}:{h:220,top:128};
