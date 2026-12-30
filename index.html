@@ -494,6 +494,7 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 .tnd{width:44px;height:44px;border:2px solid var(--tx);border-radius:10px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:6px;margin-top:6px;justify-self:end;animation:tdie 2.4s ease-in-out infinite}.tnd i{width:6px;height:6px;border-radius:50%;background:var(--tx);place-self:center}.tnd i:nth-child(1){grid-area:1/1}.tnd i:nth-child(2){grid-area:1/3}.tnd i:nth-child(3){grid-area:2/2}.tnd i:nth-child(4){grid-area:3/1}.tnd i:nth-child(5){grid-area:3/3}
 @keyframes tdie{0%,70%{transform:rotate(0)}85%{transform:rotate(200deg)}100%{transform:rotate(360deg)}}
 .texp{display:grid;gap:8px;text-align:left}.texp div{display:flex;align-items:center;gap:10px}.texp span{width:34px;height:34px;border-radius:7px;flex:none}.texp b{font-size:14px}.texp small{color:var(--mut);font-size:12px}.texp em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--pan2)}
+.b.bail{background:transparent;color:#d23b3b;border:1px solid #d23b3b;box-shadow:none}.b.bail:hover{background:color-mix(in srgb,#d23b3b 8%,transparent)}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -1228,10 +1229,11 @@ function momentum(){const L=doneLog(),days=new Set(L.map(x=>dayKey(x.at))),D=864
   if(last&&last.sid){hot=last.sid;const sd=new Set(L.filter(x=>x.sid===hot).map(x=>dayKey(x.at)));let u=last.at;while(sd.has(dayKey(u))){run++;u-=D}}
   const mode=idle==null||idle>=3?'cold':(streak>=4||run>=3)?'hot':'warm';return {streak,idle,run,hot,mode,today:days.has(dayKey(now))}}
 /* everything you could do next: your tasks, then the checklist for where each song is, then just moving it to the next stage */
+const STAGE_DO=['','Finish writing it','Make a demo','Start tracking','Finish tracking','Start the mix','Finish the mix','Send it out for mastering','Get the master back'];
 function nextCands(){const C=[],secFor=l=>l<2?0:l<=4?1:l<=6?2:3;
   tracks().forEach(s=>{const st=stokeOf(s),open=(s.tasks||[]).filter(t=>!t.done);open.forEach(t=>C.push({k:'t|'+s.id+'|'+t.id,sid:s.id,text:t.text,st,real:1,pr:t.pr||0}));
     const l=lvlOf(s),sec=ckOf(s,'s')[secFor(l)];let ck=0;if(sec&&!open.length)sec.items.filter(i=>!i.d).slice(0,3).forEach(i=>{ck++;C.push({k:'c|'+s.id+'|'+sec.id+'|'+i.id,sid:s.id,text:i.t,st,real:.7})});
-    if(!open.length&&!ck&&l<8)C.push({k:'l|'+s.id,sid:s.id,text:'Get it to '+LVS[l+1].toLowerCase(),st,real:.5})});
+    if(!open.length&&!ck&&l<8)C.push({k:'l|'+s.id,sid:s.id,text:l>=2&&l<=4&&!(s.inst||[]).length?'Pick the instruments it needs':STAGE_DO[l+1],st,real:.5})});
   (album.tasks||[]).filter(t=>!t.done).forEach(t=>C.push({k:'r|'+t.id,sid:null,text:t.text,st:5,real:1,pr:t.pr||0}));return C}
 /* next up and the dice skip the one you're already on */
 const nextPool=()=>{const n=album.now&&album.now.k;return nextCands().filter(c=>c.k!==n)};
@@ -1300,7 +1302,7 @@ function diceResult(n){const C=nextPool(),cur=DICE.pick||nextCur(),pick=nextRoll
   o.innerHTML='<div class="dbox"><button class="b ghost ib dx" type="button" id="dClose" aria-label="Close">'+IC.x+'</button><div class="dlab">You rolled '+n[0]+' + '+n[1]+'</div>'+
    '<div class="dmini" aria-hidden="true"><span class="tdie sm">'+pipHTML(n[0])+'</span><span class="tdie sm">'+pipHTML(n[1])+'</span></div>'+
    '<div class="dres"><div class="dtask" id="dTask">'+esc(pick.text)+'</div><div class="dsong">'+esc(so?so.title:'Whole album')+'</div></div>'+
-   '<div class="row dbtns"><button class="b pri" type="button" id="dTake">Do this one</button><button class="b" type="button" id="dRoll"><span class="die" aria-hidden="true">⚄</span>Roll again</button></div></div>';
+   '<div class="row dbtns"><button class="b pri" type="button" id="dTake">Start</button><button class="b" type="button" id="dRoll"><span class="die" aria-hidden="true">⚄</span>Roll again</button></div></div>';
   o.hidden=false;setTimeout(()=>{const b=$('#dTake');b&&b.focus()},30)}
 function diceClose(){const o=$('#diceOv');if(o)o.hidden=true;document.body.classList.remove('dice-on');DICE.pick=null;const b=$('#nuRoll');b&&b.focus()}
 document.addEventListener('pointerdown',e=>{const d=e.target.closest&&e.target.closest('#tDie1,#tDie2');if(!d||!TH||TH.flying)return;e.preventDefault();d.setPointerCapture(e.pointerId);
@@ -1923,7 +1925,7 @@ function nowGet(){const k=album&&album.now&&album.now.k;if(!k)return null;const 
   else return null;if(s)aid=songAlb(s);return {k,text,s,pr,aid}}
 const whereBtn=(aid,s)=>'<button type="button" class="tsub" data-where="'+esc(s?'s|'+s.id:'a|'+aid)+'" title="Open '+esc(s?s.title:'the album')+'">'+esc(whereOf(aid,s))+'</button>';
 function drawNow(){const el=$('#nowBar'),n=nowGet();if(!el)return;
-  const h=n?'<div class="nwin"><span class="nwdot" aria-hidden="true"></span><span class="nwl">In progress</span><div class="nwb"><div class="nwr"><button type="button" class="nwt" id="nwGo" title="'+esc(n.text)+'">'+esc(n.text)+'</button>'+(n.pr?'<span class="prio p'+n.pr+'" title="'+PRN[n.pr]+' priority">'+IC.flag+'<span class="sr">'+PRN[n.pr]+' priority</span></span>':'')+'</div>'+whereBtn(n.aid,n.s)+'</div><button type="button" class="b sm pri" id="nwDone">'+IC.check+'Done</button><button type="button" class="b ghost ib sm" id="nwStop" aria-label="Stop working on this" title="Stop working on this">'+IC.x+'</button></div>':'';
+  const h=n?'<div class="nwin"><span class="nwdot" aria-hidden="true"></span><span class="nwl">In progress</span><div class="nwb"><div class="nwr"><button type="button" class="nwt" id="nwGo" title="'+esc(n.text)+'">'+esc(n.text)+'</button>'+(n.pr?'<span class="prio p'+n.pr+'" title="'+PRN[n.pr]+' priority">'+IC.flag+'<span class="sr">'+PRN[n.pr]+' priority</span></span>':'')+'</div>'+whereBtn(n.aid,n.s)+'</div><button type="button" class="b sm pri" id="nwDone">'+IC.check+'Done</button><button type="button" class="b sm bail" id="nwStop" aria-label="Bail on this task">Bail</button></div>':'';
   if(el._h!==h){el._h=h;el.innerHTML=h;el.hidden=!n}
   $$('.start[data-start]').forEach(b=>{const on=!!n&&nowKey(b.dataset.start)===n.k;if(b.classList.contains('on')===on)return;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'In progress':'Start'})}
 const startBtn=(k,text)=>{const on=(nowGet()||{}).k===nowKey(k);return '<button type="button" class="b sm start'+(on?' on':'')+'" data-start="'+esc(k)+'" aria-pressed="'+on+'" aria-label="Work on: '+esc(text)+'">'+(on?'In progress':'Start')+'</button>'};
