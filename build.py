@@ -6,6 +6,7 @@ s=s.replace('/*@SIDE@*/',open('_side.js').read())
 s=s.replace('/*@BATCH@*/',open('_batch.js').read())
 s=s.replace('/*@CAL@*/',open('_cal.js').read())
 s=s.replace('/*@LAWN@*/',open('_lawn.js').read())
+s=s.replace('/*@UNDO@*/',open('_undo.js').read())
 import hashlib
 s=s.replace('/*@VIZV@*/',hashlib.sha256(open('visualizer.js','rb').read()).hexdigest()[:8])
 assert '/*@' not in s

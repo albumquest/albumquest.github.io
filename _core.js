@@ -48,8 +48,8 @@ const timers={},busy={},again={};
 function queue(key,f,ms){clearTimeout(timers[key]);timers[key]=setTimeout(()=>{timers[key]=null;run(key,f)},ms??500)}
 function run(key,f){if(busy[key]){again[key]=f;return}busy[key]=true;f().then(()=>setSaved(true)).catch(e=>{setSaved(false);toast('NOT SAVED: '+up(e).toUpperCase())}).finally(()=>{busy[key]=false;if(again[key]){const g=again[key];again[key]=null;run(key,g)}})}
 let savedOk=true;function setSaved(ok){savedOk=ok}
-const saveAlbum=()=>queue('album',()=>rpc('aq_save_album',{p_token:token(),p_data:album}));
-const saveSong=(id,ms)=>queue('s'+id,()=>{const s=songs[id]||SHELFS[id];if(!s)return Promise.resolve();s.alb=s.alb||album.id||'main';return rpc('aq_save_song',{p_token:token(),p_id:id,p_data:s})},ms);
+const saveAlbum=()=>{undoNote('album');return queue('album',()=>rpc('aq_save_album',{p_token:token(),p_data:album}))};
+const saveSong=(id,ms)=>{undoNote('s:'+id);return queue('s'+id,()=>{const s=songs[id]||SHELFS[id];if(!s)return Promise.resolve();s.alb=s.alb||album.id||'main';return rpc('aq_save_song',{p_token:token(),p_id:id,p_data:s})},ms)};
 function flushSong(id){if(timers['s'+id]){clearTimeout(timers['s'+id]);timers['s'+id]=null;return rpc('aq_save_song',{p_token:token(),p_id:id,p_data:songs[id]||SHELFS[id]})}return Promise.resolve()}
 
 /* ---------- audio files ---------- */
