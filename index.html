@@ -565,6 +565,23 @@ body.hasLawn #app>div:last-child{display:flex;flex-direction:column;min-height:1
 @media (max-width:760px){#lawn{margin:auto -14px 0}#lawnE{right:14px}#lawnT{margin:0 14px 10px}.hmtop .b .lg{display:none}}
 @media (prefers-reduced-motion:reduce){#lawn *,.hem{animation:none!important}}
 
+.mood{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.mood button{display:grid;justify-items:center;gap:2px;padding:8px 2px 7px;border:1px solid var(--line);border-radius:12px;background:var(--pan);color:var(--mut);cursor:pointer;transition:transform .12s}.mood button span{font-size:22px;line-height:1.25}.mood.big button span{font-size:27px}.mood small{font-size:12px}
+.mood button:hover{border-color:var(--line2);color:var(--tx)}.mood button:hover span{transform:scale(1.12)}.mood button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 20%,transparent);border-color:var(--acc);color:var(--tx);font-weight:600}
+#moodS{display:grid;gap:10px;justify-items:start}#moodS>.sect,#moodS>.mood,#noteF,.mnote{width:100%}#noteF{display:grid;gap:8px}#noteF textarea,.cpan textarea{min-height:76px}.mnote{border:0;background:var(--pan2);border-radius:10px;padding:10px 12px;color:var(--tx);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}.mnote span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+/* calendar */
+.calh{display:flex;align-items:center;gap:8px;margin:0 0 16px}.calh h1{flex:1}.calN svg{transform:rotate(180deg)}
+.calw{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;align-items:start}.cwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:12px;color:var(--mut);padding:0 0 6px}.cwk span{padding:0 8px}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cday{position:relative;display:flex;flex-direction:column;gap:4px;min-height:104px;padding:6px 7px 12px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:none;color:var(--tx);text-align:left;cursor:pointer;min-width:0}.cday:hover{background:var(--pan2)}.cday.out>*{opacity:.4}
+.cday.sel{box-shadow:inset 0 0 0 2px var(--tx)}.cday:focus-visible{outline-offset:-2px}.ctop{display:flex;justify-content:space-between;align-items:center;height:24px}.ctop b{font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;min-width:24px;height:24px;display:grid;place-items:center;margin-left:-4px;border-radius:50%}.cday.tod .ctop b{background:var(--tx);color:var(--bg)}.cem{font-size:18px;line-height:1}
+.cev{display:grid;gap:3px;min-width:0}.cev i,.cev em{font-style:normal;font-size:12px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (min-width:761px){.cev i:not(.more){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere}}.cev i{padding:1px 6px;border-radius:5px;background:var(--pan2);color:var(--tx)}.cev i.rel{background:var(--acc);color:var(--accT);font-weight:600}.cev i.late{color:var(--red)}.cev i.dn{color:var(--dim);text-decoration:line-through}.cev i.more{background:none;color:var(--mut)}.cev em{color:var(--mut)}
+/* days you finished something join up into one line, so a streak reads as a streak */
+.cday.did:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:5px;background:var(--acc)}.cday.did.s0:after{left:6px;border-radius:5px 0 0 5px}.cday.did.s1:after{right:6px;border-radius:0 5px 5px 0}.cday.did.s0.s1:after{border-radius:5px}
+.ckey{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;font-size:13px;color:var(--mut)}.ckey .k1{display:inline-block;width:20px;height:5px;border-radius:5px;background:var(--acc);margin-right:7px;vertical-align:middle}
+.cpan{display:grid;gap:16px}.cpan h2{font-size:18px}.cpan .mood{gap:4px}.cpan .mood small{display:none}.cpan h3{margin:0 0 4px}.clist{list-style:none;margin:0;padding:0}.clist li{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.clist small{color:var(--mut)}.clist .late small{color:var(--red)}.clist .dn>span{color:var(--mut)}
+@media (max-width:1000px){.calw{grid-template-columns:1fr}}
+@media (max-width:760px){.cwk span{padding:0;text-align:center}.cday{min-height:64px;padding:4px 4px 11px}.ctop{flex-direction:column;height:auto;gap:2px}.ctop b{margin:0}.cev{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;position:absolute;right:4px;top:7px;width:7px}.cev i,.cev em{width:6px;height:6px;padding:0;border-radius:50%;font-size:0;background:var(--mut)}.cev i.late{background:var(--red)}.cev i.dn{background:var(--line2)}.cev i.more{display:none}.cev em{background:var(--blu)}}
+
 /* project header */
 .phead{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;align-items:end;margin:0 0 26px}
 .cover{width:168px;height:168px;border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,var(--hov),var(--pan2));display:grid;place-items:center;color:var(--dim);box-shadow:0 10px 30px var(--shade);border:1px solid var(--line)}
@@ -773,6 +790,7 @@ body.shv #player{left:0}
     <div class="sgrp"><nav id="nav" aria-label="Sections" style="display:grid;gap:2px">
       <button type="button" class="sitem" data-view="today"><span class="th" data-ic="house"></span><span class="lab">Home</span></button>
       <button type="button" class="sitem" data-view="todo"><span class="th" data-ic="check"></span><span class="lab">Tasks</span><span class="badge" id="todoN" hidden></span></button>
+      <button type="button" class="sitem" data-view="cal"><span class="th" data-ic="cald"></span><span class="lab">Calendar</span></button>
       <button type="button" class="sitem" data-view="home"><span class="th" data-ic="home"></span><span class="lab">Albums</span></button>
       <button type="button" class="sitem" data-view="explore"><span class="th" data-ic="compass"></span><span class="lab">Explore</span></button>
       <h3 id="navAlb"></h3>
@@ -854,6 +872,7 @@ const IC={film:sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 
  flask:sv('<path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/><path d="M7 15h10"/>'),
  mic:sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
  edit:sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
+ cald:sv('<rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.500h18M8 2.500v4M16 2.500v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>'),
  house:sv('<path d="M4 11l8-7 8 7v8.500a1 1 0 0 1-1 1h-4.500v-6h-5v6H5a1 1 0 0 1-1-1z"/>'),
  home:sv('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'),
  eye:sv('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>'),
@@ -1213,7 +1232,7 @@ setInterval(()=>{if(P.playing||BG.on)msPos()},2000);
 let CVc=null;const CV=()=>{if(CVc)return CVc;const g=getComputedStyle(document.documentElement),v=k=>g.getPropertyValue(k).trim();return CVc={off:v('--wOff'),on:v('--acc'),head:v('--head'),loop:v('--loop')||'#5fcf9b22',dim:v('--dim'),mini:v('--wOff'),mini0:v('--line')}};
 /* ---------- navigation ---------- */
 let view='today',trackId=null;
-const VIEWS={today:vToday,explore:vExplore,post:vPost,home:vHome,prog:vProg,sheet:vSheet,tracks:vTracks,todo:vTodo,track:vTrack,plan:vPlan,deck:vDeck,share:vShare};
+const VIEWS={today:vToday,cal:vCal,explore:vExplore,post:vPost,home:vHome,prog:vProg,sheet:vSheet,tracks:vTracks,todo:vTodo,track:vTrack,plan:vPlan,deck:vDeck,share:vShare};
 function go(v,arg){if(typeof QS!=='undefined'&&QS){const b=QS.back;if(P.playing)toggle();soloOff();if(P.buf)P.pos=b??0}if(REC.on&&v!=='deck'&&!(v==='track'&&arg===REC.id))recStop();if(!(v==='track'&&arg===trackId))QT=null,['lyrics','chords'].forEach(k=>QE[k]=false),CSEL=null;if(v==='track'&&!songs[arg])v='tracks';view=VIEWS[v]?v:'home';stkEdit=null;popClose();trackId=v==='track'?arg:null;if(v==='post'&&arg!=null)XP.postId=+arg;try{history.replaceState(null,'','#'+view+(trackId?'/'+trackId:view==='post'&&XP.postId?'/'+XP.postId:''))}catch(e){}
   document.body.classList.remove('sideOpen');draw(true);window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('#nav [data-view]');if(b)go(b.dataset.view)});
@@ -1223,9 +1242,9 @@ function onLoaded(){if(view==='deck')draw(true);else if(view==='track'){noteAt()
 function drawSide(){
   $$('#nav [data-view]').forEach(b=>b.setAttribute('aria-current',(b.dataset.view===view||(view==='track'&&b.dataset.view==='tracks')||(view==='post'&&b.dataset.view==='explore'))?'page':'false'));
   const R=recList().filter(r=>r.cur||!r.a.archived).sort((x,y)=>x.cur?-1:y.cur?1:(y.a.created||0)-(x.a.created||0));
-  $('#recNav').innerHTML=R.map(r=>'<button type="button" class="sitem" data-sw="'+esc(r.id)+'"'+(r.cur&&!['home','today','todo'].includes(view)?' aria-current="true"':'')+' data-cur="'+(r.cur?1:0)+'"><span class="th">'+(artOf(r)?'<img src="'+artOf(r)+'" alt="">':IC.disc)+'</span><span class="lab">'+esc(r.a.title||'Untitled record')+'</span></button>').join('')+
+  $('#recNav').innerHTML=R.map(r=>'<button type="button" class="sitem" data-sw="'+esc(r.id)+'"'+(r.cur&&!['home','today','todo','cal'].includes(view)?' aria-current="true"':'')+' data-cur="'+(r.cur?1:0)+'"><span class="th">'+(artOf(r)?'<img src="'+artOf(r)+'" alt="">':IC.disc)+'</span><span class="lab">'+esc(r.a.title||'Untitled record')+'</span></button>').join('')+
    '<button type="button" class="sitem" id="recNew"><span class="th">'+IC.plus+'</span><span class="lab">New album</span></button>';
-  $('#mobT').textContent=view==='home'?'Albums':view==='todo'?'Tasks':view==='today'?'Home':album.title||'Untitled album';
+  $('#mobT').textContent=view==='home'?'Albums':view==='todo'?'Tasks':view==='today'?'Home':view==='cal'?'Calendar':album.title||'Untitled album';
   $('#navAlb').textContent=album.title||'Untitled album';
   const n=everyTask().filter(t=>!t.done&&!t.later).length,bd=$('#todoN');bd.hidden=!n;bd.textContent=n;drawNow();
 }
@@ -1975,7 +1994,7 @@ function drawNow(){const el=$('#nowBar'),n=nowGet();if(!el)return;
   $$('.start[data-start]').forEach(b=>{const on=!!n&&nowKey(b.dataset.start)===n.k;if(b.classList.contains('on')===on)return;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'In progress':'Start'})}
 const startBtn=(k,text)=>{const on=(nowGet()||{}).k===nowKey(k);return '<button type="button" class="b sm start'+(on?' on':'')+'" data-start="'+esc(k)+'" aria-pressed="'+on+'" aria-label="Work on: '+esc(text)+'">'+(on?'In progress':'Start')+'</button>'};
 /* redraw the page behind the bar, but never one you're recording or mixing on */
-function nowRedraw(k){drawSide();if(REC.on)return;if(view==='track'&&k[0]!=='c'){drawSongTasks();drawFeed()}else if(['tracks','todo','today','prog','track','plan'].includes(view))draw(true)}
+function nowRedraw(k){drawSide();if(REC.on)return;if(view==='track'&&k[0]!=='c'){drawSongTasks();drawFeed()}else if(['tracks','todo','today','cal','prog','track','plan'].includes(view))draw(true)}
 function nowSet(k){k=nowKey(k);const [kind,a]=k.split('|');if(kind==='c'){const w=ckOwner(a);if(!w)return;if(!Array.isArray(w.o.check)){w.o.check=w.L;w.save()}}
   album.now={k,at:Date.now()};saveAlbum();drawSide();if(view==='tracks')draw(true)}
 function nowClear(){delete album.now;saveAlbum()}
@@ -2087,6 +2106,52 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(m){e.preventDefault();o.x=Math.max(.02,Math.min(.98,o.x+m[0]));o.y=Math.max(0,Math.min(1,o.y+m[1]));lawnSave(L);lawnPut(el,o)}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();lawnSave(L.filter(x=>x!==o));lawnItems()}else if(e.key==='Escape'){$('#lawnOk').click()}});
  let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==='today'&&!SHV)lawnSync()},120)})}
 
+/* ---------- HOW YOU'RE FEELING + THE CALENDAR: a mood and a note for each day, next to deadlines and streaks. Private: none of it goes out on share links ---------- */
+const MOODS=[['😩','Rough'],['😕','Meh'],['🙂','Okay'],['😄','Good'],['🤩','Great']];
+const logGet=k=>{const L=HM().log;return (L&&typeof L==='object'&&L[k])||{}};
+/* a day is {m: mood 1 to 5, n: note}; an empty day isn't kept */
+function logSet(k,ch){const L={...(HM().log||{})},d={...(L[k]||{}),...ch};if(!d.m)delete d.m;if(!String(d.n||'').trim())delete d.n;if(d.m||d.n)L[k]=d;else delete L[k];HMset('log',L,true)}
+const moodRow=(k,big)=>{const m=logGet(k).m;return '<div class="mood'+(big?' big':'')+'" role="group" aria-label="How you’re feeling">'+MOODS.map(([e,n],i)=>'<button type="button" data-mood="'+k+'|'+(i+1)+'" aria-pressed="'+(m===i+1)+'" aria-label="'+n+'" title="'+n+'"><span aria-hidden="true">'+e+'</span><small>'+n+'</small></button>').join('')+'</div>'};
+let noteOpen=false;
+function moodHTML(){const k=ymd(today()),n=logGet(k).n;
+  return '<section id="moodS"><div class="sect"><h2>How are we feeling today?</h2><button type="button" class="lnkb" data-goview="cal">Calendar</button></div>'+moodRow(k,true)+
+   (noteOpen?'<form id="noteF" data-k="'+k+'"><label class="sr" for="noteT">Note for today</label><textarea id="noteT" maxlength="600" rows="3" placeholder="What’s going on today?">'+esc(n||'')+'</textarea><div class="row"><button type="submit" class="b sm pri">Save</button><button type="button" class="b sm ghost" id="noteX">Cancel</button></div></form>'
+    :n?'<button type="button" class="mnote" id="noteB" title="Edit the note"><span>'+esc(n)+'</span></button>':'<button type="button" class="b sm" id="noteB" data-ic="plus">Add a note</button>')+'</section>'}
+/* everything with a date on it, on every album that isn't archived */
+function calEvents(){const E={},add=(d,x)=>{const k=ymd(d);(E[k]=E[k]||[]).push(x)};if(CALM)return E;
+  recList().filter(r=>r.cur||!r.a.archived).forEach(r=>{const rel=parse(r.a.release);if(!rel)return;const ok=withRec(r.id,()=>(Array.isArray(r.a.sched)?r.a.sched:[]).map(x=>[x,isDone(x)]))||[];
+    ok.forEach(([x,done])=>{if(x.id!=='release')add(addDays(rel,-7*x.weeks),{t:x.name,sub:whereOf(r.id),where:'p|'+r.id,done})});add(rel,{t:'Release day',sub:whereOf(r.id),where:'p|'+r.id,rel:1})});
+  everyTask().forEach(x=>{const d=parse(x.t.due);if(d)add(d,{t:x.t.text,sub:whereOf(x.aid,x.song),where:x.song?'s|'+x.song.id:'a|'+x.aid,done:x.done})});
+  Object.values(E).forEach(L=>L.sort((a,b)=>!!b.rel-!!a.rel||!!a.done-!!b.done));return E}
+const CAL={y:null,m:0,sel:null};
+function vCal(V){const now=today(),tk=ymd(now);if(CAL.y==null){CAL.y=now.getFullYear();CAL.m=now.getMonth()}if(!CAL.sel)CAL.sel=tk;
+  const first=new Date(CAL.y,CAL.m,1),n=new Date(CAL.y,CAL.m+1,0).getDate(),lead=first.getDay(),cells=Math.ceil((lead+n)/7)*7,E=calEvents(),ST=streakOf(),did=d=>CALM?0:ST.days[dayKey(d)]||0;
+  let g='';for(let i=0;i<cells;i++){const d=addDays(first,i-lead),k=ymd(d),L=logGet(k),ev=E[k]||[],c=did(d),out=d.getMonth()!==CAL.m,late=x=>!x.done&&!x.rel&&d<now;
+    const say=[d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),L.m?'feeling '+MOODS[L.m-1][1].toLowerCase():'',c?c+' finished':'',ev.length?ev.map(x=>x.t).join(', '):'',L.n?'has a note':''].filter(Boolean).join('. ');
+    g+='<button type="button" class="cday'+(out?' out':'')+(k===tk?' tod':'')+(k===CAL.sel?' sel':'')+(c?' did'+(did(addDays(d,-1))&&d.getDay()?'':' s0')+(did(addDays(d,1))&&d.getDay()<6?'':' s1'):'')+'" data-day="'+k+'" aria-pressed="'+(k===CAL.sel)+'" aria-label="'+esc(say)+'"><span class="ctop"><b>'+d.getDate()+'</b>'+(L.m?'<span class="cem">'+MOODS[L.m-1][0]+'</span>':'')+'</span>'+
+     '<span class="cev">'+ev.slice(0,ev.length>2?1:2).map(x=>'<i class="'+(x.rel?'rel':x.done?'dn':late(x)?'late':'')+'">'+esc(x.t)+'</i>').join('')+(ev.length>2?'<i class="more">+'+(ev.length-1)+' more</i>':'')+(L.n?'<em>'+esc(L.n)+'</em>':'')+'</span></button>'}
+  V.innerHTML='<div class="calh"><h1>'+first.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'</h1><button type="button" class="b sm" id="calT">Today</button><button type="button" class="b ib sm" id="calP" aria-label="Last month">'+IC.chev+'</button><button type="button" class="b ib sm calN" id="calN" aria-label="Next month">'+IC.chev+'</button></div>'+
+   '<div class="calw"><div><div class="cwk" aria-hidden="true">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="cgrid">'+g+'</div>'+
+    (CALM?'<p class="dim" style="font-size:13px;margin:10px 0 0">Calm mode is on, so streaks and deadlines are hidden.</p>':'<p class="ckey"><span><i class="k1"></i>You finished something</span>'+(ST.streak?'<span>'+streakMood(ST,new Date().getHours())[0]+' '+ST.streak+'-day streak</span>':'')+(ST.best>1?'<span>Best: '+ST.best+' days</span>':'')+'</p>')+'</div><aside class="cpan" id="calD" aria-live="polite"></aside></div>';
+  calDay(E)}
+function calDay(E){const k=CAL.sel,d=parse(k),box=$('#calD');if(!box)return;const ev=(E||calEvents())[k]||[],now=today(),L=logGet(k),fin=CALM?[]:everyTask().filter(x=>x.done&&x.t.doneAt&&dayKey(x.t.doneAt)===dayKey(d));
+  box.innerHTML='<h2>'+d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'</h2>'+(d<=now?moodRow(k):'')+
+   '<label class="fld"><span>Note</span><textarea id="calNote" data-k="'+k+'" maxlength="600" rows="4" placeholder="'+(d>now?'Something to remember for this day':'What was going on?')+'">'+esc(L.n||'')+'</textarea></label>'+
+   (ev.length?'<div><h3>Deadlines</h3><ul class="clist">'+ev.map(x=>'<li class="'+(x.done?'dn':!x.rel&&d<now?'late':'')+'"><span>'+esc(x.t)+(x.done?' <small>done</small>':!x.rel&&d<now?' <small>past due</small>':'')+'</span><button type="button" class="tsub" data-where="'+esc(x.where)+'">'+esc(x.sub)+'</button></li>').join('')+'</ul></div>':'')+
+   (fin.length?'<div><h3>Finished</h3><ul class="clist">'+fin.map(x=>'<li><span>'+esc(x.t.text)+'</span>'+whereBtn(x.aid,x.song)+'</li>').join('')+'</ul></div>':'')}
+const calGo=(k,f)=>{CAL.sel=k;const d=parse(k);CAL.y=d.getFullYear();CAL.m=d.getMonth();draw(true);if(f){const b=$('[data-day="'+k+'"]');b&&b.focus({preventScroll:true})}};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-mood],#noteB,#noteX,[data-day],#calT,#calP,#calN');if(!t)return;
+  if(t.dataset.mood){const [k,m]=t.dataset.mood.split('|'),same=logGet(k).m===+m,at=t.dataset.mood;const nt=$('#noteT'),keep=nt&&nt.value;logSet(k,{m:same?0:+m});draw(true);const nn=$('#noteT');if(nn&&keep!=null)nn.value=keep;const b=$('[data-mood="'+at+'"]');b&&b.focus({preventScroll:true})}
+  else if(t.id==='noteB'){noteOpen=true;draw(true);const n=$('#noteT');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}
+  else if(t.id==='noteX'){noteOpen=false;draw(true);$('#noteB').focus()}
+  else if(t.dataset.day){calGo(t.dataset.day,true);if(innerWidth<=1000)$('#calD').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  else if(t.id==='calT')calGo(ymd(today()));
+  else{const d=new Date(CAL.y,CAL.m+(t.id==='calN'?1:-1),1),id=t.id;CAL.y=d.getFullYear();CAL.m=d.getMonth();CAL.sel=d.getFullYear()===today().getFullYear()&&d.getMonth()===today().getMonth()?ymd(today()):ymd(d);draw(true);$('#'+id).focus()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='noteF')return;e.preventDefault();logSet(e.target.dataset.k,{n:$('#noteT').value.trim().slice(0,600)});noteOpen=false;draw(true);$('#noteB').focus()});
+document.addEventListener('input',e=>{if(e.target.id==='calNote')logSet(e.target.dataset.k,{n:e.target.value.slice(0,600)})});
+document.addEventListener('change',e=>{if(e.target.id!=='calNote')return;const c=$('[data-day="'+e.target.dataset.k+'"] .cev');if(!c)return;const o=c.querySelector('em'),v=e.target.value.trim();if(o)o.remove();if(v)c.insertAdjacentHTML('beforeend','<em>'+esc(v)+'</em>')});
+document.addEventListener('keydown',e=>{if(e.target.id==='noteT'&&e.key==='Escape'){e.preventDefault();$('#noteX').click();return}const b=e.target.closest&&e.target.closest('[data-day]'),m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!b||!m)return;e.preventDefault();calGo(ymd(addDays(parse(b.dataset.day),m)),true)});
+
 /* ---------- HOME: what to do next, how long you've got, and what you were just working on, across every album ---------- */
 /* read another album with the same code that reads the open one */
 function withRec(id,f){if(id===album.id)return f();const r=recOf(id);if(!r)return null;const keep=songs,S={};recSongs(id).forEach(s=>{s.alb=s.alb||id;S[s.id]=s});return withAlb(id,()=>{songs=S;try{return f()}finally{songs=keep}})}
@@ -2099,10 +2164,10 @@ function onTheWay(){const now=today();return recList().filter(r=>(r.cur||!r.a.ar
     return withRec(r.id,()=>{const S=(Array.isArray(r.a.sched)?r.a.sched:[]).filter(x=>x.id!=='release'),nx=S.find(x=>!isDone(x));return {r,rel,d,n:tracks().length,f:tracks().length?progress().all:0,open:rel?S.filter(x=>!isDone(x)).map(x=>({x,due:addDays(rel,-7*x.weeks)})):[],nx}})})
    .filter(x=>x&&(x.d==null?x.n>0:x.d>=0)).sort((a,b)=>(a.d??1e6)-(b.d??1e6)||albWhen(b.r)-albWhen(a.r))}
 /* what's on Home. It rides along with whichever album is open, so it's the same everywhere you sign in */
-const HM0={days:0,streak:1,next:1,way:1,up:1,grass:1,season:''};
+const HM0={days:0,mood:1,streak:1,next:1,way:1,up:1,grass:1,season:''};
 const HM=()=>({...HM0,...(album.hm||{})});
 function HMset(k,v,quiet){album.hm={...(album.hm||{}),[k]:v};saveAlbum();if(!quiet)draw(true)}
-const HMN={days:'Days until release',streak:'Streak',next:'Do next',way:'In the lab',up:'Coming up',grass:'Lawn'};
+const HMN={days:'Days until release',mood:'How you’re feeling',streak:'Streak',next:'Do next',way:'In the lab',up:'Coming up',grass:'Lawn'};
 const homeItems=()=>[{h:'Show on Home'},...Object.entries(HMN).filter(([k])=>(LAWN_ON||k!=='grass')&&(!CALM||!['days','streak','up'].includes(k))).map(([k,n])=>({n,on:!!HM()[k],f:()=>HMset(k,HM()[k]?0:1)})),...(LAWN_ON&&HM().grass?[{h:'Season'},...[['','Follow the calendar'],...Object.entries(LSEA).map(([k,v])=>[k,v.n])].map(([k,n])=>({n,pick:(HM().season||'')===k,f:()=>HMset('season',k)}))]:[])];
 document.addEventListener('click',e=>{const b=e.target.closest('#hmB');if(!b)return;const r=b.getBoundingClientRect();popMenu(r.right,r.bottom+4,homeItems,true)});
 /* the emoji says how it's going: [emoji, headline, line under it] */
@@ -2127,7 +2192,7 @@ function vToday(V){const O=HM(),DY=O.days&&!CALM;
    '<div class="hmg"><div class="hmc">'+(O.next?'<section><div class="sect"><h2>Do next</h2><button type="button" class="lnkb" data-goview="todo">All tasks</button></div>'+
      (N.length?'<ul class="tdl">'+N.slice(0,6).map(taskRow).join('')+'</ul>':'<p class="mut">'+(nowGet()?'Just the one you’re on.':'Everything’s checked off. Add a task to any song.')+'</p>')+'</section>':'')+
     '</div>'+
-    '<div class="hmc">'+(O.streak?streakHTML():'')+(O.way&&W.length?'<section><div class="sect"><h2>In the lab</h2><button type="button" class="lnkb" data-goview="home">All albums</button></div>'+W.slice(0,4).map(x=>{const art=artOf(x.r),due=x.nx&&x.rel?addDays(x.rel,-7*x.nx.weeks):null,pic=art?'<img src="'+art+'" alt="">':'<span class="hrn">'+IC.disc+'</span>',p=pct(x.f);
+    '<div class="hmc">'+(O.mood?moodHTML():'')+(O.streak?streakHTML():'')+(O.way&&W.length?'<section><div class="sect"><h2>In the lab</h2><button type="button" class="lnkb" data-goview="home">All albums</button></div>'+W.slice(0,4).map(x=>{const art=artOf(x.r),due=x.nx&&x.rel?addDays(x.rel,-7*x.nx.weeks):null,pic=art?'<img src="'+art+'" alt="">':'<span class="hrn">'+IC.disc+'</span>',p=pct(x.f);
        return '<button type="button" class="hrel" data-where="'+(x.d==null?'p|':'a|')+esc(x.r.id)+'"><span class="hrd">'+(x.d==null||!DY?pic:'<b>'+(x.d||'Today')+'</b>'+(x.d?'<small>day'+(x.d===1?'':'s')+' to go</small>':''))+'</span><span style="min-width:0"><span class="hrt" style="display:block">'+esc(nm(x))+'</span><span class="hrm">'+esc(artistOf(x.r.a))+(x.rel&&DY?'<span class="ncr"> · '+esc(fmtY(x.rel))+'</span>':'')+'</span><span class="bar ncr" style="display:block"><i style="width:'+p+'%"></i></span><span class="hrm ncr">'+p+'% finished'+(x.d==null?' · Set a release date':x.nx?' · Next: '+esc(x.nx.name)+(due?', '+esc(fmt(due)):''):'')+'</span></span></button>'}).join('')+'</section>':'')+
      (O.up&&up.length?'<section class="ncr"><div class="sect"><h2>Coming up</h2></div><ul class="hup">'+up.slice(0,6).map(u=>'<li><span class="d'+(u.n<0?' late':'')+'">'+(u.n===0?'Today':u.n===1?'Tomorrow':esc(fmt(u.d)))+'</span><div style="min-width:0"><span>'+esc(u.t)+(u.n<0?' <span class="dim">(past due)</span>':'')+'</span><button type="button" class="tsub" data-where="'+esc(u.where)+'">'+esc(u.sub)+'</button></div></li>').join('')+'</ul></section>':'')+
     '</div></div>');

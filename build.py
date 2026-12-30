@@ -1,6 +1,7 @@
 s=open('src.html').read()
 s=s.replace('/*@CORE@*/',open('_core.js').read())
 s=s.replace('/*@ENGINE@*/',open('_engine.js').read()).replace('/*@AUDIO@*/',open('_audio.js').read())
+s=s.replace('/*@CAL@*/',open('_cal.js').read())
 s=s.replace('/*@LAWN@*/',open('_lawn.js').read())
 import hashlib
 s=s.replace('/*@VIZV@*/',hashlib.sha256(open('visualizer.js','rb').read()).hexdigest()[:8])
