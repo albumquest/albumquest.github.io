@@ -1760,7 +1760,7 @@ function nameSheet(){openSheet('What should we call you?','<form id="nmF"><label
 document.addEventListener('submit',async e=>{if(e.target.id!=='nmF')return;e.preventDefault();try{acct.name=await rpc('aq_name_set',{p_token:token(),p_name:$('#nmI').value})||'';closeSheet();draw(true)}catch(er){$('#nmE').textContent=up(er)}});
 document.addEventListener('click',e=>{if(e.target.closest('#nmX')){try{localStorage.setItem('aqNameAsk','1')}catch(er){}closeSheet();draw(true)}else if(e.target.closest('#nmAsk'))nameSheet()});
 /* the die on Home: a real one, 6-5-4 facing you like Western dice, in a new color every time you open HAQ and after every roll */
-const DIEC=['#c62f3a','#1f63c4','#1f8a55','#7a3fb0','#d9731a','#0f8c96','#c93c80'];let dieC=Math.floor(Math.random()*DIEC.length);
+const DIEC=['#d3202c','#1557c9','#eeb100'];let dieC=Math.floor(Math.random()*DIEC.length);
 function hmDie(){return '<button type="button" class="hroll" id="hmRoll" aria-label="Roll the dice for a task" title="?" style="--dc:'+DIEC[dieC]+'"><span class="hds" aria-hidden="true"></span><span class="hdc" aria-hidden="true">'+[['t',6],['r',5],['f',4],['b',1],['l',2],['k',3]].map(([f,n])=>'<span class="hdu '+f+'"></span><span class="hdf '+f+'">'+pipHTML(n)+'</span>').join('')+'</span></button>'}
 function vToday(V){const O=HM(),DY=O.days&&!CALM;
   const N=doNext(),W=onTheWay(),now=today(),soon=W.find(x=>x.d!=null),all=list().concat(Object.values(SHELFS)),nm=x=>x.r.a.title||'Untitled album';
