@@ -500,6 +500,7 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 #toast.calm{background:#f08a24;color:#fff;box-shadow:0 8px 30px rgba(240,138,36,.35)}
 #demoBar{position:sticky;top:0;z-index:95;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;background:#f2b84b;color:#1c1a17;font-size:13px}#demoBar span{flex:1;min-width:200px}@media (max-width:760px){#demoBar{padding:6px 10px;gap:6px}#demoBar span{min-width:0;font-size:12px}#demoBar span i{display:none}}#demoBar .b.ghost{color:#1c1a17}
 body.dice-on .hroll{visibility:hidden}
+.tt .vpill{flex:none;margin-left:8px;vertical-align:1px}.tt{display:flex;align-items:center;min-width:0}.tt .tn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* app shell */
 #app{display:grid;grid-template-columns:var(--sw) minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -1224,8 +1225,8 @@ function tableHTML(L,rec,empty){if(!L.length)return '<p class="mut" style="paddi
       added:'<span class="c-txt">'+(v&&v.at?esc(fmt(new Date(v.at))):'--')+'</span>',fmt:'<span class="c-txt">'+(v?fmtOf(v):'--')+'</span>',time:'<span class="dur">'+(v?mmss(v.dur):'--')+'</span>'};
     return '<div class="trow'+(P.id===s.id?' now':'')+(paint?' vibe':'')+(vFilter&&(s.tags||[]).includes(vFilter)?' vsel':'')+'" role="listitem" data-song="'+id+'" tabindex="0"'+(vb?' style="--vc:'+esc(vb.c)+'"':'')+(mv?' draggable="true" data-tid="'+id+'"':'')+'><span class="n">'+(rec?(vis('num')?'<span class="num"'+(mv?'':' style="opacity:1"')+'>'+(i+1)+'</span>':'')+(mv?'<button type="button" class="grip" data-grip="'+id+'" aria-label="Drag to reorder '+t+'" title="Drag to reorder">'+IC.grip+'</button>':''):'')+'</span>'+
      (v?'<button class="pb" type="button" data-playing="'+id+'" data-title="'+t+'" aria-label="Play '+t+'">'+(P.id===s.id&&P.playing?IC.pause:IC.play)+'</button>':'<span></span>')+
-     '<div style="min-width:0"><div class="tt">'+(li?'':'<button type="button" class="vdot'+(vb?' on':'')+'" data-vfor="'+id+'" aria-label="Tags for '+t+': '+(vb?esc(vb.n):'none')+'" title="'+(vb?esc(vb.n):'Add tags')+'"></button>')+'<span class="tn">'+t+'</span></div><div class="ts2">'+
-      (n?(vis('ver')?'<button type="button" class="vpill" data-vopen="'+id+'" aria-expanded="'+(vOpen===s.id)+'" aria-label="Versions of '+t+'">v'+(v.v||n)+(n>1?' of '+n:'')+'</button>':''):'<span class="dim">No audio</span>')+
+     '<div style="min-width:0"><div class="tt">'+(li?'':'<button type="button" class="vdot'+(vb?' on':'')+'" data-vfor="'+id+'" aria-label="Tags for '+t+': '+(vb?esc(vb.n):'none')+'" title="'+(vb?esc(vb.n):'Add tags')+'"></button>')+'<span class="tn">'+t+'</span>'+(n&&vis('ver')?'<button type="button" class="vpill" data-vopen="'+id+'" aria-expanded="'+(vOpen===s.id)+'" aria-label="Versions of '+t+'">v'+(v.v||n)+(n>1?' of '+n:'')+'</button>':'')+'</div><div class="ts2">'+
+      (n?'':'<span class="dim">No audio</span>')+
       (vis('stoke')&&!has('stoke')?'<button type="button" class="stkm" data-stksheet="'+id+'" style="--sc:'+stkCol(stokeOf(s))+'" aria-label="Stoked on '+t+': '+stokeOf(s)+' of 10. Change"><i style="width:'+stokeOf(s)*10+'%"></i></button>':'')+
       (vis('notes')?(c?'<span>'+IC.msg.replace('class="i"',small)+' '+c+'</span>':'')+(open?'<span>'+open+' to do</span>':''):'')+
       (vis('stage')&&!has('stage')?stageTag(s):'')+
