@@ -78,3 +78,27 @@ revoke all on function public.aq_status_post(text,integer,text,text), public.aq_
   public.aq_status_delete(text,bigint), public.aq_status_report(text,bigint,text) from public;
 grant execute on function public.aq_status_post(text,integer,text,text), public.aq_status_feed(text),
   public.aq_status_delete(text,bigint), public.aq_status_report(text,bigint,text) to anon, authenticated;
+
+-- check-ins and Explore comments together, for "What everybody's up to"
+create or replace function public.aq_activity(p_token text) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare a public.accounts := session_account(p_token); adm boolean := aq_is_admin(a.id);
+begin
+  return coalesce((select jsonb_agg(x order by at desc) from (
+    (select s.created_at at, jsonb_build_object('kind', 'status', 'id', s.id, 'name', ac.username, 'mood', s.mood, 'body', s.body, 'song', s.song, 'created', s.created_at,
+      'mine', s.account_id = a.id, 'can_delete', s.account_id = a.id or adm, 'hidden', s.hidden,
+      'reports', case when adm then (select count(*) from aq_status_reports r where r.status_id = s.id) else 0 end) x
+    from aq_statuses s join accounts ac on ac.id = s.account_id
+    where s.created_at > now() - interval '7 days' and (not s.hidden or adm or s.account_id = a.id)
+    order by s.created_at desc limit 120)
+    union all
+    (select c.created_at at, jsonb_build_object('kind', 'comment', 'id', c.id, 'name', ca.username, 'body', left(c.body, 280), 't', c.t, 'post', p.id, 'song', p.title,
+      'artist', pa.username, 'to_me', p.account_id = a.id, 'created', c.created_at,
+      'mine', c.account_id = a.id, 'can_delete', c.account_id = a.id or p.account_id = a.id or adm, 'hidden', false, 'reports', 0) x
+    from aq_post_comments c join aq_posts p on p.id = c.post_id join accounts ca on ca.id = c.account_id join accounts pa on pa.id = p.account_id
+    where c.created_at > now() - interval '7 days' and not c.hidden and not p.hidden
+    order by c.created_at desc limit 120)
+  ) q), '[]'::jsonb);
+end $$;
+revoke all on function public.aq_activity(text) from public;
+grant execute on function public.aq_activity(text) to anon, authenticated;
