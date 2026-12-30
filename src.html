@@ -575,6 +575,8 @@ body.batch #view .trow,body.batch #view .tdl li{cursor:pointer;user-select:none;
 .hflat i{width:7px;height:7px;border-radius:50%}.hflat i.on{background:#1a1a1a}.hroll:hover .hflat,.hroll:focus-visible .hflat{transform:rotate(12deg) translateY(-2px)}.hroll:active .hflat{transform:rotate(100deg) scale(.92);transition-duration:.2s}
 @media (prefers-reduced-motion:reduce){.hflat{transition:none}}
 .hopen,.hsp{display:none}
+#instBtn{display:none!important}@media (max-width:760px){body:not(.inapp) #instBtn{display:flex!important}}
+.inst{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:12px;counter-reset:i}.inst li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;counter-increment:i;font-size:15px;line-height:1.45}.inst li:before{content:counter(i);width:28px;height:28px;border-radius:50%;background:var(--pan2);display:grid;place-items:center;font-weight:700;font-size:13px}.inst li>span{display:block}.inst svg{display:inline-block;width:17px;height:17px;vertical-align:-3px;margin:0 2px}.insth{display:flex;align-items:center;gap:14px;margin:0 0 16px}.insth img{width:56px;height:56px;border-radius:13px;box-shadow:0 4px 14px var(--shade)}.insth p{margin:0;color:var(--mut);font-size:14px}
 .hmf{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-14px 0 26px;font-size:14px;color:var(--mut)}.hmf .hfs{display:none}.hmf b{color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
 .hcard{border:1px solid var(--line);border-radius:18px;padding:16px 18px 6px;background:var(--pan)}.hch{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:-4px 0 2px}.hch h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .hcard .hroll{width:48px;height:48px;margin:-6px -8px -6px 0}.hcard .hflat{inset:7px;padding:4px;border-radius:9px;border-width:1.5px;box-shadow:0 2px 0 #1a1a1a}.hcard .hflat i{width:5px;height:5px}
@@ -843,6 +845,7 @@ body.shv #player{left:0}
       <button type="button" class="sitem" id="stemSt" aria-haspopup="menu" hidden><span class="th" data-ic="split"></span><span class="lab"></span></button>
       <button type="button" class="sitem" id="calmBtn" aria-pressed="false"><span class="th" data-ic="leaf"></span><span class="lab">Calm mode</span><span class="tgl" aria-hidden="true"></span></button>
       <button type="button" class="sitem" id="tourBtn"><span class="th" data-ic="open"></span><span class="lab">How HAQ works</span></button>
+      <button type="button" class="sitem" id="instBtn"><span class="th" data-ic="plus"></span><span class="lab">Add to Home Screen</span></button>
       <button type="button" class="sitem" id="lookBtn"><span class="th" data-ic="palette"></span><span class="lab">Appearance</span></button>
       <button type="button" class="sitem" id="logout"><span class="th" data-ic="out"></span><span class="lab" id="who">Log out</span></button>
     </div>
@@ -2710,6 +2713,21 @@ let demoP=false;function demoLoad(){if(demoP)return;demoP=true;const x=document.
 function demoOpen(){if(!token())return demoLoad();if(REC.on||REC.busy||upBusy){toast('Finish what’s saving first');return}
   const wait=Object.values(timers).some(Boolean)||Object.values(busy).some(Boolean);toast('Opening the demo…');setTimeout(()=>{try{sessionStorage.setItem('aqDemo','1')}catch(e){}location.replace(location.pathname)},wait?1800:0)}
 let tI=-1,tBack=null;
+/* add to Home Screen: Android/Chrome gives us a real prompt, iPhone needs the Share menu */
+let INST=null;const inApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e});window.addEventListener('appinstalled',()=>{INST=null;document.body.classList.add('inapp');closeSheet()});
+if(inApp())document.body.classList.add('inapp');
+function instSheet(){const ios=isIOS(),saf=ios&&!/CriOS|FxiOS|EdgiOS|GSA/.test(navigator.userAgent);
+  openSheet('Add HAQ to your Home Screen','<div class="insth"><img src="icon-180.png" alt=""><p>Open HAQ like an app, full screen, right from your phone.</p></div>'+
+   (INST?'<div class="row"><button class="b pri" type="button" id="instGo">Add to Home Screen</button><button class="b ghost" type="button" id="instNo">Not now</button></div>':
+   ios?'<ol class="inst">'+(saf?'':'<li><span>Open <b>'+esc(location.host)+'</b> in Safari.</span></li>')+'<li><span>Tap the Share button '+IC.share+' in Safari’s toolbar.</span></li><li><span>Scroll down and tap <b>Add to Home Screen</b>.</span></li><li><span>Tap <b>Add</b>. HAQ shows up with your other apps.</span></li></ol><button class="b pri" type="button" id="instNo">Got it</button>':
+   '<ol class="inst"><li><span>Tap the <b>⋮</b> menu in your browser.</span></li><li><span>Tap <b>Add to Home screen</b> or <b>Install app</b>.</span></li><li><span>Tap <b>Add</b>. HAQ shows up with your other apps.</span></li></ol><button class="b pri" type="button" id="instNo">Got it</button>'))}
+document.addEventListener('click',async e=>{if(e.target.closest('#instBtn')){document.body.classList.remove('sideOpen');instSheet();return}
+  if(e.target.closest('#instNo')){closeSheet();return}
+  if(e.target.closest('#instGo')&&INST){const p=INST;INST=null;closeSheet();try{await p.prompt()}catch(er){}}});
+/* phones get the Home Screen pop when the tour finishes */
+const instAfterTour=()=>{if(innerWidth<=760&&!inApp())setTimeout(instSheet,350)};
 const tourSeen=()=>{try{return localStorage.getItem('aqTour')==='1'}catch(e){return true}};
 function tourOpen(){tBack=document.activeElement;let o=$('#tour');if(!o){o=document.createElement('div');o.id='tour';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','tourT');document.body.appendChild(o)}
   popClose();o.hidden=false;['#app','#auth','#player'].forEach(q=>$(q).inert=true);document.body.classList.remove('sideOpen');tourGo(0)}
@@ -2721,7 +2739,7 @@ function tourGo(i){tI=Math.max(0,Math.min(TOUR.length-1,i));const s=TOUR[tI],las
   $('#tourT').focus({preventScroll:true});$('#tour').scrollTop=0}
 document.addEventListener('click',e=>{if(e.target.closest('#tourBtn2')){demoOpen();return}if(e.target.closest('#tourBtn')){tourOpen();return}
   const g=e.target.closest('[data-tgo]');if(g){tourGo(+g.dataset.tgo);return}const b=e.target.closest('[data-tour]');if(!b)return;const k=b.dataset.tour;
-  if(k==='n')tourGo(tI+1);else if(k==='b')tourGo(tI-1);else{tBack=null;tourClose();if(k==='date')go('plan');else if(k==='up'){go('tracks');pickFor=null;$('#fileIn').click()}else if(k==='join'){$('#aUp').click();$('#aUser').focus()}}});
+  if(k==='n')tourGo(tI+1);else if(k==='b')tourGo(tI-1);else{const fin=tI===TOUR.length-1;tBack=null;tourClose();if(fin&&k!=='up')instAfterTour();if(k==='date')go('plan');else if(k==='up'){go('tracks');pickFor=null;$('#fileIn').click()}else if(k==='join'){$('#aUp').click();$('#aUser').focus()}}});
 /* while it's open, the app's own shortcuts stay quiet */
 window.addEventListener('keydown',e=>{if(tI<0)return;e.stopPropagation();if(e.key==='Escape')tourClose();else if(e.key==='ArrowRight'&&tI<TOUR.length-1)tourGo(tI+1);else if(e.key==='ArrowLeft'&&tI)tourGo(tI-1);
   else if(e.key==='Tab'){const F=[...$('#tour').querySelectorAll('button')],a=document.activeElement;if(e.shiftKey&&(a===F[0]||a.id==='tourT')){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&a===F[F.length-1]){e.preventDefault();F[0].focus()}}},true);
