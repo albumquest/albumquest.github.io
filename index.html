@@ -545,8 +545,8 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 @media (max-width:1000px){.hmg{grid-template-columns:1fr}.hmg>.hmc:last-child{order:0}}@media (max-width:760px){.hmh{font-size:25px;margin-bottom:18px}}
 
 .hmtop{display:flex;align-items:flex-start;gap:16px}.hmtop>div{flex:1;min-width:0}
-.hstk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center}.hfl{width:58px;height:66px;display:block}.hfl .fo{transform-origin:50% 100%;animation:hfl 1.8s ease-in-out infinite}.hfl .fi{transform-origin:50% 100%;animation:hfl 1.3s ease-in-out infinite reverse}@keyframes hfl{50%{transform:scale(.94,1.06) rotate(1.5deg)}}
-.hfl.off{filter:grayscale(1);opacity:.4}.hfl.off *{animation:none}.hsn{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.15}.hss{font-size:13px;color:var(--mut)}
+.hstk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center}.hem{font-size:46px;line-height:1.1;display:block;transform-origin:50% 90%;animation:hem 3s ease-in-out infinite}@keyframes hem{0%,70%,100%{transform:none}78%{transform:rotate(-7deg) scale(1.06)}88%{transform:rotate(6deg) scale(1.06)}}
+.hsn{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.15}.hss{font-size:13px;color:var(--mut)}
 /* the lawn */
 body.hasLawn #app>div:last-child{display:flex;flex-direction:column;min-height:100vh}body.hasLawn #main{flex:1;display:flex;flex-direction:column;padding-bottom:0}body.hasLawn #view{width:100%}
 #lawn{position:relative;z-index:0;isolation:isolate;margin:auto -36px 0;padding-top:16px;user-select:none;-webkit-user-select:none}#lawnS{position:relative;overflow:hidden}#lawnS canvas{position:absolute;left:0;top:0;width:100%;pointer-events:none}#lawnF{z-index:200}
@@ -563,7 +563,7 @@ body.hasLawn #app>div:last-child{display:flex;flex-direction:column;min-height:1
 #lawnT{position:relative;z-index:230;margin:0 36px 12px;padding:12px;background:var(--pan);border:1px solid var(--line);border-radius:14px}.lth{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;margin:0 0 10px;font-size:13px}.lth .b{margin-left:auto}
 .lwrow{display:flex;gap:6px;overflow-x:auto;padding:0 0 4px}.lti{flex:none;width:88px;display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 4px;border:1px solid transparent;border-radius:10px;background:none;color:var(--tx);font-size:12px;cursor:pointer}.lti:hover:not(:disabled){background:var(--pan2)}.lti:disabled{cursor:default;color:var(--mut)}.lti:disabled .ltp{filter:grayscale(1);opacity:.35}.ltp{height:50px;display:grid;place-items:end center}.lti small{font-size:11px;color:var(--mut)}.lwrow .lbeam{display:none}.lwrow *{animation:none!important}
 @media (max-width:760px){#lawn{margin:auto -14px 0}#lawnE{right:14px}#lawnT{margin:0 14px 10px}.hmtop .b .lg{display:none}}
-@media (prefers-reduced-motion:reduce){#lawn *,.hfl *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#lawn *,.hem{animation:none!important}}
 
 /* project header */
 .phead{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;align-items:end;margin:0 0 26px}
@@ -1296,7 +1296,7 @@ function nextWhy(M,c){const s=c&&c.sid&&songs[c.sid],hs=M.hot&&songs[M.hot],st=c
   if(M.mode==='hot')return M.streak+' days in a row. You’ve got momentum, so here’s one you’ve been putting off.';
   return M.streak?M.streak+'-day streak. Keep it rolling.':'Tick one box today to start a streak.'}
 function nextHTML(){if(!tracks().length)return '';const c=nextCur(),M=momentum(),s=c&&c.sid&&songs[c.sid];
-  return '<div class="nextup" id="nextUp" aria-live="polite"><div class="nuh"><b>Next task</b>'+(M.streak?'<span class="nus ncr" title="Days in a row you ticked something off">'+IC.flame+M.streak+'</span>':'')+'</div>'+
+  return '<div class="nextup" id="nextUp" aria-live="polite"><div class="nuh"><b>Next task</b>'+(M.streak?'<span class="nus ncr" title="Days in a row you ticked something off"><span aria-hidden="true">'+streakMood(streakOf(),new Date().getHours())[0]+'</span>'+M.streak+'</span>':'')+'</div>'+
    (c?'<div class="nut">'+esc(c.text)+'</div>'+(s?'<button type="button" class="nusong" data-nuopen="'+esc(s.id)+'" title="'+esc(s.title)+'">'+esc(s.title)+'</button>':'')+'<div class="nuw">'+esc(nextWhy(M,c))+'</div>'+
      '<div class="row nub">'+(c.k[0]==='l'?'<button class="b sm pri" type="button" data-nuopen="'+esc(c.sid)+'">Open the song</button>':'<button class="b sm pri" type="button" data-start="'+esc(c.k)+'" aria-label="Start: '+esc(c.text)+'">Start</button><button class="b sm" type="button" id="nuDone" data-ic="check">Done</button>')+'<button class="b sm" type="button" id="nuRoll" aria-label="Roll the dice for a task"><span class="die" aria-hidden="true">⚄</span>Roll</button></div>'
     :'<div class="nuw">'+(nowGet()?'Nothing else on your lists. Finish the one you’re on.':'Nothing left on your lists. Add a task to any song.')+'</div>')+'</div>'}
@@ -2105,9 +2105,15 @@ function HMset(k,v,quiet){album.hm={...(album.hm||{}),[k]:v};saveAlbum();if(!qui
 const HMN={days:'Days until release',streak:'Streak',next:'Do next',way:'On the way',up:'Coming up',grass:'Lawn'};
 const homeItems=()=>[{h:'Show on Home'},...Object.entries(HMN).filter(([k])=>(LAWN_ON||k!=='grass')&&(!CALM||!['days','streak','up'].includes(k))).map(([k,n])=>({n,on:!!HM()[k],f:()=>HMset(k,HM()[k]?0:1)})),...(LAWN_ON&&HM().grass?[{h:'Season'},...[['','Follow the calendar'],...Object.entries(LSEA).map(([k,v])=>[k,v.n])].map(([k,n])=>({n,pick:(HM().season||'')===k,f:()=>HMset('season',k)}))]:[])];
 document.addEventListener('click',e=>{const b=e.target.closest('#hmB');if(!b)return;const r=b.getBoundingClientRect();popMenu(r.right,r.bottom+4,homeItems,true)});
-const FLAME='<path class="fo" d="M29 2c3 12 19 19 19 38 0 14-9 24-20 24S8 54 8 41c0-9 5-14 8-21 3 3 4 6 5 9 6-7 9-16 8-27z" fill="#f08a3c"/><path class="fi" d="M29 28c2 8 9 11 9 21 0 8-4 14-10 14s-10-5-10-13c0-6 3-8 5-12 1 2 2 3 3 5 2-4 4-9 3-15z" fill="#fcd34d"/>';
-function streakHTML(){const M=streakOf(),now=today(),wk=[...Array(7)].map((_,i)=>addDays(now,i-6));
-  return '<section class="ncr"><div class="hstk"><svg class="hfl'+(M.streak?'':' off')+'" viewBox="0 0 56 66" aria-hidden="true">'+FLAME+'</svg><div><div class="hsn">'+(M.streak?M.streak+'-day streak':'No streak yet')+'</div><div class="hss">'+(M.streak?(M.today?'You’re good for today.':'Finish one thing today to keep it going.'):'Finish one thing today to start one.')+(M.best>M.streak?' Your best is '+M.best+' day'+(M.best===1?'':'s')+'.':'')+'</div></div></div>'+
+/* the emoji says how it's going: [emoji, headline, line under it] */
+function streakMood(M,hr){const n=M.streak,t=M.days[dayKey(Date.now())]||0,D=n+'-day streak';
+  if(!n){const L=Object.keys(M.days).map(k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}),ago=L.length?dayDiff(new Date(Math.max(...L)),today()):null;
+    return ago==null?['🌱','No streak yet','Finish one thing today to start one.']:ago<7?['😴','Streak’s napping','Finish one thing today to wake it up.']:ago<30?['🕸️','Collecting cobwebs','It’s been '+ago+' days. One little thing gets you going again.']:['👋','Good to see you','Finish one thing today to start a new streak.']}
+  if(!M.today)return [hr>=18?'⏳':n>=3?'🔥':'🌤️',D,hr>=18?'Finish one thing before midnight to keep it.':'Finish one thing today to keep it going.'];
+  if(t>=5)return ['🎉',D,t+' things done today. Look at you.'];
+  return [n>=100?'🐐':n>=30?'👑':n>=14?'⚡':n>=7?'🚀':n>=3?'🔥':n===2?'✌️':'✨',D,'You’re good for today.']}
+function streakHTML(){const M=streakOf(),e=streakMood(M,new Date().getHours()),now=today(),wk=[...Array(7)].map((_,i)=>addDays(now,i-6));
+  return '<section class="ncr"><div class="hstk"><span class="hem" aria-hidden="true">'+e[0]+'</span><div><div class="hsn">'+e[1]+'</div><div class="hss">'+e[2]+(M.best>M.streak&&M.best>1?' Your best is '+M.best+' days.':'')+'</div></div></div>'+
    '<div class="hwk">'+wk.map((d,i)=>{const n=M.days[dayKey(d)]||0;return '<span class="'+(n?'on':'')+(i===6?' now':'')+'"><i>'+(n||'')+'</i>'+d.toLocaleDateString('en-US',{weekday:'short'}).slice(0,2)+'</span>'}).join('')+'</div></section>'}
 function vToday(V){const O=HM(),DY=O.days&&!CALM;
   const N=doNext(),W=onTheWay(),now=today(),soon=W.find(x=>x.d!=null),all=list().concat(Object.values(SHELFS)),nm=x=>x.r.a.title||'Untitled album';
