@@ -987,6 +987,7 @@ function nextWhy(M,c){const s=c&&c.sid&&songs[c.sid],hs=M.hot&&songs[M.hot],st=c
   if(c&&c.pr===3)return 'You marked this one high priority.';
   if((M.mode==='cold'&&st<6)||(M.mode==='hot'&&st>=7&&!(M.run>=3&&hs&&s&&s.id!==hs.id)))return 'The dice picked this one.';
   if(M.idle==null)return 'Start with a song you’re stoked on. It’s the easiest way in.';
+  if(CALM)return st>=7?'You’re stoked on this one.':'Take your time with it.';/* no counting days in Calm mode */
   if(M.mode==='cold')return 'It’s been '+M.idle+' days. Here’s one you’re stoked on, so it’s easy to get going again.';
   if(M.mode==='hot'&&M.run>=3&&hs&&(!s||s.id!==hs.id))return 'You’ve been on '+hs.title+' '+M.run+' days running. Give another song some love.';
   if(M.mode==='hot')return M.streak+' days in a row. You’ve got momentum, so here’s one you’ve been putting off.';
