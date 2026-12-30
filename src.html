@@ -579,6 +579,7 @@ body.hasLawn #app>div:last-child{display:flex;flex-direction:column;min-height:1
 body.batch #view .trow,body.batch #view .tdl li{cursor:pointer;user-select:none;-webkit-user-select:none}body.batch #view .trow.picked,body.batch #view .tdl li.picked{background:var(--pan2)}body.batch .trow .n .num,body.batch .trow .n .grip,body.batch #view .tdl li>input,body.batch #view .tdl li .start,body.batch #view .tdl li .del{display:none}body.batch #view .trow .num{display:none}body.batch #main{padding-bottom:calc(210px + var(--sab))}
 .rsl{display:grid;gap:2px}.rsl label{display:flex;gap:12px;align-items:flex-start;padding:8px 6px;border-radius:8px;cursor:pointer}.rsl label:hover{background:var(--pan2)}.rsl input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--grn);flex:none}.rsl b{display:block;font-weight:600}.rsl small{color:var(--mut);font-size:13px}
 @media (max-width:760px){#btBar{left:8px;right:8px;width:auto;max-width:none;gap:6px;padding:10px}#btBar b{width:100%}}
+.hroll{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:72px;padding:12px 20px;border:1px solid var(--line2);border-radius:16px;background:var(--pan);color:var(--tx);cursor:pointer}.hroll:hover{background:var(--pan2)}.hroll b{margin-left:8px;font-size:18px;font-weight:700}.hroll .tdie{transform:rotate(-8deg);transition:transform .25s}.hroll .tdie+.tdie{transform:rotate(9deg)}.hroll:hover .tdie{transform:rotate(-24deg) translateY(-3px)}.hroll:hover .tdie+.tdie{transform:rotate(26deg) translateY(-2px)}
 /* calendar */
 .calh{display:flex;align-items:center;gap:8px;margin:0 0 16px}.calh h1{flex:1}.calN svg{transform:rotate(180deg)}
 .calw{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;align-items:start}.cwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:12px;color:var(--mut);padding:0 0 6px}.cwk span{padding:0 8px}
@@ -985,7 +986,8 @@ function nextCands(){const C=[];
     if(!open.length&&!ck&&l<8)C.push({k:'l|'+s.id,sid:s.id,text:l>=2&&l<=4&&!(s.inst||[]).length?'Pick the instruments it needs':STAGE_DO[l+1],st,real:.5})});
   (album.tasks||[]).filter(t=>!t.done).forEach(t=>C.push({k:'r|'+t.id,sid:null,text:t.text,st:5,real:1,pr:t.pr||0}));return C}
 /* next up and the dice skip the one you're already on */
-const nextPool=()=>{const n=album.now&&album.now.k;return nextCands().filter(c=>c.k!==n)};
+/* a roll from Home picks from every album; anywhere else it's the open one */
+const nextPool=()=>{if(DICE.all)return doNext().map(x=>({k:x.ck||(x.song?'t|'+x.song.id+'|'+x.t.id:'r|'+x.t.id),sid:x.song?x.song.id:null,text:x.t.text,st:x.song?stokeOf(x.song):5,real:x.ck?.7:1,pr:prRank(x.t),aid:x.aid}));const n=album.now&&album.now.k;return nextCands().filter(c=>c.k!==n)};
 function nextWeight(c,M){const st=c.st;let w=M.mode==='cold'?st*st:M.mode==='hot'?(11-st)*(11-st):st;if(M.mode==='hot'&&c.sid&&c.sid===M.hot)w*=.15;if(M.mode==='cold'&&st<6)w*=.3;return w*c.real*[1,.4,2,4][c.pr||0]}
 function nextRoll(skip){const M=momentum(),C=nextPool().filter(c=>c.k!==skip);if(!C.length)return null;let sum=0;const W=C.map(c=>{const w=Math.max(.01,nextWeight(c,M));sum+=w;return w});let r=Math.random()*sum;for(let i=0;i<C.length;i++){r-=W[i];if(r<=0)return C[i]}return C[C.length-1]}
 function nextBest(){const M=momentum(),A=nextPool(),H=A.filter(c=>c.pr===3),C=H.length?H:A;if(!C.length)return null;const W=C.map(c=>nextWeight(c,M)+Math.random()*.01);let bi=0;W.forEach((w,i)=>{if(w>W[bi])bi=i});return C[bi]}
@@ -1012,13 +1014,14 @@ function keyDone(key){const [kind,a,b,d]=key.split('|'),now=Date.now();
   const M=momentum();toast(M.streak>1&&!CALM?'Nice. '+M.streak+' days in a row.':'Nice. That’s one down.')}
 function nextDone(){const c=nextCur();if(!c)return;keyDone(c.k);try{localStorage.removeItem(NXK())}catch(e){}draw(true)}
 document.addEventListener('click',e=>{const t=e.target.closest('#nuDone,#nuRoll,[data-nuopen]');if(!t)return;e.preventDefault();e.stopPropagation();
-  if(t.id==='nuDone')nextDone();else if(t.id==='nuRoll')diceOpen();
+  if(t.id==='nuDone')nextDone();else if(t.id==='nuRoll'){DICE.all=false;diceOpen()}
   else go('track',t.dataset.nuopen)},true);
 /* ---------- THE DICE: grab them, fling them around the screen, and they pick from your task list ---------- */
 const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
 let DICE={pick:null},TH=null;const DS=84;
 const pipHTML=n=>[1,2,3,4,5,6,7,8,9].map(i=>'<i'+(PIPS[n].includes(i)?' class="on"':'')+'></i>').join('');
 function dieSet(el,n){el.innerHTML=pipHTML(n);el.dataset.n=n}
+document.addEventListener('click',e=>{if(!e.target.closest('#hmRoll'))return;DICE.all=true;diceOpen();if(!TH&&($('#diceOv')||{hidden:true}).hidden)DICE.all=false});
 function diceOpen(){if(!nextPool().length){toast(nowGet()?'That’s the only thing on your list':'Add a task to any song first');return}diceThrow()}
 function diceThrow(){const o=$('#diceOv');if(o)o.hidden=true;const r6=()=>1+Math.floor(Math.random()*6);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){diceResult([r6(),r6()]);return}
@@ -1047,17 +1050,17 @@ function thFling(vx,vy){if(!TH||TH.flying)return;TH.flying=true;TH.held=false;$(
   const tick=now=>{if(!TH)return;owe+=Math.max(0,Math.min(100,now-last));last=now;let go=true;while(go&&owe>=16.6){owe-=16.6;go=step()}thPlace();if(!go){thLand();return}requestAnimationFrame(tick)};
   requestAnimationFrame(tick)}
 function thLand(){const n=TH.d.map(o=>o.n);thPlace();setTimeout(()=>{const L=$('#throwL');if(L)L.hidden=true;TH=null;diceResult(n)},350)}
-function thCancel(){if(!TH||TH.flying)return;TH=null;$('#throwL').hidden=true;document.body.classList.remove('dice-on');const b=$('#nuRoll');b&&b.focus()}
+function thCancel(){if(!TH||TH.flying)return;TH=null;$('#throwL').hidden=true;document.body.classList.remove('dice-on');DICE.all=false;const b=$('#nuRoll')||$('#hmRoll');b&&b.focus()}
 /* the dice landed: show what they picked */
-function diceResult(n){const C=nextPool(),cur=DICE.pick||nextCur(),pick=nextRoll(cur&&C.length>1?cur.k:null);if(!pick){thCancel();return}DICE.pick=pick;
+function diceResult(n){const C=nextPool(),cur=DICE.pick||(DICE.all?null:nextCur()),pick=nextRoll(cur&&C.length>1?cur.k:null);if(!pick){thCancel();return}DICE.pick=pick;
   let o=$('#diceOv');if(!o){o=document.createElement('div');o.id='diceOv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','dTask');document.body.appendChild(o)}
-  const so=pick.sid&&songs[pick.sid];
+  const so=pick.sid&&ownS(pick.sid);
   o.innerHTML='<div class="dbox"><button class="b ghost ib dx" type="button" id="dClose" aria-label="Close">'+IC.x+'</button><div class="dlab">you rolled '+n[0]+' + '+n[1]+'</div>'+
    '<div class="dmini" aria-hidden="true"><span class="tdie sm">'+pipHTML(n[0])+'</span><span class="tdie sm">'+pipHTML(n[1])+'</span></div>'+
-   '<div class="dres"><div class="dtask" id="dTask">'+esc(pick.text)+'</div><div class="dsong">'+esc(so?so.title:'Whole album')+'</div></div>'+
+   '<div class="dres"><div class="dtask" id="dTask">'+esc(pick.text)+'</div><div class="dsong">'+esc(DICE.all?whereOf(pick.aid,so):so?so.title:'Whole album')+'</div></div>'+
    '<div class="row dbtns"><button class="b pri" type="button" id="dTake">Start</button><button class="b" type="button" id="dRoll"><span class="die" aria-hidden="true">⚄</span>Roll again</button></div></div>';
   o.hidden=false;setTimeout(()=>{const b=$('#dTake');b&&b.focus()},30)}
-function diceClose(){const o=$('#diceOv');if(o)o.hidden=true;document.body.classList.remove('dice-on');DICE.pick=null;const b=$('#nuRoll');b&&b.focus()}
+function diceClose(){const o=$('#diceOv');if(o)o.hidden=true;document.body.classList.remove('dice-on');DICE.pick=null;DICE.all=false;const b=$('#nuRoll')||$('#hmRoll');b&&b.focus()}
 document.addEventListener('pointerdown',e=>{const d=e.target.closest&&e.target.closest('#tDie1,#tDie2');if(!d||!TH||TH.flying)return;e.preventDefault();d.setPointerCapture(e.pointerId);
   TH.held=true;TH.px=e.clientX;TH.py=e.clientY;TH.d.forEach(o=>{o.ox=o.x;o.oy=o.y;o.el.className='tdie held'});TH.trail=[{x:e.clientX,y:e.clientY,t:performance.now()}];$('#thHint').hidden=true});
 document.addEventListener('pointermove',e=>{if(!TH||!TH.held)return;const dx=e.clientX-TH.px,dy=e.clientY-TH.py;TH.d.forEach(o=>{o.x=o.ox+dx;o.y=o.oy+dy});
@@ -1069,7 +1072,7 @@ document.addEventListener('keydown',e=>{const L=$('#throwL');if(TH&&L&&!L.hidden
   const o=$('#diceOv');if(o&&!o.hidden&&e.key==='Escape'){e.preventDefault();diceClose()}});
 document.addEventListener('click',e=>{const o=$('#diceOv');if(!o||o.hidden)return;const t=e.target;
   if(t.closest('#dRoll'))diceThrow();
-  else if(t.closest('#dTake')){const k=DICE.pick&&DICE.pick.k;diceClose();if(k&&k[0]!=='l')nowSet(k);else{if(k)try{localStorage.setItem(NXK(),k)}catch(er){}draw(true);toast('That’s your next task')}}
+  else if(t.closest('#dTake')){const k=DICE.pick&&DICE.pick.k;diceClose();if(k&&k[0]!=='l'){nowSet(k);if(view==='today')draw(true)}else{if(k)try{localStorage.setItem(NXK(),k)}catch(er){}draw(true);toast('That’s your next task')}}
   else if(t.closest('#dClose')||t===o)diceClose()});
 /* ---------- ALBUM SETUP: a little checklist that finishes setting up a record ---------- */
 function setupSteps(){const T=tracks();return [
@@ -1724,10 +1727,10 @@ function onTheWay(){const now=today();return recList().filter(r=>(r.cur||!r.a.ar
     return withRec(r.id,()=>{const S=(Array.isArray(r.a.sched)?r.a.sched:[]).filter(x=>x.id!=='release'),nx=S.find(x=>!isDone(x));return {r,rel,d,n:tracks().length,f:tracks().length?progress().all:0,open:rel?S.filter(x=>!isDone(x)).map(x=>({x,due:addDays(rel,-7*x.weeks)})):[],nx}})})
    .filter(x=>x&&(x.d==null?x.n>0:x.d>=0)).sort((a,b)=>(a.d??1e6)-(b.d??1e6)||albWhen(b.r)-albWhen(a.r))}
 /* what's on Home. It rides along with whichever album is open, so it's the same everywhere you sign in */
-const HM0={days:0,mood:1,stat:1,streak:1,next:1,way:1,up:1,grass:1,season:''};
+const HM0={days:0,mood:1,stat:1,streak:1,next:1,dice:1,way:1,up:1,grass:1,season:''};
 const HM=()=>({...HM0,...(album.hm||{})});
 function HMset(k,v,quiet){album.hm={...(album.hm||{}),[k]:v};saveAlbum();if(!quiet)draw(true)}
-const HMN={days:'Days until release',mood:'How you’re feeling',stat:'What everybody’s up to',streak:'Streak',next:'Do next',way:'In the lab',up:'Coming up',grass:'Lawn'};
+const HMN={days:'Days until release',mood:'How you’re feeling',stat:'What everybody’s up to',streak:'Streak',next:'Do next',dice:'Dice',way:'In the lab',up:'Coming up',grass:'Lawn'};
 const homeItems=()=>[{h:'Show on Home'},...Object.entries(HMN).filter(([k])=>(LAWN_ON||k!=='grass')&&(!CALM||!['days','streak','up'].includes(k))).map(([k,n])=>({n,on:!!HM()[k],f:()=>HMset(k,HM()[k]?0:1)})),...(LAWN_ON&&HM().grass?[{h:'Season'},...[['','Follow the calendar'],...Object.entries(LSEA).map(([k,v])=>[k,v.n])].map(([k,n])=>({n,pick:(HM().season||'')===k,f:()=>HMset('season',k)}))]:[])];
 document.addEventListener('click',e=>{const b=e.target.closest('#hmB');if(!b)return;const r=b.getBoundingClientRect();popMenu(r.right,r.bottom+4,homeItems,true)});
 /* the emoji says how it's going: [emoji, headline, line under it] */
@@ -1760,6 +1763,7 @@ function vToday(V){const O=HM(),DY=O.days&&!CALM;
    (!all.length?'<button class="b pri" type="button" data-goview="tracks" data-ic="plus">Add songs</button>':
    '<div class="hmg"><div class="hmc">'+(O.next?'<section><div class="sect"><h2>Do next</h2><button type="button" class="lnkb" data-goview="todo">All tasks</button></div>'+
      (N.length?'<ul class="tdl">'+N.slice(0,6).map(taskRow).join('')+'</ul>':'<p class="mut">'+(nowGet()?'Just the one you’re on.':'Everything’s checked off. Add a task to any song.')+'</p>')+'</section>':'')+
+    (O.dice&&N.length?'<button type="button" class="hroll" id="hmRoll"><span class="tdie sm" aria-hidden="true">'+pipHTML(5)+'</span><span class="tdie sm" aria-hidden="true">'+pipHTML(3)+'</span><b>Roll for a task</b></button>':'')+
     (O.stat?statHTML():'')+'</div>'+
     '<div class="hmc">'+(O.mood?moodHTML():'')+(O.streak?streakHTML():'')+(O.way&&W.length?'<section><div class="sect"><h2>In the lab</h2><button type="button" class="lnkb" data-goview="home">All albums</button></div>'+W.slice(0,4).map(x=>{const art=artOf(x.r),due=x.nx&&x.rel?addDays(x.rel,-7*x.nx.weeks):null,pic=art?'<img src="'+art+'" alt="">':'<span class="hrn">'+IC.disc+'</span>',p=pct(x.f);
        return '<button type="button" class="hrel" data-where="'+(x.d==null?'p|':'a|')+esc(x.r.id)+'"><span class="hrd">'+(x.d==null||!DY?pic:'<b>'+(x.d||'Today')+'</b>'+(x.d?'<small>day'+(x.d===1?'':'s')+' to go</small>':''))+'</span><span style="min-width:0"><span class="hrt" style="display:block">'+esc(nm(x))+'</span><span class="hrm">'+esc(artistOf(x.r.a))+(x.rel&&DY?'<span class="ncr"> · '+esc(fmtY(x.rel))+'</span>':'')+'</span><span class="bar ncr" style="display:block"><i style="width:'+p+'%"></i></span><span class="hrm ncr">'+p+'% finished'+(x.d==null?' · Set a release date':x.nx?' · Next: '+esc(x.nx.name)+(due?', '+esc(fmt(due)):''):'')+'</span></span></button>'}).join('')+'</section>':'')+
