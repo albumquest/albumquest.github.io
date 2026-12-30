@@ -527,10 +527,22 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 .b.start{flex:none}.b.start.on,.b.start.on:hover{background:var(--acc);color:var(--accT);border-color:transparent;opacity:1!important}
 #mpop svg.pf3{color:var(--red)}#mpop svg.pf2{color:#d99a2b}#mpop svg.pf1{color:var(--blu)}
 .b.prio svg,.b.prio.on svg{color:inherit;stroke:currentColor;fill:none}.tasks li span.chip{flex:none}
-.ckl li:not(:hover):not(:focus-within) .b.start:not(.on){display:none}@media (hover:none){.ckl li .b.start:not(.on){display:inline-flex!important;opacity:1}}
+.ckl li:not(:hover):not(:focus-within) .b.start:not(.on){display:none}.ckl li .b.prio.on{opacity:1;width:30px;padding:0;font-size:0;gap:0;flex:none}@media (hover:none){.ckl li .b.start:not(.on){display:inline-flex!important;opacity:1}}
 @media (prefers-reduced-motion:reduce){.nwdot{animation:none}}
 @media (max-width:760px){#nowBar{padding:8px 10px 8px 14px}.nwin{gap:8px}.nwl{display:none}.nwt{font-size:14px}.nwb .prio{display:none}
   .tdl li,.tasks li:not(.none){flex-wrap:wrap;gap:6px 8px}.tdl .tx,.tasks li:not(.none)>span:not(.chip){flex:1 1 calc(100% - 40px)}.tdl li>input+*+*,.tasks li>input+*+*{margin-left:26px}.tdl li>input+*+*~*,.tasks li>input+*+*~*{margin-left:0}.tdl li>.del,.tasks li>[data-deltask]{margin-left:auto!important}}
+
+/* home */
+.hmg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:20px 36px;align-items:start}.hmg h2{font-size:18px}.hmg .sect{margin:0 0 6px}.hmc{display:grid;gap:30px;min-width:0}
+.hmh{margin:4px 0 26px;font-size:32px;line-height:1.15;text-wrap:balance}
+.lnkb{background:none;border:0;padding:4px 0;font-size:13px;font-weight:600;color:var(--accTx);cursor:pointer;white-space:nowrap}.lnkb:hover{text-decoration:underline}
+.hrel{display:grid;grid-template-columns:minmax(74px,auto) minmax(0,1fr);gap:4px 16px;align-items:center;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--tx);text-align:left;cursor:pointer}.hrel:hover .hrt{text-decoration:underline}
+.hrd{display:grid;justify-items:start;line-height:1}.hrd b{font-size:38px;font-weight:700;letter-spacing:-.02em;color:var(--accTx);font-variant-numeric:tabular-nums}.hrd small{font-size:12px;color:var(--mut);margin-top:4px}.hrd img,.hrd .hrn{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--pan2);display:grid;place-items:center;color:var(--dim)}
+.hrt{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hrel .bar{margin:7px 0 6px}.hrm{font-size:12px;color:var(--mut)}
+.hup{list-style:none;margin:0;padding:0}.hup li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.hup .d{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.hup .late{color:var(--red)}
+.hwk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 0}.hwk span{display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--mut)}.hwk i{width:100%;height:26px;border-radius:6px;background:var(--pan2);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}.hwk .on i{background:var(--acc);color:var(--accT)}.hwk .now{color:var(--tx);font-weight:700}
+.hsg{list-style:none;margin:0;padding:0}.hsg li{display:flex;align-items:center;gap:12px;padding:9px 8px;border-bottom:1px solid var(--line)}.hsg .tl{font-weight:600}.hsg .tx{flex:1;min-width:0}
+@media (max-width:1000px){.hmg{grid-template-columns:1fr}.hmg>.hmc:last-child{order:0}}@media (max-width:760px){.hmh{font-size:25px;margin-bottom:18px}}
 
 /* project header */
 .phead{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;align-items:end;margin:0 0 26px}
@@ -739,8 +751,9 @@ body.shv #player{left:0}
 
 <div id="app" hidden>
   <aside id="side" aria-label="Sidebar">
-    <button type="button" id="brand" title="All albums" aria-label="HAQ, go to all albums"><img class="haqlogo" src="logo.png" alt=""></button>
+    <button type="button" id="brand" title="Home" aria-label="HAQ, go to the home page"><img class="haqlogo" src="logo.png" alt=""></button>
     <div class="sgrp"><nav id="nav" aria-label="Sections" style="display:grid;gap:2px">
+      <button type="button" class="sitem" data-view="today"><span class="th" data-ic="house"></span><span class="lab">Home</span></button>
       <button type="button" class="sitem" data-view="todo"><span class="th" data-ic="check"></span><span class="lab">Tasks</span><span class="badge" id="todoN" hidden></span></button>
       <button type="button" class="sitem" data-view="home"><span class="th" data-ic="home"></span><span class="lab">Albums</span></button>
       <button type="button" class="sitem" data-view="explore"><span class="th" data-ic="compass"></span><span class="lab">Explore</span></button>
@@ -823,6 +836,7 @@ const IC={play:sv('<path d="M7 4.5v15l13-7.5z"/>',1),pause:sv('<rect x="6" y="4.
  flask:sv('<path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/><path d="M7 15h10"/>'),
  mic:sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
  edit:sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
+ house:sv('<path d="M4 11l8-7 8 7v8.500a1 1 0 0 1-1 1h-4.500v-6h-5v6H5a1 1 0 0 1-1-1z"/>'),
  home:sv('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'),
  eye:sv('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>'),
  find:sv('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),
@@ -853,8 +867,8 @@ function paintIcons(root){(root||document).querySelectorAll('[data-ic]').forEach
 /* canvas colors follow the theme */
 let CVc=null;const CV=()=>{if(CVc)return CVc;const g=getComputedStyle(document.documentElement),v=k=>g.getPropertyValue(k).trim();return CVc={off:v('--wOff'),on:v('--acc'),head:v('--head'),loop:v('--loop')||'#5fcf9b22',dim:v('--dim'),mini:v('--wOff'),mini0:v('--line')}};
 /* ---------- navigation ---------- */
-let view='home',trackId=null;
-const VIEWS={explore:vExplore,post:vPost,home:vHome,prog:vProg,sheet:vSheet,tracks:vTracks,todo:vTodo,track:vTrack,plan:vPlan,deck:vDeck,share:vShare};
+let view='today',trackId=null;
+const VIEWS={today:vToday,explore:vExplore,post:vPost,home:vHome,prog:vProg,sheet:vSheet,tracks:vTracks,todo:vTodo,track:vTrack,plan:vPlan,deck:vDeck,share:vShare};
 function go(v,arg){if(REC.on&&v!=='deck'&&!(v==='track'&&arg===REC.id))recStop();if(!(v==='track'&&arg===trackId))QT=null,['lyrics','chords'].forEach(k=>QE[k]=false),CSEL=null;if(v==='track'&&!songs[arg])v='tracks';view=VIEWS[v]?v:'home';stkEdit=null;popClose();trackId=v==='track'?arg:null;if(v==='post'&&arg!=null)XP.postId=+arg;try{history.replaceState(null,'','#'+view+(trackId?'/'+trackId:view==='post'&&XP.postId?'/'+XP.postId:''))}catch(e){}
   document.body.classList.remove('sideOpen');draw(true);window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('#nav [data-view]');if(b)go(b.dataset.view)});
@@ -864,11 +878,11 @@ function onLoaded(){if(view==='deck')draw(true);else if(view==='track'){drawBig(
 function drawSide(){
   $$('#nav [data-view]').forEach(b=>b.setAttribute('aria-current',(b.dataset.view===view||(view==='track'&&b.dataset.view==='tracks')||(view==='post'&&b.dataset.view==='explore'))?'page':'false'));
   const R=recList().filter(r=>r.cur||!r.a.archived).sort((x,y)=>x.cur?-1:y.cur?1:(y.a.created||0)-(x.a.created||0));
-  $('#recNav').innerHTML=R.map(r=>'<button type="button" class="sitem" data-sw="'+esc(r.id)+'"'+(r.cur&&view!=='home'?' aria-current="true"':'')+' data-cur="'+(r.cur?1:0)+'"><span class="th">'+(artOf(r)?'<img src="'+artOf(r)+'" alt="">':IC.disc)+'</span><span class="lab">'+esc(r.a.title||'Untitled record')+'</span></button>').join('')+
+  $('#recNav').innerHTML=R.map(r=>'<button type="button" class="sitem" data-sw="'+esc(r.id)+'"'+(r.cur&&!['home','today','todo'].includes(view)?' aria-current="true"':'')+' data-cur="'+(r.cur?1:0)+'"><span class="th">'+(artOf(r)?'<img src="'+artOf(r)+'" alt="">':IC.disc)+'</span><span class="lab">'+esc(r.a.title||'Untitled record')+'</span></button>').join('')+
    '<button type="button" class="sitem" id="recNew"><span class="th">'+IC.plus+'</span><span class="lab">New album</span></button>';
-  $('#mobT').textContent=view==='home'?'Albums':view==='todo'?'Tasks':album.title||'Untitled album';
+  $('#mobT').textContent=view==='home'?'Albums':view==='todo'?'Tasks':view==='today'?'Home':album.title||'Untitled album';
   $('#navAlb').textContent=album.title||'Untitled album';
-  const n=everyTask().filter(t=>!t.done).length,bd=$('#todoN');bd.hidden=!n;bd.textContent=n;drawNow();
+  const n=everyTask().filter(t=>!t.done&&!t.later).length,bd=$('#todoN');bd.hidden=!n;bd.textContent=n;drawNow();
 }
 document.addEventListener('click',e=>{if(e.target.closest('#menuBtn'))document.body.classList.add('sideOpen');else if(e.target.id==='scrim')document.body.classList.remove('sideOpen');else if(e.target.closest('#mobUp')){pickFor=null;$('#fileIn').click()}
   else if(e.target.closest('#pLeft')&&P.id&&ownS(P.id)){const pid=P.id,al=playAlb();if(al!==album.id)switchRec(al,null,true);go('track',pid)}else if(e.target.closest('#pBack'))seekTo(pos()-10);else if(e.target.closest('#pFwd'))seekTo(pos()+10)});
@@ -907,9 +921,12 @@ function momentum(){const L=doneLog(),days=new Set(L.map(x=>dayKey(x.at))),D=864
   const mode=idle==null||idle>=3?'cold':(streak>=4||run>=3)?'hot':'warm';return {streak,idle,run,hot,mode,today:days.has(dayKey(now))}}
 /* everything you could do next: your tasks, then the checklist for where each song is, then just moving it to the next stage */
 const STAGE_DO=['','Finish writing it','Make a demo','Start tracking','Finish tracking','Start the mix','Finish the mix','Send it out for mastering','Get the master back'];
-function nextCands(){const C=[],secFor=l=>l<2?0:l<=4?1:l<=6?2:3;
+const secFor=l=>l<2?0:l<=4?1:l<=6?2:3;
+/* the step a song is on: the section for its stage, or the next one with something left in it */
+function stepOf(s,L){const at=secFor(lvlOf(s)),has=x=>x.items.some(i=>!i.d);return L.slice(at).find(has)||L.slice(0,at).reverse().find(has)||null}
+function nextCands(){const C=[];
   tracks().forEach(s=>{const st=stokeOf(s),open=(s.tasks||[]).filter(t=>!t.done);open.forEach(t=>C.push({k:'t|'+s.id+'|'+t.id,sid:s.id,text:t.text,st,real:1,pr:t.pr||0}));
-    const l=lvlOf(s),sec=ckOf(s,'s')[secFor(l)];let ck=0;if(sec&&!open.length)sec.items.filter(i=>!i.d).slice(0,3).forEach(i=>{ck++;C.push({k:'c|'+s.id+'|'+sec.id+'|'+i.id,sid:s.id,text:i.t,st,real:.7})});
+    const l=lvlOf(s),sec=ckOf(s,'s')[secFor(l)];let ck=0;ckOf(s,'s').forEach(x=>{let n=0;x.items.forEach(i=>{if(i.d)return;const nx=x===sec&&!open.length&&n++<3;if(!nx&&!(i.pr>1))return;ck++;C.push({k:'c|'+s.id+'|'+x.id+'|'+i.id,sid:s.id,text:i.t,st,real:.7,pr:i.pr||0})})});
     if(!open.length&&!ck&&l<8)C.push({k:'l|'+s.id,sid:s.id,text:l>=2&&l<=4&&!(s.inst||[]).length?'Pick the instruments it needs':STAGE_DO[l+1],st,real:.5})});
   (album.tasks||[]).filter(t=>!t.done).forEach(t=>C.push({k:'r|'+t.id,sid:null,text:t.text,st:5,real:1,pr:t.pr||0}));return C}
 /* next up and the dice skip the one you're already on */
@@ -935,7 +952,7 @@ function nextHTML(){if(!tracks().length)return '';const c=nextCur(),M=momentum()
 function keyDone(key){const [kind,a,b,d]=key.split('|'),now=Date.now();
   if(kind==='t'){const w=tdFind(a+'|'+b),t=w&&w.t;if(t){t.done=true;t.doneAt=now;w.save()}}
   else if(kind==='r'){const t=recTask(a);if(t){t.done=true;t.doneAt=now;saveAlbum()}}
-  else if(kind==='c'){const w=ckAt(a),sec=w&&w.L.find(x=>x.id===b),it=sec&&sec.items.find(x=>x.id===d);if(it){it.d=true;it.dAt=now;if(!Array.isArray(w.o.check))w.o.check=w.L;w.save()}}
+  else if(kind==='c'){const w=ckOwner(a),sec=w&&w.L.find(x=>x.id===b),it=sec&&sec.items.find(x=>x.id===d);if(it){it.d=true;it.dAt=now;if(!Array.isArray(w.o.check))w.o.check=w.L;w.save()}}
   const M=momentum();toast(M.streak>1&&!CALM?'Nice. '+M.streak+' days in a row.':'Nice. That’s one down.')}
 function nextDone(){const c=nextCur();if(!c)return;keyDone(c.k);try{localStorage.removeItem(NXK())}catch(e){}draw(true)}
 document.addEventListener('click',e=>{const t=e.target.closest('#nuDone,#nuRoll,[data-nuopen]');if(!t)return;e.preventDefault();e.stopPropagation();
@@ -1103,7 +1120,7 @@ function dlSong(s){const v=curVer(s);if(!v)return;const a=document.createElement
 /* ---------- HOME: every album, like Samply's library ---------- */
 const ART={},ARTQ={};
 const artOf=r=>r.cur?COVER:(typeof r.a.cover==='string'&&/^data:image\//.test(r.a.cover)?r.a.cover:ART[r.id]||'');
-function artFetch(){recList().forEach(r=>{if(r.cur||ART[r.id]!=null||ARTQ[r.id])return;ARTQ[r.id]=1;rpc('aq_art_get',r.id==='main'?{p_token:token()}:{p_token:token(),p_album:r.id}).then(a=>{ART[r.id]=typeof a==='string'&&/^data:image\//.test(a)?a:'';if(ART[r.id]){if(view==='home')draw(false);else drawSide()}}).catch(()=>{}).finally(()=>{delete ARTQ[r.id]})})}
+function artFetch(){recList().forEach(r=>{if(r.cur||ART[r.id]!=null||ARTQ[r.id])return;ARTQ[r.id]=1;rpc('aq_art_get',r.id==='main'?{p_token:token()}:{p_token:token(),p_album:r.id}).then(a=>{ART[r.id]=typeof a==='string'&&/^data:image\//.test(a)?a:'';if(ART[r.id]){if(view==='home'||view==='today')draw(false);else drawSide()}}).catch(()=>{}).finally(()=>{delete ARTQ[r.id]})})}
 const HS=lsGet('aqHome',{sort:'recent',list:0});let albQ='',archOpen=false;
 const hsSet=(k,v)=>{HS[k]=v;lsSet('aqHome',HS);draw(true)};
 const albWhen=r=>Math.max(r.a.opened||0,r.a.created||0,...recSongs(r.id).map(s=>upAt(s)||s.created||0));
@@ -1133,7 +1150,7 @@ document.addEventListener('toggle',e=>{if(e.target.id==='archF')archOpen=e.targe
 document.addEventListener('click',e=>{if(e.target.closest('#aLay')){hsSet('list',HS.list?0:1);return}
   const m=e.target.closest('[data-amenu]');if(m){const r=m.getBoundingClientRect(),id=m.dataset.amenu;popMenu(r.right,r.bottom+4,()=>albItems(id),true);return}
   const p=e.target.closest('[data-aplay]');if(p){const id=p.dataset.aplay;if(P.id&&playAlb()===id){toggle();draw(true);return}const f=sortRows(recSongs(id).filter(s=>s.inAlbum).sort((a,b)=>(a.order??0)-(b.order??0))).find(s=>curVer(s));if(f)load(f.id,true).then(()=>{if(view==='home')draw(true)})}
-  if(e.target.closest('#brand'))go('home')});
+  if(e.target.closest('#brand'))go('today')});
 /* the playhead on the playing song's waveform in the track list: played part full strength, the rest faded */
 let mhEl=null;
 function miniHead(){const s=!SHV&&view==='tracks'&&curSong(),d=s&&(P.buf?P.buf.duration:(curVer(s)||{}).dur)||0,t=BG.on?BG.el.currentTime:P.buf?pos():0,show=d&&(isOn()||t>0||P.loading);
@@ -1171,7 +1188,7 @@ const dropFor=()=>view==='track'&&songs[trackId]&&!(songs[trackId].audio||[]).le
    if(!F.length){toast('Those aren’t audio files');return}addFiles(F,dropFor())})}
 async function addFiles(F,forSong){
   const say=(m,k)=>{const el=$('#upMsg')||$('#libMsg');if(el){el.className='err'+(k==='bad'?'':' ok');el.textContent=m}else toast(m)};
-  if(view==='home')go('tracks');let n=0;const made=[],vers=[];
+  if(view==='home'||view==='today'||view==='todo')go('tracks');let n=0;const made=[],vers=[];
   for(let i=0;i<F.length;i++){const f=F[i],tag=F.length>1?'('+(i+1)+' of '+F.length+') ':'';
     let id=forSong;if(!id){const k=norm(cleanTitle(f.name));const hit=list().find(s=>norm(s.title)===k&&k);id=hit?hit.id:newSong(cleanTitle(f.name));if(!hit&&view==='tracks')draw(true)}
     const ok=await uploadAudio(id,f,(m,k)=>say(tag+m,k));if(!ok)break;n++;if(!forSong){const o=ownS(id),L=(o.audio||[]).length>1?vers:made;if(!L.includes(o.title))L.push(o.title)}}
@@ -1560,11 +1577,14 @@ const ckSum=L=>{const [a,b]=ckCount(L);return b?a+' of '+b:''};
 function ckHTML(L,own){
   return L.map(sec=>{const a=sec.items.filter(i=>i.d).length,b=sec.items.length,k=own+'|'+sec.id;
     return '<div class="ck"><div class="ckh"><input class="cksn" value="'+esc(sec.name)+'" data-cksn="'+esc(k)+'" maxlength="40" aria-label="Section name"><span class="n">'+a+'/'+b+'</span><span class="bar" aria-hidden="true"><i style="width:'+(b?a/b*100:0)+'%"></i></span><button class="b ghost ib sm" type="button" data-cksdel="'+esc(k)+'" aria-label="Remove the '+esc(sec.name)+' section">'+IC.x+'</button></div>'+
-     '<ul class="ckl">'+sec.items.map(i=>'<li class="'+(i.d?'done':'')+'"><input type="checkbox" data-ck="'+esc(k+'|'+i.id)+'"'+(i.d?' checked':'')+' aria-label="'+esc(i.t.trim()||'Untitled')+' done"><input class="ckt" value="'+esc(i.t)+'" data-ckt="'+esc(k+'|'+i.id)+'" maxlength="100" aria-label="Edit '+esc(i.t.trim()||'item')+'"'+(i.inst?' title="From the instruments you picked"':'')+'>'+(i.d?'':startBtn('c|'+k+'|'+i.id,i.t.trim()||'Untitled'))+'<button class="b ghost ib sm" type="button" data-ckdel="'+esc(k+'|'+i.id)+'" aria-label="Remove '+esc(i.t)+'">'+IC.x+'</button></li>').join('')+'</ul>'+(sec.rec&&!sec.items.length?'<p class="dim" style="font-size:12px;margin:4px 0 6px">Pick instruments for this song and each one gets a box here.</p>':'')+
+     '<ul class="ckl">'+sec.items.map(i=>'<li class="'+(i.d?'done':'')+'"><input type="checkbox" data-ck="'+esc(k+'|'+i.id)+'"'+(i.d?' checked':'')+' aria-label="'+esc(i.t.trim()||'Untitled')+' done"><input class="ckt" value="'+esc(i.t)+'" data-ckt="'+esc(k+'|'+i.id)+'" maxlength="100" aria-label="Edit '+esc(i.t.trim()||'item')+'"'+(i.inst?' title="From the instruments you picked"':'')+'>'+(i.pr&&!i.d?prioBtn('c|'+k+'|'+i.id,i):'')+(i.d?'':startBtn('c|'+k+'|'+i.id,i.t.trim()||'Untitled'))+'<button class="b ghost ib sm" type="button" data-ckdel="'+esc(k+'|'+i.id)+'" aria-label="Remove '+esc(i.t)+'">'+IC.x+'</button></li>').join('')+'</ul>'+(sec.rec&&!sec.items.length?'<p class="dim" style="font-size:12px;margin:4px 0 6px">Pick instruments for this song and each one gets a box here.</p>':'')+
      '<form class="ckadd" data-ckadd="'+esc(k)+'"><label class="sr" for="cka'+esc(sec.id)+'">Add to '+esc(sec.name)+'</label><input id="cka'+esc(sec.id)+'" placeholder="Add to '+esc(sec.name)+'" maxlength="100" autocomplete="off"></form></div>'}).join('')+
    '<form class="ckadd" data-cknew="'+esc(own)+'"><label class="sr" for="ckn'+esc(own)+'">New section</label><input id="ckn'+esc(own)+'" placeholder="New section, like Vinyl or Music video" maxlength="40" autocomplete="off"><button class="b sm" type="submit" data-ic="plus">Section</button></form>';
 }
-function ckOwner(own){if(own==='rec')return {o:album,L:ckOf(album,'r'),save:()=>saveAlbum()};const s=songs[own];if(!s)return null;return {o:s,L:ckOf(s,'s'),save:()=>saveSong(s.id,0)}}
+/* any song or album, open or not. A song's boxes depend on its own album's instruments, so its album stands in while they're read */
+function withAlb(id,f){const r=id===album.id?null:recOf(id);if(id!==album.id&&!r)return null;const keep=album;if(r)album=r.a;try{return f()}finally{album=keep}}
+function ckOwner(own){const m=/^rec@(.+)$/.exec(own);if(own==='rec'||m){const r=m?recOf(m[1]):{a:album};return r?{o:r.a,L:ckOf(r.a,'r'),save:()=>saveAlbum()}:null}
+  const s=ownS(own),L=s&&withAlb(songAlb(s),()=>ckOf(s,'s'));return L?{o:s,L,save:()=>shelfSave(s)}:null}
 document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&(t.dataset.ckt||t.dataset.cksn);if(!k)return;const [own,sid,iid]=k.split('|'),w=ckOwner(own);if(!w)return;const sec=w.L.find(x=>x.id===sid);if(!sec)return;
   if(t.dataset.cksn){const v=t.value.trim();if(!v){t.value=sec.name;return}sec.name=v}else{const it=sec.items.find(x=>x.id===iid);if(!it)return;it.t=t.value.slice(0,100)}
   if(!Array.isArray(w.o.check))w.o.check=w.L;w.save();drawNow()},true);
@@ -1588,17 +1608,14 @@ const whereOf=(aid,s)=>{const r=recOf(aid),a=r?r.a:{};return [artistOf(a),a.titl
 const recTask=id=>{for(const r of recList()){const t=(r.a.tasks||[]).find(x=>x.id===id);if(t)return t}return null};
 const recTaskAlb=id=>(recList().find(r=>(r.a.tasks||[]).some(x=>x.id===id))||{}).id;
 const nowKey=k=>k.replace(/^c\|rec\|/,'c|rec@'+album.id+'|');
-/* checklists on albums that aren't open are read as saved, never rebuilt */
-function ckAt(own){const m=/^rec@(.+)$/.exec(own);if(own==='rec'||(m&&m[1]===album.id))return ckOwner('rec');if(songs[own])return ckOwner(own);
-  const r=m&&recOf(m[1]),o=m?r&&r.a:SHELFS[own];return o&&Array.isArray(o.check)?{o,L:o.check,save:()=>m?saveAlbum():shelfSave(o)}:null}
 const shelfSave=s=>{if(!songs[s.id])s.alb=s.alb||'main';saveSong(s.id,0)};
 function goSong(id){const s=ownS(id);if(!s)return;const al=songAlb(s);if(al!==album.id)switchRec(al,null,true);go('track',id)}
 function goAlb(id){if(id!==album.id)switchRec(id);else go('tracks')}
-document.addEventListener('click',e=>{const b=e.target.closest("[data-where]");if(!b)return;const [k,id]=b.dataset.where.split('|');k==='s'?goSong(id):goAlb(id)});
+document.addEventListener('click',e=>{const b=e.target.closest("[data-where]");if(!b)return;const [k,id]=b.dataset.where.split('|');k==='s'?goSong(id):k==='p'?goPlan(id):goAlb(id)});
 function nowGet(){const k=album&&album.now&&album.now.k;if(!k)return null;const [kind,a,b,d]=k.split('|');let text,s=null,pr=0,aid=album.id;
   if(kind==='t'){s=ownS(a);const t=s&&(s.tasks||[]).find(x=>x.id===b);if(!t||t.done)return null;text=t.text;pr=t.pr||0}
   else if(kind==='r'){const t=recTask(a);if(!t||t.done)return null;aid=recTaskAlb(a);text=t.text;pr=t.pr||0}
-  else if(kind==='c'){const w=ckAt(a),it=w&&((w.L.find(x=>x.id===b)||{}).items||[]).find(x=>x.id===d);if(!it||it.d)return null;text=String(it.t).trim()||'Untitled';if(a.slice(0,3)==='rec')aid=a.slice(4);else s=ownS(a)}
+  else if(kind==='c'){const w=ckOwner(a),it=w&&((w.L.find(x=>x.id===b)||{}).items||[]).find(x=>x.id===d);if(!it||it.d)return null;text=String(it.t).trim()||'Untitled';pr=it.pr||0;if(a.slice(0,3)==='rec')aid=a.slice(4);else s=ownS(a)}
   else return null;if(s)aid=songAlb(s);return {k,text,s,pr,aid}}
 const whereBtn=(aid,s)=>'<button type="button" class="tsub" data-where="'+esc(s?'s|'+s.id:'a|'+aid)+'" title="Open '+esc(s?s.title:'the album')+'">'+esc(whereOf(aid,s))+'</button>';
 /* the bar names the song plainly, then the album */
@@ -1610,8 +1627,8 @@ function drawNow(){const el=$('#nowBar'),n=nowGet();if(!el)return;
   $$('.start[data-start]').forEach(b=>{const on=!!n&&nowKey(b.dataset.start)===n.k;if(b.classList.contains('on')===on)return;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'In progress':'Start'})}
 const startBtn=(k,text)=>{const on=(nowGet()||{}).k===nowKey(k);return '<button type="button" class="b sm start'+(on?' on':'')+'" data-start="'+esc(k)+'" aria-pressed="'+on+'" aria-label="Work on: '+esc(text)+'">'+(on?'In progress':'Start')+'</button>'};
 /* redraw the page behind the bar, but never one you're recording or mixing on */
-function nowRedraw(k){drawSide();if(REC.on)return;if(view==='track'&&k[0]!=='c'){drawSongTasks();drawFeed()}else if(['tracks','todo','prog','track','plan'].includes(view))draw(true)}
-function nowSet(k){k=nowKey(k);const [kind,a]=k.split('|');if(kind==='c'){const w=ckAt(a);if(!w)return;if(!Array.isArray(w.o.check)){w.o.check=w.L;w.save()}}
+function nowRedraw(k){drawSide();if(REC.on)return;if(view==='track'&&k[0]!=='c'){drawSongTasks();drawFeed()}else if(['tracks','todo','today','prog','track','plan'].includes(view))draw(true)}
+function nowSet(k){k=nowKey(k);const [kind,a]=k.split('|');if(kind==='c'){const w=ckOwner(a);if(!w)return;if(!Array.isArray(w.o.check)){w.o.check=w.L;w.save()}}
   album.now={k,at:Date.now()};saveAlbum();drawSide();if(view==='tracks')draw(true)}
 function nowClear(){delete album.now;saveAlbum()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-start],#nwGo,#nwDone,#nwStop,[data-prio]');if(!t)return;
@@ -1624,10 +1641,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-start],#nw
 
 /* ---------- PRIORITY: high, medium, low or none ---------- */
 const PRN=['None','Low','Medium','High'],prRank=t=>[0,1,2,3][t.pr]||0;
-const prioBtn=(k,t)=>{const p=prRank(t);return '<button type="button" class="b ghost ib sm prio'+(p?' on p'+p:'')+'" data-prio="'+esc(k)+'" aria-haspopup="menu" title="Set priority" aria-label="Priority for '+esc(t.text)+': '+PRN[p]+'">'+IC.flag+(p?PRN[p]:'')+'</button>'};
-function prioMenu(b){const k=b.dataset.prio,w=tdFind(k);if(!w||!w.t)return;const r=b.getBoundingClientRect();
-  popMenu(r.right,r.bottom+4,()=>[{h:'Priority'},...[3,2,1,0].map(p=>({n:PRN[p],ic:p?'flag':'x',pick:prRank(w.t)===p,f:()=>{const x=tdFind(k);if(!x||!x.t)return;if(p)x.t.pr=p;else delete x.t.pr;x.save();try{localStorage.removeItem(NXK())}catch(e){}
-    if(view==='track')drawSongTasks();else draw(true);drawNow();const f=document.querySelector('[data-prio="'+CSS.escape(k)+'"]');if(f)f.focus()}}))],true);
+const prioBtn=(k,t)=>{const p=prRank(t);return '<button type="button" class="b ghost ib sm prio'+(p?' on p'+p:'')+'" data-prio="'+esc(k)+'" aria-haspopup="menu" title="Set priority" aria-label="Priority for '+esc(t.text||t.t)+': '+PRN[p]+'">'+IC.flag+(p?PRN[p]:'')+'</button>'};
+function prioFind(k){if(k.slice(0,2)!=='c|')return tdFind(k);const [,own,sid,iid]=k.split('|'),w=ckOwner(own);if(!w)return null;return {t:((w.L.find(x=>x.id===sid)||{}).items||[]).find(x=>x.id===iid),save:()=>{if(!Array.isArray(w.o.check))w.o.check=w.L;w.save()}}}
+function prioMenu(b){const k=b.dataset.prio,w=prioFind(k);if(!w||!w.t)return;const r=b.getBoundingClientRect();
+  popMenu(r.right,r.bottom+4,()=>[{h:'Priority'},...[3,2,1,0].map(p=>({n:PRN[p],ic:p?'flag':'x',pick:prRank(w.t)===p,f:()=>{const x=prioFind(k);if(!x||!x.t)return;if(p)x.t.pr=p;else delete x.t.pr;x.save();try{localStorage.removeItem(NXK())}catch(e){}
+    if(view==='track'&&k[0]!=='c')drawSongTasks();else draw(true);drawNow();const f=document.querySelector('[data-prio="'+CSS.escape(k)+'"]');if(f)f.focus()}}))],true);
   $$('#mpop svg').forEach((v,i)=>v.classList.add('pf'+(3-i)))}
 
 /* ---------- TASKS: one list for the whole record ---------- */
@@ -1635,12 +1653,54 @@ const TDS=lsGet('aqTd',{sort:'prio'});
 let todoF='open',relOpen=false;
 document.addEventListener('toggle',e=>{if(e.target.id==='relCk')relOpen=e.target.open},true);
 function allTasks(){const out=(album.tasks||[]).map(t=>({t,song:null}));list().forEach(s=>(s.tasks||[]).forEach(t=>out.push({t,song:s})));return out.map(x=>Object.assign({done:!!x.t.done},x))}
+/* ---------- HOME: what to do next, how long you've got, and what you were just working on, across every album ---------- */
+/* read another album with the same code that reads the open one */
+function withRec(id,f){if(id===album.id)return f();const r=recOf(id);if(!r)return null;const keep=songs,S={};recSongs(id).forEach(s=>{s.alb=s.alb||id;S[s.id]=s});return withAlb(id,()=>{songs=S;try{return f()}finally{songs=keep}})}
+/* high priority, then what's due, then typed tasks, then one box from each song before a second from any, songs you're stoked on first */
+function doNext(){const now=album.now&&album.now.k,seen={},due=x=>{const d=parse(x.t.due);return d&&!CALM?+d:9e15};
+  return everyTask().filter(x=>!x.done&&!x.later&&!(x.ahead&&!x.t.pr)&&nowKey(x.ck||(x.song?'t|'+x.song.id+'|'+x.t.id:'r|'+x.t.id))!==now).map(x=>{const k=x.song?x.song.id:'';x.n=x.ck?seen[k]=(seen[k]||0)+1:0;return x})
+   .sort((a,b)=>prRank(b.t)-prRank(a.t)||due(a)-due(b)||a.n-b.n||(b.song?stokeOf(b.song):5)-(a.song?stokeOf(a.song):5))}
+/* albums still on the way: the soonest release first, then the ones with no date */
+function onTheWay(){const now=today();return recList().filter(r=>(r.cur||!r.a.archived)).map(r=>{const rel=parse(r.a.release),d=rel?dayDiff(now,rel):null;
+    return withRec(r.id,()=>{const S=(Array.isArray(r.a.sched)?r.a.sched:[]).filter(x=>x.id!=='release'),nx=S.find(x=>!isDone(x));return {r,rel,d,n:tracks().length,f:tracks().length?progress().all:0,open:rel?S.filter(x=>!isDone(x)).map(x=>({x,due:addDays(rel,-7*x.weeks)})):[],nx}})})
+   .filter(x=>x&&(x.d==null?x.n>0:x.d>=0)).sort((a,b)=>(a.d??1e6)-(b.d??1e6)||albWhen(b.r)-albWhen(a.r))}
+function vToday(V){
+  const N=doNext(),W=onTheWay(),now=today(),soon=W.find(x=>x.d!=null),all=list().concat(Object.values(SHELFS)),nm=x=>x.r.a.title||'Untitled album';
+  const head=!all.length?'Add some songs and HAQ will tell you what’s left':soon&&!CALM?(soon.d===0?esc(nm(soon))+' is out today':soon.d+' day'+(soon.d===1?'':'s')+' until '+esc(nm(soon))+' comes out'):N.length?N.length+' thing'+(N.length===1?'':'s')+' to work on':'Nothing left on your lists';
+  /* the next three weeks: plan milestones and tasks with a due date */
+  const up=[];W.forEach(x=>x.open.slice(0,2).forEach((o,i)=>{const n=dayDiff(now,o.due);if(n<=21&&(n>=0||!i))up.push({d:o.due,n,t:o.x.name,sub:whereOf(x.r.id),where:'p|'+x.r.id})}));W.forEach(x=>{if(x.d!=null&&x.d<=21)up.push({d:x.rel,n:x.d,t:'Release day',sub:whereOf(x.r.id),where:'p|'+x.r.id})});
+  everyTask().forEach(x=>{const d=parse(x.t.due);if(!d||x.done)return;const n=dayDiff(now,d);if(n<=21)up.push({d,n,t:x.t.text,sub:whereOf(x.aid,x.song),where:x.song?'s|'+x.song.id:'a|'+x.aid})});up.sort((a,b)=>a.d-b.d);
+  const days={};everyTask().forEach(x=>{if(x.done&&x.t.doneAt){const k=dayKey(x.t.doneAt);days[k]=(days[k]||0)+1}});const wk=[...Array(7)].map((_,i)=>addDays(now,i-6)),wkN=wk.reduce((n,d)=>n+(days[dayKey(d)]||0),0);
+  const rec=all.filter(s=>upAt(s)&&recOf(songAlb(s))&&!(recOf(songAlb(s)).a.archived&&songAlb(s)!==album.id)).sort((a,b)=>upAt(b)-upAt(a)).slice(0,4);
+  V.innerHTML='<div class="kicker">'+esc(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</div><h1 class="hmh">'+head+'</h1>'+
+   (!all.length?'<button class="b pri" type="button" data-goview="tracks" data-ic="plus">Add songs</button>':
+   '<div class="hmg"><div class="hmc"><section><div class="sect"><h2>Do next</h2><button type="button" class="lnkb" data-goview="todo">All tasks</button></div>'+
+     (N.length?'<ul class="tdl">'+N.slice(0,6).map(taskRow).join('')+'</ul>':'<p class="mut">'+(nowGet()?'Just the one you’re on.':'Everything’s checked off. Add a task to any song.')+'</p>')+'</section>'+
+    (rec.length?'<section><div class="sect"><h2>Latest uploads</h2></div><ul class="hsg">'+rec.map(s=>'<li><button type="button" class="b ib sm" data-hplay="'+esc(s.id)+'" aria-label="Play '+esc(s.title)+'">'+(P.id===s.id&&P.playing?IC.pause:IC.play)+'</button><div class="tx"><span class="tl">'+esc(s.title)+'</span><button type="button" class="tsub" data-where="s|'+esc(s.id)+'">'+esc(whereOf(songAlb(s)))+'</button></div><span class="dim" style="font-size:12px;white-space:nowrap">'+esc(fmt(new Date(upAt(s))))+'</span></li>').join('')+'</ul></section>':'')+'</div>'+
+    '<div class="hmc">'+(W.length?'<section><div class="sect"><h2>On the way</h2><button type="button" class="lnkb" data-goview="home">All albums</button></div>'+W.slice(0,4).map(x=>{const art=artOf(x.r),due=x.nx&&x.rel?addDays(x.rel,-7*x.nx.weeks):null,pic=art?'<img src="'+art+'" alt="">':'<span class="hrn">'+IC.disc+'</span>',p=pct(x.f);
+       return '<button type="button" class="hrel" data-where="'+(x.d==null?'p|':'a|')+esc(x.r.id)+'"><span class="hrd">'+(x.d==null||CALM?pic:'<b>'+(x.d||'Today')+'</b>'+(x.d?'<small>day'+(x.d===1?'':'s')+' to go</small>':''))+'</span><span style="min-width:0"><span class="hrt" style="display:block">'+esc(nm(x))+'</span><span class="hrm">'+esc(artistOf(x.r.a))+(x.rel?'<span class="ncr"> · '+esc(fmtY(x.rel))+'</span>':'')+'</span><span class="bar ncr" style="display:block"><i style="width:'+p+'%"></i></span><span class="hrm ncr">'+p+'% finished'+(x.d==null?' · Set a release date':x.nx?' · Next: '+esc(x.nx.name)+(due?', '+esc(fmt(due)):''):'')+'</span></span></button>'}).join('')+'</section>':'')+
+     (up.length?'<section class="ncr"><div class="sect"><h2>Coming up</h2></div><ul class="hup">'+up.slice(0,6).map(u=>'<li><span class="d'+(u.n<0?' late':'')+'">'+(u.n===0?'Today':u.n===1?'Tomorrow':esc(fmt(u.d)))+'</span><div style="min-width:0"><span>'+esc(u.t)+(u.n<0?' <span class="dim">(past due)</span>':'')+'</span><button type="button" class="tsub" data-where="'+esc(u.where)+'">'+esc(u.sub)+'</button></div></li>').join('')+'</ul></section>':'')+
+     '<section class="ncr"><div class="sect"><h2>Last 7 days</h2><span class="dim" style="font-size:13px">'+wkN+' done</span></div><div class="hwk">'+wk.map((d,i)=>{const n=days[dayKey(d)]||0;return '<span class="'+(n?'on':'')+(i===6?' now':'')+'"><i>'+(n||'')+'</i>'+d.toLocaleDateString('en-US',{weekday:'short'}).slice(0,2)+'</span>'}).join('')+'</div></section>'+
+    '</div></div>');
+  artFetch()}
+function goPlan(id){if(id!==album.id)switchRec(id,null,true);go('plan')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hplay]');if(!b)return;const id=b.dataset.hplay;if(P.id===id){toggle();draw(true)}else load(id,true).then(()=>{if(view==='today')draw(true)})});
 /* the Tasks page covers every album that isn't archived */
-function everyTask(){const out=[],live=recList().filter(r=>r.cur||!r.a.archived);live.forEach(r=>{(r.a.tasks||[]).forEach(t=>out.push({t,song:null,aid:r.id}));recSongs(r.id).forEach(s=>(s.tasks||[]).forEach(t=>out.push({t,song:s,aid:r.id})))});return out.map(x=>Object.assign({done:!!x.t.done},x))}
+function everyTask(){const out=[],now=album.now&&album.now.k,add=(L,own,song,aid)=>{const step=song&&stepOf(song,L),at=song&&L[secFor(lvlOf(song))],ahead=!!at&&at.rec&&!at.items.length;/* no instruments picked yet, so mixing isn't really next */
+    L.forEach(sec=>sec.items.forEach(i=>{const k='c|'+own+'|'+sec.id+'|'+i.id;out.push({t:{id:i.id,text:String(i.t).trim()||'Untitled',done:i.d,doneAt:i.dAt,pr:i.pr,at:9e15},song,aid,ck:k,ahead,later:!i.d&&sec!==step&&!i.pr&&nowKey(k)!==now})}))};
+  recList().filter(r=>r.cur||!r.a.archived).sort((x,y)=>x.cur?-1:y.cur?1:0).forEach(r=>{(r.a.tasks||[]).forEach(t=>out.push({t,song:null,aid:r.id}));
+    recSongs(r.id).slice().sort((a,b)=>(a.order??0)-(b.order??0)).forEach(s=>{(s.tasks||[]).forEach(t=>out.push({t,song:s,aid:r.id}));if(s.inAlbum){const w=ckOwner(s.id);if(w)add(w.L,s.id,s,r.id)}});
+    const own=r.cur?'rec':'rec@'+r.id,w=ckOwner(own);if(w)add(w.L,own,null,r.id)});
+  return out.map(x=>Object.assign({done:!!x.t.done},x))}
 function dueChip(t){const d=parse(t.due);if(!d)return '';const n=dayDiff(today(),d),late=!t.done&&n<0;
  return '<span class="ncr chip'+(late?' late':!t.done&&n<=3?' soon':'')+'" title="Due '+esc(fmtY(d))+'">'+(t.done?fmt(d):n===0?'Today':n===1?'Tomorrow':n<0?Math.abs(n)+'d late':n<7?d.toLocaleDateString('en-US',{weekday:'short'}):fmt(d))+'</span>'}
+function taskRow(x){
+    const k=(x.song?x.song.id:x.aid===album.id?'rec':'rec@'+x.aid)+'|'+x.t.id;
+    return '<li class="'+(x.done?'done':'')+'"><input type="checkbox" '+(x.ck?'data-ck="'+esc(x.ck.slice(2)):'data-td="'+esc(k))+'"'+(x.done?' checked':'')+' aria-label="Done: '+esc(x.t.text)+'"><div class="tx"><span class="tl">'+esc(x.t.text)+'</span>'+whereBtn(x.aid,x.song)+'</div>'+(x.song&&songs[x.song.id]?tAt(x.song,x.t):'')+dueChip(x.t)+
+      prioBtn(x.ck||k,x.t)+(x.done?'':startBtn(x.ck?x.ck:x.song?'t|'+k:'r|'+x.t.id,x.t.text))+
+      '<button class="b ghost ib sm del" type="button" '+(x.ck?'data-ckdel="'+esc(x.ck.slice(2)):'data-tddel="'+esc(k))+'" aria-label="Remove '+esc(x.t.text)+'">'+IC.x+'</button></li>'}
 function vTodo(V){
-  const A=everyTask(),open=A.filter(x=>!x.done),now=today(),wk=Date.now()-7*864e5,doneWk=A.filter(x=>x.done&&(x.t.doneAt||0)>wk).length,late=open.filter(x=>{const d=parse(x.t.due);return d&&d<now}).length;
+  const E=everyTask(),later=E.filter(x=>x.later&&x.song).length,A=E.filter(x=>!x.later||(TDS.later&&x.song)),open=A.filter(x=>!x.done),now=today(),wk=Date.now()-7*864e5,doneWk=A.filter(x=>x.done&&(x.t.doneAt||0)>wk).length,late=open.filter(x=>{const d=parse(x.t.due);return d&&d<now}).length;
   const opts=recList().filter(r=>r.cur||!r.a.archived).sort((x,y)=>x.cur?-1:y.cur?1:(y.a.opened||0)-(x.a.opened||0)).map(r=>'<optgroup label="'+esc(whereOf(r.id))+'"><option value="'+esc(r.cur?'rec':'rec@'+r.id)+'">Whole album'+(r.cur?'':', '+esc(r.a.title||'Untitled album'))+'</option>'+
     recSongs(r.id).sort((a,b)=>!!b.inAlbum-!!a.inAlbum||(a.inAlbum?(a.order??0)-(b.order??0):a.title.localeCompare(b.title))).map(s=>'<option value="'+esc(s.id)+'">'+esc(s.title)+'</option>').join('')+'</optgroup>').join('');
   const shown=A.filter(x=>todoF==='all'||(todoF==='open'?!x.done:x.done));
@@ -1649,10 +1709,7 @@ function vTodo(V){
   const GO=['Overdue','This week','Later','No date'],go_=x=>x.done||byP?0:GO.indexOf(grp(x));/* inside each group, high priority comes first */
   shown.sort((a,b)=>a.done-b.done||go_(a)-go_(b)||(a.done?0:prRank(b.t)-prRank(a.t))||key(a)-key(b)||(a.t.at||0)-(b.t.at||0));
   let last='',rows='';shown.forEach(x=>{const g=grp(x);if(g!==last){rows+='</ul><div class="tdgrp">'+g+'</div><ul class="tdl">';last=g}
-    const k=(x.song?x.song.id:x.aid===album.id?'rec':'rec@'+x.aid)+'|'+x.t.id;
-    rows+='<li class="'+(x.done?'done':'')+'"><input type="checkbox" data-td="'+esc(k)+'"'+(x.done?' checked':'')+' aria-label="Done: '+esc(x.t.text)+'"><div class="tx"><span class="tl">'+esc(x.t.text)+'</span>'+whereBtn(x.aid,x.song)+'</div>'+(x.song&&songs[x.song.id]?tAt(x.song,x.t):'')+dueChip(x.t)+
-      prioBtn(k,x.t)+(x.done?'':startBtn(x.song?'t|'+k:'r|'+x.t.id,x.t.text))+
-      '<button class="b ghost ib sm del" type="button" data-tddel="'+esc(k)+'" aria-label="Remove '+esc(x.t.text)+'">'+IC.x+'</button></li>'});
+    rows+=taskRow(x)});
   const RL=ckOf(album,'r'),[ra,rb]=ckCount(RL),T=tracks(),secN=CK_SONG.map(x=>x[0]);
   V.innerHTML='<div class="kicker">Tasks</div><h1 style="margin:0 0 18px">To do</h1>'+
    '<div class="stats"><div class="stat"><div class="lbl">Open</div><div class="big">'+open.length+'</div></div><div class="stat ncr"><div class="lbl">Overdue</div><div class="big"'+(late?' style="color:var(--red)"':'')+'>'+late+'</div></div><div class="stat"><div class="lbl">Done this week</div><div class="big">'+doneWk+'</div></div></div>'+
@@ -1663,6 +1720,7 @@ function vTodo(V){
    '<div class="row" role="group" aria-label="Show" style="margin:16px 0 0">'+[['open','Open'],['done','Done'],['all','All']].map(([k,n])=>'<button type="button" class="pill" data-tdf="'+k+'" aria-pressed="'+(todoF===k)+'">'+n+'</button>').join('')+
     '<span class="dim" style="margin-left:auto;font-size:12px" id="tdSl">Sort by</span>'+[['date',CALM?'Added':'Date'],['prio','Priority']].map(([k,n])=>'<button type="button" class="pill" data-tds="'+k+'" aria-describedby="tdSl" aria-pressed="'+(TDS.sort===k)+'">'+n+'</button>').join('')+'</div>'+
    (shown.length?'<ul class="tdl">'+rows+'</ul>':'<p class="mut" style="padding:14px 8px">'+(todoF==='done'?'Nothing checked off yet.':'Nothing on the list. Add a task above, or add them on any song’s page.')+'</p>')+
+   (later&&todoF!=='done'?'<div class="row" style="margin:12px 8px 0"><span class="dim" style="font-size:13px">'+(TDS.later?'Showing every step.':'Each song shows the step it’s on. '+later+' more in other steps.')+'</span><button type="button" class="b sm" id="tdLater">'+(TDS.later?'Just the current step':'Show them all')+'</button></div>':'')+
    '<details class="fold ncr" id="relCk"'+(relOpen?' open':'')+'><summary class="sect"><h2>Release checklist, '+esc(album.title||'Untitled album')+' <span class="dim" style="font-weight:500">'+ra+' of '+rb+'</span></h2><span class="chev" aria-hidden="true">'+IC.chev+'</span></summary>'+
    '<div class="ckgrid">'+RL.map(sec=>'<div class="panel">'+ckHTML([sec],'rec').replace(/<form class="ckadd" data-cknew[\s\S]*$/,'')+'</div>').join('')+'<div class="panel">'+ckHTML([],'rec')+'</div></div></details>'+
    '<div class="sect"><h2>Song checklists, '+esc(album.title||'Untitled album')+'</h2><span class="dim">Click a song to tick its boxes</span></div>'+
@@ -1671,11 +1729,12 @@ function vTodo(V){
        return '<span class="pc'+(b&&a===b?' full':'')+'">'+a+'/'+b+'<span class="bar"><i style="width:'+(b?a/b*100:0)+'%"></i></span></span>'}).join('')}).join('')+'</div></div>':'<p class="mut">Put songs on the record to see their checklists here.</p>');
 }
 function tdFind(k){const [own,id]=k.split('|'),rec=own.slice(0,3)==='rec'&&!ownS(own),r=rec&&(own==='rec'?{a:album}:recOf(own.slice(4))),o=rec?r&&r.a:ownS(own);if(!o)return null;const arr=o.tasks=o.tasks||[];return {own,o,arr,t:arr.find(x=>x.id===id),save:()=>rec?saveAlbum():shelfSave(o)}}
-document.addEventListener('change',e=>{if(view!=='todo'||!e.target.dataset.td)return;const w=tdFind(e.target.dataset.td);if(!w||!w.t)return;w.t.done=e.target.checked;if(e.target.checked)w.t.doneAt=Date.now();w.save();draw(true)});
+document.addEventListener('change',e=>{if(!['todo','today'].includes(view)||!e.target.dataset.td)return;const w=tdFind(e.target.dataset.td);if(!w||!w.t)return;w.t.done=e.target.checked;if(e.target.checked)w.t.doneAt=Date.now();w.save();draw(true)});
 document.addEventListener('submit',e=>{if(view!=='todo'||e.target.id!=='tdF')return;e.preventDefault();const v=$('#tdIn').value.trim();if(!v)return;const own=$('#tdSong').value,due=$('#tdDue').value,pr=+$('#tdPr').value;
   const w=tdFind(own+'|x');if(!w)return;w.arr.push({id:uid(),text:v.slice(0,140),done:false,at:Date.now(),due:due||undefined,pr:pr||undefined});w.save();if(todoF==='done')todoF='open';draw(true);$('#tdSong').value=own;$('#tdIn').focus()});
-document.addEventListener('click',e=>{if(view!=='todo')return;const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.tdf){todoF=t.dataset.tdf;draw(true)}
+document.addEventListener('click',e=>{if(!['todo','today'].includes(view))return;const t=e.target.closest('button');if(!t)return;
+  if(t.id==='tdLater'){TDS.later=TDS.later?0:1;lsSet('aqTd',TDS);draw(true);const f=$('#tdLater');if(f)f.focus()}
+  else if(t.dataset.tdf){todoF=t.dataset.tdf;draw(true)}
   else if(t.dataset.tds){TDS.sort=t.dataset.tds;lsSet('aqTd',TDS);draw(true);const f=$('[data-tds="'+TDS.sort+'"]');if(f)f.focus()}
   else if(t.dataset.tddel){const w=tdFind(t.dataset.tddel);if(!w||!w.t)return;w.arr.splice(w.arr.indexOf(w.t),1);w.save();draw(true)}
   else if(t.dataset.song&&songs[t.dataset.song])go('track',t.dataset.song)});
@@ -2555,7 +2614,7 @@ async function boot(){
     $('#auth').hidden=true;$('#app').hidden=false;$('#who').textContent='Log out ('+acct.username+')';
     rpc('aq_audio_used',{p_token:token()}).then(n=>{audioUsed=+n||0;if(view==='tracks'||view==='home')draw(true);setTimeout(stemPump,3000)}).catch(()=>{});
     rpc('aq_comments_mine',{p_token:token()}).then(L=>{GC={};(L||[]).forEach(c=>{(GC[c.song]=GC[c.song]||[]).push({...c,t:c.t==null?null:+c.t})});draw(view!=='track');if(view==='track')drawFeed()}).catch(()=>{});
-    artLoad();libLoad();const h=(location.hash||'').slice(1).split('/');go(h[0]||'home',h[1]);if(!list().length&&!Object.keys(SHELFS).length&&!tourSeen())tourOpen();
+    artLoad();libLoad();const h=(location.hash||'').slice(1).split('/');go(h[0]||'today',h[1]);if(!list().length&&!Object.keys(SHELFS).length&&!tourSeen())tourOpen();
   }catch(e){if(/session|log in|token/i.test(e.message)){setToken(null);$('#auth').hidden=false;$('#app').hidden=true;$('#aErr').textContent='Please log in again.'}else{document.body.insertAdjacentHTML('afterbegin','<p class="err" style="padding:16px">Could not load your record: '+esc(up(e))+'</p>')}}
 }
 
