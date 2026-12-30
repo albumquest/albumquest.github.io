@@ -476,16 +476,16 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 #diceOv{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 55%,rgba(0,0,0,.45));backdrop-filter:blur(3px);padding:16px}#diceOv[hidden]{display:none}
 .dbox{position:relative;width:min(400px,100%);background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;text-align:center;box-shadow:0 24px 60px var(--shade)}
 .dx{position:absolute;right:10px;top:10px}.dlab{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}
-.dstage{height:170px;display:grid;place-items:center;perspective:700px;position:relative;margin:6px 0 4px}
-.cube{width:92px;height:92px;position:relative;transform-style:preserve-3d;cursor:pointer}
-.cube .face{position:absolute;inset:0;background:#fff;border:2px solid #1a1a1a;border-radius:12px;backface-visibility:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12px;gap:4px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.06)}
-.cube .face i{border-radius:50%;margin:3px}.cube .face i.on{background:#1a1a1a}
-.f1{transform:translateZ(46px)}.f6{transform:rotateY(180deg) translateZ(46px)}.f2{transform:rotateY(90deg) translateZ(46px)}.f5{transform:rotateY(-90deg) translateZ(46px)}.f3{transform:rotateX(90deg) translateZ(46px)}.f4{transform:rotateX(-90deg) translateZ(46px)}
-.dshadow{position:absolute;bottom:14px;left:50%;width:90px;height:14px;margin-left:-45px;border-radius:50%;background:rgba(0,0,0,.14);filter:blur(4px)}
-.dstage.land .cube{animation:dbump .35s ease-out}@keyframes dbump{0%{translate:0 0}40%{translate:0 -10px}100%{translate:0 0}}
+#throwL{position:fixed;inset:0;z-index:125;background:color-mix(in srgb,var(--bg) 40%,rgba(0,0,0,.45));touch-action:none;overflow:hidden}#throwL[hidden]{display:none}
+.thint{position:absolute;left:0;right:0;top:22%;text-align:center;font-weight:700;font-size:20px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4);margin:0;pointer-events:none}.thint span{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:6px}
+.tdie{position:absolute;width:84px;height:84px;background:#fff;border:2px solid #1a1a1a;border-radius:16px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:11px;gap:3px;transform:rotate(var(--rot,0deg));box-shadow:0 10px 24px rgba(0,0,0,.25),inset 0 -6px 0 rgba(0,0,0,.06);cursor:grab;user-select:none;touch-action:none}
+.tdie i{border-radius:50%;margin:2px}.tdie i.on{background:#1a1a1a}.tdie.held{cursor:grabbing;box-shadow:0 18px 36px rgba(0,0,0,.3)}.tdie.idle{animation:tbob 1.6s ease-in-out infinite}
+.tdie.hit{animation:thit .18s ease-out}.tdie.land{box-shadow:0 6px 14px rgba(0,0,0,.22),0 0 0 4px var(--acc)}
+@keyframes tbob{50%{translate:0 -6px}}@keyframes thit{50%{scale:.9}}
+.tdie.sm{position:static;width:44px;height:44px;padding:6px;border-radius:10px;box-shadow:none;cursor:default;transform:none}.tdie.sm:last-child{transform:rotate(8deg)}.tdie.sm:first-child{transform:rotate(-6deg)}
+.dmini{display:flex;justify-content:center;gap:12px;margin:16px 0 10px}
 .dres{min-height:66px;display:grid;align-content:center;gap:4px;margin:0 0 14px}.dtask{font-weight:700;font-size:19px;line-height:1.25}.dtask.blur{opacity:.55}.dsong{font-size:13px;color:var(--mut)}
 .dbtns{justify-content:center;gap:8px}
-@media (prefers-reduced-motion:reduce){.dstage.land .cube{animation:none}}
 .c-stage .tag{white-space:normal;line-height:1.15;text-align:center;max-width:100%;height:auto;min-height:22px;padding-top:3px;padding-bottom:3px}
 .ckl li{display:flex;align-items:center;gap:8px}.ck input.ckt,.ck input.cksn{flex:1;min-width:0;height:auto;min-height:0;border:1px solid transparent;box-shadow:none;background:none;font:inherit;color:inherit;padding:3px 6px;margin:0 0 0 -2px;border-radius:6px}
 .ck input.ckt:hover,.ck input.cksn:hover{border-color:var(--line)}.ck input.ckt:focus,.ck input.cksn:focus{border-color:var(--acc);background:var(--bg);outline:none}
@@ -935,34 +935,60 @@ function nextDone(){const c=nextCur();if(!c)return;keyDone(c.k);try{localStorage
 document.addEventListener('click',e=>{const t=e.target.closest('#nuDone,#nuRoll,[data-nuopen]');if(!t)return;e.preventDefault();e.stopPropagation();
   if(t.id==='nuDone')nextDone();else if(t.id==='nuRoll')diceOpen();
   else go('track',t.dataset.nuopen)},true);
-/* ---------- THE DICE: roll your task list ---------- */
+/* ---------- THE DICE: grab them, fling them around the screen, and they pick from your task list ---------- */
 const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
-const FACE_ROT={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
-let DICE={spin:[0,0],pick:null,busy:false};
-function dieFace(n,cls){return '<div class="face '+cls+'">'+[1,2,3,4,5,6,7,8,9].map(i=>'<i'+(PIPS[n].includes(i)?' class="on"':'')+'></i>').join('')+'</div>'}
-function diceOpen(){const C=nextPool();if(!C.length){toast(nowGet()?'That’s the only thing on your list':'Add a task to any song first');return}let o=$('#diceOv');
-  if(!o){o=document.createElement('div');o.id='diceOv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Roll for a task');document.body.appendChild(o)}
-  o.innerHTML='<div class="dbox"><button class="b ghost ib dx" type="button" id="dClose" aria-label="Close">'+IC.x+'</button><div class="dlab">Roll your task list</div>'+
-   '<div class="dstage"><div class="cube" id="dCube">'+dieFace(1,'f1')+dieFace(2,'f2')+dieFace(3,'f3')+dieFace(4,'f4')+dieFace(5,'f5')+dieFace(6,'f6')+'</div><div class="dshadow"></div></div>'+
-   '<div class="dres" id="dRes" aria-live="polite"><div class="dtask">'+C.length+' thing'+(C.length===1?'':'s')+' on your lists</div><div class="dsong">Tap the die or press Roll</div></div>'+
-   '<div class="row dbtns"><button class="b pri" type="button" id="dRoll"><span class="die" aria-hidden="true">⚄</span>Roll</button><button class="b" type="button" id="dTake" hidden>Do this one</button></div></div>';
-  o.hidden=false;document.body.classList.add('dice-on');setTimeout(()=>{const b=$('#dRoll');b&&b.focus()},30);diceRoll()}
-function diceRoll(){if(DICE.busy)return;const C=nextPool(),cur=DICE.pick||nextCur(),pick=nextRoll(cur&&C.length>1?cur.k:null);if(!pick)return;DICE.busy=true;DICE.pick=pick;
-  const cube=$('#dCube'),res=$('#dRes'),take=$('#dTake'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,n=1+Math.floor(Math.random()*6),[fx,fy]=FACE_ROT[n];
-  take.hidden=true;$('#dRoll').disabled=true;
-  DICE.spin=[DICE.spin[0]+(still?0:720+360*Math.floor(Math.random()*2)),DICE.spin[1]+(still?0:720+360*Math.floor(Math.random()*2))];
-  const rx=DICE.spin[0]-(DICE.spin[0]%360)+fx,ry=DICE.spin[1]-(DICE.spin[1]%360)+fy;DICE.spin=[rx,ry];
-  cube.style.transition=still?'none':'transform 1.4s cubic-bezier(.2,.75,.25,1)';cube.parentElement.classList.remove('land');void cube.offsetWidth;cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';
-  /* names flicker past, slowing down, then land on the pick */
-  let k=0;const steps=still?0:14,tick=()=>{if(k<steps){const c=C[Math.floor(Math.random()*C.length)],so=c.sid&&songs[c.sid];res.innerHTML='<div class="dtask blur">'+esc(c.text)+'</div><div class="dsong">'+esc(so?so.title:'Whole album')+'</div>';k++;setTimeout(tick,35+k*k*1.4)}else land()};
-  const land=()=>{const so=pick.sid&&songs[pick.sid];res.innerHTML='<div class="dtask">'+esc(pick.text)+'</div><div class="dsong">'+esc(so?so.title:'Whole album')+'</div>';cube.parentElement.classList.add('land');take.hidden=false;const r=$('#dRoll');r.disabled=false;r.innerHTML='<span class="die" aria-hidden="true">⚄</span>Roll again';DICE.busy=false;take.focus()};
-  tick()}
+let DICE={pick:null},TH=null;const DS=84;
+const pipHTML=n=>[1,2,3,4,5,6,7,8,9].map(i=>'<i'+(PIPS[n].includes(i)?' class="on"':'')+'></i>').join('');
+function dieSet(el,n){el.innerHTML=pipHTML(n);el.dataset.n=n}
+function diceOpen(){if(!nextPool().length){toast(nowGet()?'That’s the only thing on your list':'Add a task to any song first');return}diceThrow()}
+function diceThrow(){const o=$('#diceOv');if(o)o.hidden=true;const r6=()=>1+Math.floor(Math.random()*6);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){diceResult([r6(),r6()]);return}
+  let L=$('#throwL');if(!L){L=document.createElement('div');L.id='throwL';L.innerHTML='<p class="thint" id="thHint">Grab the dice and fling them<span>or press Space to throw · Esc to put them down</span></p><div class="tdie" id="tDie1" role="button" tabindex="0" aria-label="The dice. Drag and let go to throw, or press Space"></div><div class="tdie" id="tDie2" aria-hidden="true"></div>';document.body.appendChild(L)}
+  const W=innerWidth,H=innerHeight;L.hidden=false;document.body.classList.add('dice-on');
+  TH={held:false,flying:false,trail:[],k:0,d:[{el:$('#tDie1'),x:W/2-DS-8,y:H*.55-DS/2,rot:-8,n:r6(),vx:0,vy:0},{el:$('#tDie2'),x:W/2+8,y:H*.55-DS/2+10,rot:10,n:r6(),vx:0,vy:0}]};
+  TH.d.forEach(o=>{o.el.className='tdie idle';dieSet(o.el,o.n)});thPlace();$('#thHint').hidden=false;setTimeout(()=>$('#tDie1').focus({preventScroll:true}),30)}
+function thPlace(){TH.d.forEach(o=>{o.el.style.left=o.x+'px';o.el.style.top=o.y+'px';o.el.style.setProperty('--rot',o.rot+'deg')})}
+function thFling(vx,vy){if(!TH||TH.flying)return;TH.flying=true;TH.held=false;$('#thHint').hidden=true;
+  const sp=Math.hypot(vx,vy);if(sp<6){const a=Math.random()*Math.PI*2,v=24+Math.random()*12;vx=Math.cos(a)*v;vy=Math.sin(a)*v}else if(sp>70){vx*=70/sp;vy*=70/sp}
+  TH.d.forEach((o,i)=>{o.el.className='tdie fly';const j=i?1.15:.9,t=(Math.random()-.5)*.5;o.vx=(vx*Math.cos(t)-vy*Math.sin(t))*j;o.vy=(vx*Math.sin(t)+vy*Math.cos(t))*j;o.done=false});
+  const step=()=>{if(!TH)return;const W=innerWidth-DS,H=innerHeight-DS;let moving=false;
+    TH.d.forEach(o=>{if(o.done)return;let hit=false;o.x+=o.vx;o.y+=o.vy;o.rot+=(o.vx+o.vy)*1.4;
+      if(o.x<0){o.x=0;o.vx=-o.vx*.78;hit=true}if(o.x>W){o.x=W;o.vx=-o.vx*.78;hit=true}if(o.y<0){o.y=0;o.vy=-o.vy*.78;hit=true}if(o.y>H){o.y=H;o.vy=-o.vy*.78;hit=true}
+      o.vx*=.982;o.vy*=.982;const v=Math.hypot(o.vx,o.vy);
+      if(hit){o.el.classList.remove('hit');void o.el.offsetWidth;o.el.classList.add('hit')}
+      if(v>2.5&&++TH.k%(v>14?3:6)===0){o.n=1+Math.floor(Math.random()*6);dieSet(o.el,o.n)}
+      if(v<.55){o.done=true;o.rot=Math.round(o.rot/90)*90;o.el.className='tdie land'}else moving=true});
+    /* the two dice knock into each other */
+    const [a,b]=TH.d,dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy)||1;
+    if(dist<DS*.92){const nx=dx/dist,ny=dy/dist,push=(DS*.92-dist)/2;a.x-=nx*push;a.y-=ny*push;b.x+=nx*push;b.y+=ny*push;
+      const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){a.vx+=rv*nx*.9;a.vy+=rv*ny*.9;b.vx-=rv*nx*.9;b.vy-=rv*ny*.9;if(Math.abs(rv)>1.5){a.done=b.done=false;moving=true}}}
+    thPlace();if(!moving){thLand();return}requestAnimationFrame(step)};
+  requestAnimationFrame(step)}
+function thLand(){const n=TH.d.map(o=>o.n);thPlace();setTimeout(()=>{const L=$('#throwL');if(L)L.hidden=true;TH=null;diceResult(n)},800)}
+function thCancel(){if(!TH||TH.flying)return;TH=null;$('#throwL').hidden=true;document.body.classList.remove('dice-on');const b=$('#nuRoll');b&&b.focus()}
+/* the dice landed: show what they picked */
+function diceResult(n){const C=nextPool(),cur=DICE.pick||nextCur(),pick=nextRoll(cur&&C.length>1?cur.k:null);if(!pick){thCancel();return}DICE.pick=pick;
+  let o=$('#diceOv');if(!o){o=document.createElement('div');o.id='diceOv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','dTask');document.body.appendChild(o)}
+  const so=pick.sid&&songs[pick.sid];
+  o.innerHTML='<div class="dbox"><button class="b ghost ib dx" type="button" id="dClose" aria-label="Close">'+IC.x+'</button><div class="dlab">You rolled '+n[0]+' + '+n[1]+'</div>'+
+   '<div class="dmini" aria-hidden="true"><span class="tdie sm">'+pipHTML(n[0])+'</span><span class="tdie sm">'+pipHTML(n[1])+'</span></div>'+
+   '<div class="dres"><div class="dtask" id="dTask">'+esc(pick.text)+'</div><div class="dsong">'+esc(so?so.title:'Whole album')+'</div></div>'+
+   '<div class="row dbtns"><button class="b pri" type="button" id="dTake">Do this one</button><button class="b" type="button" id="dRoll"><span class="die" aria-hidden="true">⚄</span>Roll again</button></div></div>';
+  o.hidden=false;setTimeout(()=>{const b=$('#dTake');b&&b.focus()},30)}
 function diceClose(){const o=$('#diceOv');if(o)o.hidden=true;document.body.classList.remove('dice-on');DICE.pick=null;const b=$('#nuRoll');b&&b.focus()}
+document.addEventListener('pointerdown',e=>{const d=e.target.closest&&e.target.closest('#tDie1,#tDie2');if(!d||!TH||TH.flying)return;e.preventDefault();d.setPointerCapture(e.pointerId);
+  TH.held=true;TH.px=e.clientX;TH.py=e.clientY;TH.d.forEach(o=>{o.ox=o.x;o.oy=o.y;o.el.className='tdie held'});TH.trail=[{x:e.clientX,y:e.clientY,t:performance.now()}];$('#thHint').hidden=true});
+document.addEventListener('pointermove',e=>{if(!TH||!TH.held)return;const dx=e.clientX-TH.px,dy=e.clientY-TH.py;TH.d.forEach(o=>{o.x=o.ox+dx;o.y=o.oy+dy});
+  TH.trail.push({x:e.clientX,y:e.clientY,t:performance.now()});if(TH.trail.length>8)TH.trail.shift();
+  if(++TH.k%5===0)TH.d.forEach(o=>{o.n=1+Math.floor(Math.random()*6);dieSet(o.el,o.n)});thPlace()});
+document.addEventListener('pointerup',e=>{if(!TH||!TH.held)return;const now=performance.now(),tr=TH.trail.filter(p=>now-p.t<120),a=tr[0],b=tr[tr.length-1];
+  let vx=0,vy=0;if(a&&b&&b.t>a.t){vx=(b.x-a.x)/(b.t-a.t)*16;vy=(b.y-a.y)/(b.t-a.t)*16}thFling(vx,vy)});
+document.addEventListener('keydown',e=>{const L=$('#throwL');if(TH&&L&&!L.hidden){if(e.key===' '||e.key==='Enter'){e.preventDefault();thFling(0,0)}else if(e.key==='Escape'){e.preventDefault();thCancel()}return}
+  const o=$('#diceOv');if(o&&!o.hidden&&e.key==='Escape'){e.preventDefault();diceClose()}});
 document.addEventListener('click',e=>{const o=$('#diceOv');if(!o||o.hidden)return;const t=e.target;
-  if(t.closest('#dRoll')||t.closest('#dCube'))diceRoll();
+  if(t.closest('#dRoll'))diceThrow();
   else if(t.closest('#dTake')){const k=DICE.pick&&DICE.pick.k;diceClose();if(k&&k[0]!=='l')nowSet(k);else{if(k)try{localStorage.setItem(NXK(),k)}catch(er){}draw(true);toast('That’s your next up')}}
   else if(t.closest('#dClose')||t===o)diceClose()});
-document.addEventListener('keydown',e=>{const o=$('#diceOv');if(o&&!o.hidden&&e.key==='Escape'){e.preventDefault();diceClose()}});
 /* ---------- ALBUM SETUP: a little checklist that finishes setting up a record ---------- */
 function setupSteps(){const T=tracks();return [
   {k:'songs',n:'Add your songs',ok:T.length>0},
