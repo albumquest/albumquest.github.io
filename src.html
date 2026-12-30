@@ -570,21 +570,9 @@ body.dice-on .hroll{visibility:hidden}
 .hsn{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.15}.hss{font-size:13px;color:var(--mut)}
 /* the lawn */
 body.hasLawn #app>div:last-child{display:flex;flex-direction:column;min-height:100vh}body.hasLawn #main{flex:1;display:flex;flex-direction:column;padding-bottom:0}body.hasLawn #view{width:100%}
-#lawn{position:relative;z-index:0;isolation:isolate;margin:auto -36px 0;padding-top:16px;user-select:none;-webkit-user-select:none}#lawnS{position:relative;overflow:hidden}#lawnS canvas{position:absolute;left:0;top:0;width:100%;pointer-events:none}#lawnF{z-index:200}
-#lawnI{position:absolute;inset:0;z-index:10}.lit{position:absolute;transform-origin:50% 100%}.lit svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 1px #0002)}
-#lawn.edit #lawnI{z-index:210}#lawn.edit .lit{cursor:grab;touch-action:none;border-radius:8px;outline:1.5px dashed transparent;outline-offset:5px}#lawn.edit .lit:hover{outline-color:var(--dim)}#lawn.edit .lit.sel,#lawn.edit .lit:focus-visible{outline-color:var(--tx)}#lawn.edit .lit.drag{cursor:grabbing}
-.lx{position:absolute;right:-17px;top:-17px;width:26px;height:26px;border-radius:50%;border:0;background:var(--tx);color:var(--bg);display:none;place-items:center;padding:0;cursor:pointer}.lx svg{width:13px!important;height:13px!important;filter:none!important}.lit.sel .lx,.lit:hover>.lx{display:grid}
-.lit.hop{animation:lhop .5s ease-out}@keyframes lhop{30%{transform:translateY(-12px) scale(.97,1.05)}60%{transform:translateY(0) scale(1.05,.95)}}
-.lspin{transform-box:view-box;transform-origin:45px 46px;animation:lspin 9s linear infinite}@keyframes lspin{to{transform:rotate(360deg)}}
-.lwag{transform-box:view-box;transform-origin:48px 25px;animation:lwag .55s ease-in-out infinite alternate}@keyframes lwag{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}
-.lflap{transform-box:view-box;transform-origin:8px 20px;animation:lflap 2.2s ease-in-out infinite}@keyframes lflap{50%{transform:skewY(5deg) scaleX(.96)}}
-.lsway{transform-box:view-box;transform-origin:48px 38px;animation:lsway 3.6s ease-in-out infinite}.lsway2{transform-box:view-box;transform-origin:62px 60px;animation:lsway 3s ease-in-out infinite}@keyframes lsway{50%{transform:rotate(4deg)}}
-.i-balloon svg{animation:lbob 5s ease-in-out infinite}@keyframes lbob{50%{transform:translateY(-9px)}}.lbeam{opacity:0}html[data-theme=dark] .lbeam{animation:lbeam 5s ease-in-out infinite}@keyframes lbeam{0%,100%{opacity:.08}50%{opacity:.42}}
-#lawnE{position:absolute;right:36px;bottom:var(--lp,14px);z-index:220;background:var(--glass);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-#lawnT{position:relative;z-index:230;margin:0 36px 12px;padding:12px;background:var(--pan);border:1px solid var(--line);border-radius:14px}.lth{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;margin:0 0 10px;font-size:13px}.lth .b{margin-left:auto}
-.lwrow{display:flex;gap:6px;overflow-x:auto;padding:0 0 4px}.lti{flex:none;width:88px;display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 4px;border:1px solid transparent;border-radius:10px;background:none;color:var(--tx);font-size:12px;cursor:pointer}.lti:hover:not(:disabled){background:var(--pan2)}.lti:disabled{cursor:default;color:var(--mut)}.lti:disabled .ltp{filter:grayscale(1);opacity:.35}.ltp{height:50px;display:grid;place-items:end center}.lti small{font-size:11px;color:var(--mut)}.lwrow .lbeam{display:none}.lwrow *{animation:none!important}
-@media (max-width:760px){#lawn{margin:auto -14px 0}#lawnE{right:14px}#lawnT{margin:0 14px 10px}.hmtop .b .lg{display:none}}
-@media (prefers-reduced-motion:reduce){#lawn *,.hem{animation:none!important}}
+#lawn{margin:auto -36px 0;padding-top:24px;pointer-events:none}#lawnC{display:block;width:100%}
+@media (max-width:760px){#lawn{margin:auto -14px 0}.hmtop .b .lg{display:none}}
+@media (prefers-reduced-motion:reduce){.hem{animation:none!important}}
 
 .mood{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.mood button{display:grid;justify-items:center;gap:2px;padding:8px 2px 7px;border:1px solid var(--line);border-radius:12px;background:var(--pan);color:var(--mut);cursor:pointer;transition:transform .12s}.mood button span{font-size:22px;line-height:1.25}.mood.big button span{font-size:27px}.mood small{font-size:12px}
 .mood button:hover{border-color:var(--line2);color:var(--tx)}.mood button:hover span{transform:scale(1.12)}.mood button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 20%,transparent);border-color:var(--acc);color:var(--tx);font-weight:600}
@@ -875,7 +863,7 @@ body.shv #player{left:0}
   <div>
     <div id="stick"><header id="mobTop"><button class="b ghost ib" type="button" id="menuBtn" aria-label="Open the menu" data-ic="menu"></button><span class="t" id="mobT"></span><button class="b ghost ib" type="button" id="mobFind" aria-label="Search" data-ic="find"></button><button class="b ghost ib" type="button" id="mobUp" aria-label="Upload audio" data-ic="upload"></button></header>
     <section id="nowBar" aria-label="Task in progress" hidden></section></div>
-    <main id="main"><div class="wrap" id="view"></div><div id="lawn" hidden><div id="lawnT" hidden></div><div id="lawnS"><canvas id="lawnB" aria-hidden="true"></canvas><div id="lawnI"></div><canvas id="lawnF" aria-hidden="true"></canvas><button type="button" class="b sm" id="lawnE">Decorate</button></div></div></main>
+    <main id="main"><div class="wrap" id="view"></div><div id="lawn" hidden aria-hidden="true"><canvas id="lawnC"></canvas></div></main>
   </div>
 </div>
 
@@ -1839,10 +1827,10 @@ function onTheWay(){const now=today();return recList().filter(r=>(r.cur||!r.a.ar
 const HM0={days:0,mood:1,stat:1,streak:1,next:1,dice:1,way:1,up:1,grass:1,season:''};
 const HM=()=>({...HM0,...(album.hm||{})});
 function HMset(k,v,quiet){album.hm={...(album.hm||{}),[k]:v};saveAlbum();if(!quiet)draw(true)}
-const HMN={days:'Days until release',mood:'How you’re feeling',stat:'What everybody’s up to',streak:'Streak',next:'Do next',dice:'Dice',way:'In the lab',up:'Coming up',grass:'Lawn'};
+const HMN={days:'Days until release',mood:'How you’re feeling',stat:'What everybody’s up to',streak:'Streak',next:'Do next',dice:'Dice',way:'In the lab',up:'Coming up',grass:'Grass'};
 /* a phone keeps Home short: one task, a way to the rest, the streak and what's in the lab */
-const HM_PH=['days','next','dice','streak','way'];
-const homeItems=()=>[{h:'Show on Home'},...Object.entries(HMN).filter(([k])=>(innerWidth>760||HM_PH.includes(k))&&(LAWN_ON||k!=='grass')&&(!CALM||!['days','streak','up'].includes(k))).map(([k,n])=>({n,on:!!HM()[k],f:()=>HMset(k,HM()[k]?0:1)})),...(LAWN_ON&&HM().grass?[{h:'Season'},...[['','Follow the calendar'],...Object.entries(LSEA).map(([k,v])=>[k,v.n])].map(([k,n])=>({n,pick:(HM().season||'')===k,f:()=>HMset('season',k)}))]:[])];
+const HM_PH=['days','next','dice','streak','way','grass'];
+const homeItems=()=>[{h:'Show on Home'},...Object.entries(HMN).filter(([k])=>(innerWidth>760||HM_PH.includes(k))&&(!CALM||!['days','streak','up'].includes(k))).map(([k,n])=>({n,on:!!HM()[k],f:()=>HMset(k,HM()[k]?0:1)})),...(HM().grass?[{h:'Season'},...[['','Follow the calendar'],...Object.entries(LSEA).map(([k,v])=>[k,v.n])].map(([k,n])=>({n,pick:(HM().season||'')===k,f:()=>HMset('season',k)}))]:[])];
 document.addEventListener('click',e=>{const b=e.target.closest('#hmB');if(!b)return;const r=b.getBoundingClientRect();popMenu(r.right,r.bottom+4,homeItems,true)});
 /* the emoji says how it's going: [emoji, headline, line under it] */
 function streakMood(M,hr){const n=M.streak,t=M.days[dayKey(Date.now())]||0,D=n+'-day streak';
