@@ -97,7 +97,7 @@ function ltStamp(tt){const s=V.s;if((s.ltx||'').trim())return s.ltx.trim().toUpp
   if(s.lts==='run'){const x=Math.max(0,Math.floor(tt)),p=n=>String(n).padStart(2,'0');return '▶ PLAY  '+p(Math.floor(x/3600))+':'+p(Math.floor(x/60)%60)+':'+p(x%60)}
   const d=new Date(),h=d.getHours();return MON[d.getMonth()]+'. '+d.getDate()+' '+d.getFullYear()+'   '+((h%12)||12)+':'+String(d.getMinutes()).padStart(2,'0')+(h<12?' AM':' PM')}
 /* the title is set like his captions: no punctuation, two spaces between words, white with a white outline */
-const ltTitle=()=>((V.s.ltt||sng().title||'').replace(/[^\p{L}\p{N}\s']+/gu,' ').trim().split(/\s+/).join('  '));
+const ltTitle=()=>((V.s.ltt||sng().title||'').replace(/[^\p{L}\p{N}\s']+/gu,' ').trim().split(/\s+/).join('  ').toUpperCase());
 function ltDraw(g,t,tt,W,H,F){const k=Math.floor(t*12),st=ltStamp(tt),ti=ltTitle();if(!st&&!ti)return;
   if(tt>=0&&tt<.6&&Math.floor(tt*16)%2)return;/* flickers on like a tape catching */
   const z1=W*.032,z2=W*.05,x0=W*.07,yb=H*(1-Math.max(F.bot,.05))-H*.02,c=V.lc=V.lc||document.createElement('canvas');c.width=W;c.height=Math.ceil(z1*1.6+z2*1.5);const x=c.getContext('2d');x.textBaseline='alphabetic';x.lineJoin='round';
