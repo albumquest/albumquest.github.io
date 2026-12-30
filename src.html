@@ -1952,7 +1952,7 @@ function stemNote(s,v){const mine=ownS(s.id),run=SPL&&!SPL.err&&SPL.path===v.pat
   if(run)return '<b id="splMsg">'+esc(SPL.msg)+'</b><div class="prog"><i id="splBar" style="width:'+Math.round((SPL.f||0)*100)+'%"></i></div><small id="splSub">'+esc(SPL.sub||'Keep this tab open. You can keep using the app.')+'</small>';
   if(SPL&&SPL.err&&SPL.for===v.path||SQ.bad[v.path])return '<b>Stems didn’t finish</b><small class="err">'+esc(SPL&&SPL.for===v.path&&SPL.err||'Something stopped the split.')+'</small>'+btn('Try again');
   if(v.nostems)return '<b>Stems removed</b><small>You deleted the stems for this version.</small>'+btn('Split it again');
-  if(window.AQ_DEMO)return '<b>No stems on this one</b><small>Porch Light has them in the demo. In your own account, songs split by themselves on a computer.</small>';
+  if(window.AQ_DEMO)return '<b>No stems in the demo</b><small>In your own account, songs split by themselves on a computer.</small>';
   if(!canSplit())return '<b>Stems get made on your computer</b><small>Open HAQ in Chrome on your computer and this song splits on its own. Then the stems play here too.</small>'+btn('Try it here anyway');
   if(SQ.full)return '<b>Not enough space</b><small>Your storage is nearly full, so automatic stems are on hold. Delete old versions or stems to make room.</small>'+btn('Split this one anyway');
   if(SQ.pause)return '<b>Stems are paused</b><small>Splitting is on hold.</small>'+btn('Split this one');
@@ -2699,9 +2699,9 @@ $('#logout').addEventListener('click',()=>{const t=token();setToken(null);if(t)r
 /* ---------- the walkthrough: why HAQ isn't another folder of demos. Opens once for a new account, any time from the sidebar or login ---------- */
 const TOUR=[
  {t:'HAQ helps you finish songs',p:'Other apps hold your demos and let you share a link. HAQ does that too, then keeps up with every song from idea to master. Color code them, pick the instruments each one needs, and see your album at a glance.',
-  v:()=>'<div class="tcard tcol">'+[['Front Porch','Mastered','#3b6fb5','Acoustic, pedal steel'],['Slow Leak','Mixing','#d9603f','Drums, bass, electric'],['Untitled 3','Idea','#8a4fc0','Synth, tape loops']].map(([n,t,c,i])=>'<div style="--c:'+c+'"><i></i><b>'+n+'</b><span class="tstg">'+t+'</span><small>'+i+'</small></div>').join('')+'</div>'},
+  v:()=>'<div class="tcard tcol">'+[['My Sweet Escape','Mastered','#3b6fb5','Acoustic, pedal steel'],['Souvenir From Hell','Mixing','#d9603f','Drums, bass, electric'],['WOAR','Idea','#8a4fc0','Synth, tape loops']].map(([n,t,c,i])=>'<div style="--c:'+c+'"><i></i><b>'+n+'</b><span class="tstg">'+t+'</span><small>'+i+'</small></div>').join('')+'</div>'},
  {t:'Know what to work on next',p:'Roll the dice and HAQ picks your next task, based on how stoked you are on each song and how you’ve been doing lately.',
-  v:()=>'<div class="tcard tnx"><div class="tnh"><b>NEXT TASK</b><span>🔥 4</span></div><div class="tnt">Track pedal steel</div><small>Slow Leak · 4 days in a row. Here’s one you’ve been putting off.</small><div class="tnd"><i></i><i></i><i></i><i></i><i></i></div></div>'},
+  v:()=>'<div class="tcard tnx"><div class="tnh"><b>NEXT TASK</b><span>🔥 4</span></div><div class="tnt">Track pedal steel</div><small>Souvenir From Hell · 4 days in a row. Here’s one you’ve been putting off.</small><div class="tnd"><i></i><i></i><i></i><i></i><i></i></div></div>'},
  {t:'Find the finish line',p:'Pick a release date and HAQ works backwards from it to make you a schedule.',
   v:()=>'<div class="tcard tpl">'+[['Finish writing',1],['Track',1],['Mix',0],['Master',0],['Release day',0]].map(([n,d],i)=>'<div class="'+(d?'d':'')+(i===4?' rel':'')+'"><span></span>'+n+'</div>').join('')+'</div>'},
  {t:'Overdub and re-mix in app',p:'Put on headphones and record right over your demo in the Lab, then mix it with faders, EQ and tape effects. On a computer, HAQ also splits songs into vocals, drums, bass and the rest. Each bounce is a new version, so your original stays put.',
