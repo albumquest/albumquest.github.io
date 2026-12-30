@@ -1790,7 +1790,7 @@ volDraw();
 function sndPlace(){const b=$('#snd');if(b.hidden)return;b.style.bottom=($('#player').offsetHeight+10)+'px'}
 addEventListener('resize',sndPlace);
 function sndOpen(on){const b=$('#snd');b.hidden=!on;$('#pSnd').setAttribute('aria-expanded',on);if(on){drawSnd();sndPlace()}}
-document.addEventListener('click',e=>{if(e.target.closest('#pSnd')||e.target.closest('#pChips'))sndOpen($('#snd').hidden);else if(e.target.closest('#sndX'))sndOpen(false)});
+document.addEventListener('click',e=>{if(e.target.closest('#pSnd')&&matchMedia('(min-width:761px)').matches){sndOpen(false);go('deck');return}if(e.target.closest('#pSnd')||e.target.closest('#pChips'))sndOpen($('#snd').hidden);else if(e.target.closest('#sndX'))sndOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#snd').hidden)sndOpen(false)});
 function fxSummary(R){const b=[];if(R.pitch)b.push((R.pitch>0?'+':'')+R.pitch+'% speed');if(R.lo)b.push('low '+(R.lo>0?'+':'')+R.lo+' dB');if(R.mid)b.push('mid '+(R.mid>0?'+':'')+R.mid+' dB');if(R.hi)b.push('high '+(R.hi>0?'+':'')+R.hi+' dB');
   if(!R.tbyp&&R.tape&&R.tape!=='normal')b.push(cap(TAPES[R.tape].sub)+' tape');if(R.lofi)b.push('lo-fi '+R.lofi+'%');if(R.emix)b.push('echo '+R.emix+'%');if(R.rev)b.push('reverb '+R.rev+'%');return b}
