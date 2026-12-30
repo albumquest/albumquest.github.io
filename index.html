@@ -496,6 +496,7 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 .texp{display:grid;gap:8px;text-align:left}.texp div{display:flex;align-items:center;gap:10px}.texp span{width:34px;height:34px;border-radius:7px;flex:none}.texp b{font-size:14px}.texp small{color:var(--mut);font-size:12px}.texp em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--pan2)}
 .b.bail{background:transparent;color:#d23b3b;border:1px solid #d23b3b;box-shadow:none}.b.bail:hover{background:color-mix(in srgb,#d23b3b 8%,transparent)}
 #diceOv .dlab{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
+.nws{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nwsong{color:var(--accTx)}.nwsep{margin:0 8px;color:var(--dim);font-weight:400}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -1925,8 +1926,11 @@ function nowGet(){const k=album&&album.now&&album.now.k;if(!k)return null;const 
   else if(kind==='c'){const w=ckAt(a),it=w&&((w.L.find(x=>x.id===b)||{}).items||[]).find(x=>x.id===d);if(!it||it.d)return null;text=String(it.t).trim()||'Untitled';if(a.slice(0,3)==='rec')aid=a.slice(4);else s=ownS(a)}
   else return null;if(s)aid=songAlb(s);return {k,text,s,pr,aid}}
 const whereBtn=(aid,s)=>'<button type="button" class="tsub" data-where="'+esc(s?'s|'+s.id:'a|'+aid)+'" title="Open '+esc(s?s.title:'the album')+'">'+esc(whereOf(aid,s))+'</button>';
+/* the bar names the song plainly, then the album */
+function nowWhere(n){if(!n.s)return whereBtn(n.aid,n.s);const P=whereOf(n.aid,n.s).split(' · '),alb=P.length>=3?P[P.length-2]:'';
+  return '<button type="button" class="tsub nws" data-where="s|'+esc(n.s.id)+'" title="Open '+esc(n.s.title)+'">'+esc(alb||'Open the song')+'</button>'}
 function drawNow(){const el=$('#nowBar'),n=nowGet();if(!el)return;
-  const h=n?'<div class="nwin"><span class="nwdot" aria-hidden="true"></span><span class="nwl">In progress</span><div class="nwb"><div class="nwr"><button type="button" class="nwt" id="nwGo" title="'+esc(n.text)+'">'+esc(n.text)+'</button>'+(n.pr?'<span class="prio p'+n.pr+'" title="'+PRN[n.pr]+' priority">'+IC.flag+'<span class="sr">'+PRN[n.pr]+' priority</span></span>':'')+'</div>'+whereBtn(n.aid,n.s)+'</div><button type="button" class="b sm pri" id="nwDone">'+IC.check+'Done</button><button type="button" class="b sm bail" id="nwStop" aria-label="Bail on this task">Bail</button></div>':'';
+  const h=n?'<div class="nwin"><span class="nwdot" aria-hidden="true"></span><span class="nwl">In progress</span><div class="nwb"><div class="nwr"><button type="button" class="nwt" id="nwGo" title="'+esc((n.s?n.s.title+' – ':'')+n.text)+'">'+(n.s?'<span class="nwsong">'+esc(n.s.title)+'</span><span class="nwsep" aria-hidden="true">–</span>':'')+esc(n.text)+'</button>'+(n.pr?'<span class="prio p'+n.pr+'" title="'+PRN[n.pr]+' priority">'+IC.flag+'<span class="sr">'+PRN[n.pr]+' priority</span></span>':'')+'</div>'+nowWhere(n)+'</div><button type="button" class="b sm pri" id="nwDone">'+IC.check+'Done</button><button type="button" class="b sm bail" id="nwStop" aria-label="Bail on this task">Bail</button></div>':'';
   if(el._h!==h){el._h=h;el.innerHTML=h;el.hidden=!n}
   $$('.start[data-start]').forEach(b=>{const on=!!n&&nowKey(b.dataset.start)===n.k;if(b.classList.contains('on')===on)return;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'In progress':'Start'})}
 const startBtn=(k,text)=>{const on=(nowGet()||{}).k===nowKey(k);return '<button type="button" class="b sm start'+(on?' on':'')+'" data-start="'+esc(k)+'" aria-pressed="'+on+'" aria-label="Work on: '+esc(text)+'">'+(on?'In progress':'Start')+'</button>'};
