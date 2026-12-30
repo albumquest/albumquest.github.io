@@ -3359,7 +3359,7 @@ const TOUR=[
  {t:'Get feedback',p:'Share a link to your album in whatever state it’s in. People can comment at exact moments in a song, and you can turn those into tasks.',
   v:()=>'<div class="tcard"><div class="tcm"><b>1:04</b><span>Vocal gets buried here</span></div><span class="tarr dn" aria-hidden="true">'+IC.chev+'</span><div class="tcm task"><span class="tck">'+IC.check+'</span><span>Bring the vocal up in the bridge</span><b>1:04</b></div></div>'}];
 /* ---------- the demo: the real app on a sample album (demo.js). Opens from the login page or a link ending in ?demo ---------- */
-let demoP=false;function demoLoad(){if(demoP)return;demoP=true;const x=document.createElement('script');x.src='demo.js?v=53658b91';x.onerror=()=>{demoP=false;x.remove();if($('#app').hidden)boot();toast('Couldn’t load the demo. Try again')};document.head.appendChild(x)}
+let demoP=false;function demoLoad(){if(demoP)return;demoP=true;const x=document.createElement('script');x.src='demo.js?v=d91ae29b';x.onerror=()=>{demoP=false;x.remove();if($('#app').hidden)boot();toast('Couldn’t load the demo. Try again')};document.head.appendChild(x)}
 /* signed in: save what's pending, then reload into the demo so your own record is out of the way */
 function demoOpen(){if(!token())return demoLoad();if(REC.on||REC.busy||upBusy){toast('Finish what’s saving first');return}
   const wait=Object.values(timers).some(Boolean)||Object.values(busy).some(Boolean);toast('Opening the demo…');setTimeout(()=>{try{sessionStorage.setItem('aqDemo','1')}catch(e){}location.replace(location.pathname)},wait?1800:0)}
