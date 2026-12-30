@@ -650,7 +650,7 @@ body{--sw:248px}.sdtop{display:flex;align-items:center;justify-content:space-bet
 .trow .pb:hover{background:var(--acc);color:var(--accT)}.trow .pb svg{width:14px;height:14px}
 .tt{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ts2{color:var(--mut);font-size:12px;display:flex;gap:8px;align-items:center;overflow:hidden;white-space:nowrap}
 .vpill{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;background:var(--pan2);border:1px solid var(--line2);font-size:11px;font-weight:600;color:var(--mut)}
-.mini{width:100%;height:30px;display:block}.c-wave.on{position:relative}.c-wave.on .mini{-webkit-mask-image:linear-gradient(90deg,#000 var(--ph,0%),rgb(0 0 0/.35) var(--ph,0%));mask-image:linear-gradient(90deg,#000 var(--ph,0%),rgb(0 0 0/.35) var(--ph,0%))}.c-wave.on:after{content:"";position:absolute;left:var(--ph,0%);top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:2px;background:var(--tx);pointer-events:none}
+.mini{width:100%;height:30px;display:block;cursor:pointer}.trow .c-wave:hover .mini{outline:1px solid var(--line2);outline-offset:3px;border-radius:4px}.c-wave.on{position:relative}.c-wave.on .mini{-webkit-mask-image:linear-gradient(90deg,#000 var(--ph,0%),rgb(0 0 0/.35) var(--ph,0%));mask-image:linear-gradient(90deg,#000 var(--ph,0%),rgb(0 0 0/.35) var(--ph,0%))}.c-wave.on:after{content:"";position:absolute;left:var(--ph,0%);top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:2px;background:var(--tx);pointer-events:none}
 .trow .dur{color:var(--mut);font-variant-numeric:tabular-nums;text-align:right}
 .trow .rdots{color:var(--mut)}.trow .rdots:hover{color:var(--tx)}
 .trow .n{position:relative;display:grid;place-items:center}.trow .grip{position:absolute;inset:0;margin:auto;width:28px;height:36px;border:0;border-radius:6px;background:none;color:var(--dim);cursor:grab;display:grid;place-items:center;opacity:0;touch-action:none}
@@ -1654,6 +1654,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#playRec')){if(songs[P.id]){if(P.buf||BG.on){toggle();return}if(P.loading)return}const f=sortRows(tracks()).find(s=>curVer(s));if(f)load(f.id,true);return}
   if(e.target.closest('#upBtn')||e.target.closest('#drop')){pickFor=null;$('#fileIn').click();return}
   const m=e.target.closest('[data-menu]');if(m){const s=songs[m.dataset.menu];s.inAlbum=!s.inAlbum;if(s.inAlbum)s.order=tracks().length;saveSong(s.id,0);reorder(tracks().map(x=>x.id));draw(true);return}
+  /* a click on the waveform plays the song from that spot */
+  const wv=e.target.closest('.trow .c-wave'),mc=wv&&wv.querySelector('[data-mini]');if(mc){const id=mc.dataset.mini,s=songs[id],b=mc.getBoundingClientRect(),d=P.id===id&&P.buf?P.buf.duration:(curVer(s)||{}).dur||0;if(d){playSong(id,Math.max(0,Math.min(.995,(e.clientX-b.left)/b.width))*d);return}}
   const r=e.target.closest('[data-song]');if(r&&!e.target.closest('button,input,label,.stkr'))go('track',r.dataset.song);
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const r=e.target.closest&&e.target.closest('[data-song],#drop');if(!r||e.target!==r)return;e.preventDefault();if(r.id==='drop'){pickFor=null;$('#fileIn').click()}else go('track',r.dataset.song)});
