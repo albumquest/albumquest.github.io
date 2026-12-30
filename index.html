@@ -410,7 +410,7 @@ body.demo #view{padding-bottom:300px}
 #tour .tft.end .row .b{flex:1}
 #tour .tpl{gap:0}
 }
-.tk.rec,[data-recbtn]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.tk.rec.punching{background:#ffdcd6!important;box-shadow:0 0 0 3px #e0352b55!important}
+.tk.rec,[data-recbtn]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}.tk.rec.punching{background:#ffdcd6!important;box-shadow:0 0 0 3px #e0352b55!important}
 .recsp{font-size:11px;font-weight:600;color:var(--accTx)}
 .xtop{gap:10px;margin:0 0 16px;flex-wrap:wrap}.xtop input{width:220px}
 .xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px 16px}
@@ -2722,6 +2722,7 @@ document.addEventListener('click',async e=>{if(view!=='deck')return;const t=e.ta
 const REC_WORKLET="class R extends AudioWorkletProcessor{process(i){const x=i[0];if(x&&x[0])this.port.postMessage({t:currentTime,d:x[0].slice(0)});return true}}registerProcessor('aq-rec',R)";
 /* iPhone Safari won't open the mic while the page is set to playback-only (which keeps songs playing in the background), so switch to play-and-record around a take */
 function micSession(rec){try{if(navigator.audioSession)navigator.audioSession.type=rec?'play-and-record':'playback'}catch(e){}}
+try{if(localStorage.getItem('aqHp')==='1')REC.hpOk=true}catch(e){}
 async function micOpen(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('This browser can’t record from a microphone');
   const c=ensureCtx();micSession(true);if(c.state==='suspended')await c.resume();
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(er){micSession(false);throw er}
@@ -2732,7 +2733,7 @@ async function micOpen(){if(!navigator.mediaDevices||!navigator.mediaDevices.get
   return {stream,src,node,mute,inLat}}
 function micClose(){try{REC.node.port.onmessage=null;REC.src.disconnect();REC.node.disconnect();REC.mute.disconnect();REC.stream.getTracks().forEach(t=>t.stop())}catch(e){}micSession(false)}
 const micErr=er=>er&&er.name==='NotAllowedError'?'The microphone was blocked. Allow it for this site in your browser settings, then try again.':'Recording didn’t start: '+up(er);
-const hpAsk=()=>openSheet('Headphones on?','<p style="margin:0 0 14px">Record overdubs with headphones for the best results.</p><div class="row"><button class="b pri" type="button" id="hpYes">I’m wearing headphones, record</button><button class="b ghost" type="button" id="hpNo">Not yet</button></div>');
+const hpAsk=pu=>openSheet('Headphones on?','<p style="margin:0 0 14px">Record overdubs with headphones for the best results.</p><div class="row"><button class="b pri" type="button" id="hpYes"'+(pu?' data-pu="1">I’m wearing headphones':'>I’m wearing headphones, record')+'</button><button class="b ghost" type="button" id="hpNo">Not yet</button></div>');
 async function recStart(){const s=curSong(),v=curV();if(!s||!v||!P.buf||REC.on)return;REC.err=null;
   if(!REC.hpOk){hpAsk();return}
   try{const mic=await micOpen();
@@ -2760,7 +2761,7 @@ async function recStop(){if(!REC.on)return;REC.on=false;clearInterval(REC.iv);co
 
 /* punch-in: hold ● to record right where the song is, let go to stop; the song keeps playing */
 async function punchIn(){const s=curSong(),v=curV();if(!s||!v||!P.buf||REC.on||REC.opening)return;REC.err=null;
-  if(!REC.hpOk){hpAsk();return}
+  if(!REC.hpOk){REC.held=false;hpAsk(1);return}
   REC.opening=true;let mic;try{mic=await micOpen()}catch(er){REC.opening=false;REC.err=micErr(er);draw(true);return}
   REC.opening=false;if(!REC.held){micSession(false);try{mic.stream.getTracks().forEach(t=>t.stop());mic.src.disconnect()}catch(e){}return}
   Object.assign(REC,mic,{chunks:[],peak:0,punch:true,pitch:PRM.pitch,loop:[P.loopA,P.loopB],path:v.path,id:s.id});
@@ -3219,7 +3220,7 @@ document.addEventListener('click',e=>{if(view!=='deck')return;const t=e.target.c
   else if(t.id==='tkPlay'){toggle();draw(true)}else if(t.id==='tkStop'){if(P.playing)toggle();seekTo(P.loopA??0);draw(true)}else if(t.id==='tkRew'||t.id==='tkFf'){if(REC.on){toast('Stop recording first');return}dfxOpen=null;next(t.id==='tkFf'?1:-1)}
   else if(t.id==='stOn'){mixOf(s).on=true;if(ownS(s.id))saveSong(s.id,0);stemsSet(true).then(()=>draw(true))}
   else if(t.id==='dSnap'){takeSnap(s)}});
-document.addEventListener('click',e=>{if(e.target.id==='hpYes'){REC.hpOk=true;closeSheet();recStart()}else if(e.target.id==='hpNo')closeSheet()});
+document.addEventListener('click',e=>{if(e.target.id==='hpYes'){REC.hpOk=true;try{localStorage.setItem('aqHp','1')}catch(er){}closeSheet();if(e.target.dataset.pu)toast('You’re set. Hold ● to punch in, let go to stop.',{ms:4200});else recStart()}else if(e.target.id==='hpNo')closeSheet()});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#tSeek');if(!b||!P.buf)return;const r=b.getBoundingClientRect();seekTo((e.clientX-r.left)/r.width*P.buf.duration)});
 document.addEventListener('keydown',e=>{if(e.target.id!=='tSeek'||!P.buf)return;const m={ArrowRight:5,ArrowLeft:-5}[e.key];if(m){e.preventDefault();seekTo(pos()+m)}});
 document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('#wave');if(!c||!P.buf)return;const r=c.getBoundingClientRect(),t=(e.clientX-r.left)/r.width*P.buf.duration;
