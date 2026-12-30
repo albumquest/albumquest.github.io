@@ -1822,7 +1822,7 @@ const HM=()=>({...HM0,...(album.hm||{})});
 function HMset(k,v,quiet){album.hm={...(album.hm||{}),[k]:v};saveAlbum();if(!quiet)draw(true)}
 const HMN={days:'Days until release',mood:'How you’re feeling',stat:'What everybody’s up to',streak:'Streak',next:'Do next',dice:'Dice',way:'In the lab',up:'Coming up',grass:'Lawn'};
 /* a phone keeps Home short: one task, a way to the rest, the streak and what's in the lab */
-const HM_PH=['days','next','streak','way'];
+const HM_PH=['days','next','dice','streak','way'];
 const homeItems=()=>[{h:'Show on Home'},...Object.entries(HMN).filter(([k])=>(innerWidth>760||HM_PH.includes(k))&&(LAWN_ON||k!=='grass')&&(!CALM||!['days','streak','up'].includes(k))).map(([k,n])=>({n,on:!!HM()[k],f:()=>HMset(k,HM()[k]?0:1)})),...(LAWN_ON&&HM().grass?[{h:'Season'},...[['','Follow the calendar'],...Object.entries(LSEA).map(([k,v])=>[k,v.n])].map(([k,n])=>({n,pick:(HM().season||'')===k,f:()=>HMset('season',k)}))]:[])];
 document.addEventListener('click',e=>{const b=e.target.closest('#hmB');if(!b)return;const r=b.getBoundingClientRect();popMenu(r.right,r.bottom+4,homeItems,true)});
 /* the emoji says how it's going: [emoji, headline, line under it] */
