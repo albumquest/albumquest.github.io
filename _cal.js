@@ -17,9 +17,9 @@ function checkIn(big){const till=ckLock();
   if(till)return '<p class="cklk"><b>You’re checked in.</b> You can go again at '+clock(till)+', or as soon as you finish a task.</p>';
   if(CKD.s==null){const n=nowGet();CKD.s=n&&n.s?n.s.id:''}
   const T=tracks(),cur=CKD.s&&ownS(CKD.s),L=cur&&!T.includes(cur)?[cur].concat(T):T,sh=!!HM().share;
-  return moodRow('now',CKD.m,big)+'<form id="ckF" class="ckf"><label class="sr" for="ckT">What’s going on with the record?</label><input id="ckT" maxlength="280" autocomplete="off" placeholder="'+esc(EGS[new Date().getDate()%EGS.length])+'" value="'+esc(CKD.n)+'">'+
-   (L.length?'<label class="sr" for="ckS">Song</label><select id="ckS"><option value="">No song</option>'+L.map(s=>'<option value="'+esc(s.id)+'"'+(CKD.s===s.id?' selected':'')+'>'+esc(s.title)+'</option>').join('')+'</select>':'')+
-   '<div class="ckr"><label class="sw"><input type="checkbox" id="ckP"'+(sh?' checked':'')+'> Share with HAQ artists</label><button type="submit" class="b sm pri" id="ckGo">'+(sh?'Share it':'Save it')+'</button></div></form>'}
+  return moodRow('now',CKD.m,big)+'<form id="ckF" class="ckf'+(CKD.m||CKD.n?' on':'')+'"><label class="sr" for="ckT">What’s on your mind?</label><input id="ckT" maxlength="280" autocomplete="off" placeholder="What’s on your mind?" value="'+esc(CKD.n)+'"><div class="ckr">'+
+   (L.length?'<label class="sr" for="ckS">Song</label><select id="ckS"><option value="">Any song</option>'+L.map(s=>'<option value="'+esc(s.id)+'"'+(CKD.s===s.id?' selected':'')+'>'+esc(s.title)+'</option>').join('')+'</select>':'')+
+   '<label class="sw"><input type="checkbox" id="ckP"'+(sh?' checked':'')+'> Share with the class</label><button type="submit" class="b sm pri" id="ckGo">'+(sh?'Share it':'Save it')+'</button></div></form>'}
 const ckRow=(k,x)=>'<li><span class="ckt2">'+(x.at?clock(x.at):'')+'</span><div>'+(x.m?'<span class="cke" title="'+MOODS[x.m-1][1]+'">'+MOODS[x.m-1][0]+'</span> ':'')+(x.n?'<span class="ckn">'+esc(x.n)+'</span>':x.m?MOODS[x.m-1][1]:'')+(x.s||x.p?'<small>'+esc([x.s,x.p?'Shared':''].filter(Boolean).join(' · '))+'</small>':'')+'</div><button type="button" class="b ghost ib sm" data-ckx="'+esc(k+'|'+x.id)+'" aria-label="Delete this check-in">'+IC.x+'</button></li>';
 function moodHTML(){const k=ymd(today()),E=logDay(k).reverse();
   return '<section id="moodS"><div class="sect"><h2>How are we feeling today?</h2><button type="button" class="lnkb" data-goview="cal">Calendar</button></div>'+checkIn(true)+
@@ -71,7 +71,7 @@ function calDay(E){const k=CAL.sel,d=parse(k),box=$('#calD');if(!box)return;cons
    (T.length?'<div><h3>'+(d>now?'Notes':'The day')+'</h3><ul class="cklst">'+T.map(x=>x.h).join('')+'</ul></div>':'')}
 const calGo=(k,f)=>{CAL.sel=k;const d=parse(k);CAL.y=d.getFullYear();CAL.m=d.getMonth();draw(true);if(f){const b=$('[data-day="'+k+'"]');b&&b.focus({preventScroll:true})}};
 document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-mood],[data-ckx],[data-stopen],[data-stdel],[data-strep],[data-day],#calT,#calP,#calN');if(!t)return;
-  if(t.dataset.mood){const m=+t.dataset.mood.split('|')[1];CKD.m=CKD.m===m?0:m;$$('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mood.split('|')[1]===CKD.m))}
+  if(t.dataset.mood){const m=+t.dataset.mood.split('|')[1];CKD.m=CKD.m===m?0:m;const f=$('#ckF');if(f)f.classList.toggle('on',!!(CKD.m||CKD.n.trim()));$$('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mood.split('|')[1]===CKD.m))}
   else if(t.dataset.ckx)ckDel(t.dataset.ckx);
   else if(t.dataset.stopen){STAT.open[t.dataset.stopen]=!STAT.open[t.dataset.stopen];const n=t.dataset.stopen;statDraw();const b=$('[data-stopen="'+CSS.escape(n)+'"]');b&&b.focus()}
   else if(t.dataset.stdel){if(!confirm('Delete this from the shared feed?'))return;try{await rpc('aq_status_delete',{p_token:token(),p_id:+t.dataset.stdel});const id=+t.dataset.stdel;Object.keys(HM().log||{}).forEach(k=>{const d=logGet(k);if((d.e||[]).some(x=>x.p===id))logPut(k,{...d,e:d.e.map(x=>{if(x.p!==id)return x;const {p,...r}=x;return r})})});await statLoad(true);draw(true)}catch(er){toast(up(er))}}
@@ -83,6 +83,6 @@ document.addEventListener('submit',async e=>{const f=e.target;
   if(f.id==='ckF'){e.preventDefault();CKD.n=$('#ckT').value;ckSend()}
   else if(f.id==='dnF'){e.preventDefault();const n=$('#dnT').value.trim(),h=$('#dnH').value,k=f.dataset.k;if(!n){$('#dnT').focus();return}const d=parse(k),x={id:uid(),n};if(/^\d\d:\d\d/.test(h)){d.setHours(+h.slice(0,2),+h.slice(3,5));x.at=d.getTime()}const g={...logGet(k)};g.e=(g.e||[]).concat([x]);logPut(k,g);draw(true);$('#dnT').focus()}
   else if(f.id==='stRepF'){e.preventDefault();try{await rpc('aq_status_report',{p_token:token(),p_id:+f.dataset.id,p_reason:$('#stWhy').value});closeSheet();toast('Thanks. We’ll take a look.')}catch(er){$('#stMsg').textContent=up(er)}}});
-document.addEventListener('input',e=>{if(e.target.id==='ckT')CKD.n=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='ckT'){CKD.n=e.target.value;const f=$('#ckF');if(f)f.classList.toggle('on',!!(CKD.m||CKD.n.trim()))}});
 document.addEventListener('change',e=>{if(e.target.id==='ckS')CKD.s=e.target.value;else if(e.target.id==='ckP'){HMset('share',e.target.checked?1:0,true);$('#ckGo').textContent=e.target.checked?'Share it':'Save it'}});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[data-day]'),m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!b||!m)return;e.preventDefault();calGo(ymd(addDays(parse(b.dataset.day),m)),true)});
