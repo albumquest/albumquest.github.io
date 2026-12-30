@@ -1690,7 +1690,7 @@ function onTheWay(){const now=today();return recList().filter(r=>(r.cur||!r.a.ar
 const HM0={days:0,streak:1,next:1,way:1,up:1,grass:1,season:''};
 const HM=()=>({...HM0,...(album.hm||{})});
 function HMset(k,v,quiet){album.hm={...(album.hm||{}),[k]:v};saveAlbum();if(!quiet)draw(true)}
-const HMN={days:'Days until release',streak:'Streak',next:'Do next',way:'On the way',up:'Coming up',grass:'Lawn'};
+const HMN={days:'Days until release',streak:'Streak',next:'Do next',way:'In the lab',up:'Coming up',grass:'Lawn'};
 const homeItems=()=>[{h:'Show on Home'},...Object.entries(HMN).filter(([k])=>(LAWN_ON||k!=='grass')&&(!CALM||!['days','streak','up'].includes(k))).map(([k,n])=>({n,on:!!HM()[k],f:()=>HMset(k,HM()[k]?0:1)})),...(LAWN_ON&&HM().grass?[{h:'Season'},...[['','Follow the calendar'],...Object.entries(LSEA).map(([k,v])=>[k,v.n])].map(([k,n])=>({n,pick:(HM().season||'')===k,f:()=>HMset('season',k)}))]:[])];
 document.addEventListener('click',e=>{const b=e.target.closest('#hmB');if(!b)return;const r=b.getBoundingClientRect();popMenu(r.right,r.bottom+4,homeItems,true)});
 /* the emoji says how it's going: [emoji, headline, line under it] */
@@ -1715,7 +1715,7 @@ function vToday(V){const O=HM(),DY=O.days&&!CALM;
    '<div class="hmg"><div class="hmc">'+(O.next?'<section><div class="sect"><h2>Do next</h2><button type="button" class="lnkb" data-goview="todo">All tasks</button></div>'+
      (N.length?'<ul class="tdl">'+N.slice(0,6).map(taskRow).join('')+'</ul>':'<p class="mut">'+(nowGet()?'Just the one you’re on.':'Everything’s checked off. Add a task to any song.')+'</p>')+'</section>':'')+
     '</div>'+
-    '<div class="hmc">'+(O.streak?streakHTML():'')+(O.way&&W.length?'<section><div class="sect"><h2>On the way</h2><button type="button" class="lnkb" data-goview="home">All albums</button></div>'+W.slice(0,4).map(x=>{const art=artOf(x.r),due=x.nx&&x.rel?addDays(x.rel,-7*x.nx.weeks):null,pic=art?'<img src="'+art+'" alt="">':'<span class="hrn">'+IC.disc+'</span>',p=pct(x.f);
+    '<div class="hmc">'+(O.streak?streakHTML():'')+(O.way&&W.length?'<section><div class="sect"><h2>In the lab</h2><button type="button" class="lnkb" data-goview="home">All albums</button></div>'+W.slice(0,4).map(x=>{const art=artOf(x.r),due=x.nx&&x.rel?addDays(x.rel,-7*x.nx.weeks):null,pic=art?'<img src="'+art+'" alt="">':'<span class="hrn">'+IC.disc+'</span>',p=pct(x.f);
        return '<button type="button" class="hrel" data-where="'+(x.d==null?'p|':'a|')+esc(x.r.id)+'"><span class="hrd">'+(x.d==null||!DY?pic:'<b>'+(x.d||'Today')+'</b>'+(x.d?'<small>day'+(x.d===1?'':'s')+' to go</small>':''))+'</span><span style="min-width:0"><span class="hrt" style="display:block">'+esc(nm(x))+'</span><span class="hrm">'+esc(artistOf(x.r.a))+(x.rel&&DY?'<span class="ncr"> · '+esc(fmtY(x.rel))+'</span>':'')+'</span><span class="bar ncr" style="display:block"><i style="width:'+p+'%"></i></span><span class="hrm ncr">'+p+'% finished'+(x.d==null?' · Set a release date':x.nx?' · Next: '+esc(x.nx.name)+(due?', '+esc(fmt(due)):''):'')+'</span></span></button>'}).join('')+'</section>':'')+
      (O.up&&up.length?'<section class="ncr"><div class="sect"><h2>Coming up</h2></div><ul class="hup">'+up.slice(0,6).map(u=>'<li><span class="d'+(u.n<0?' late':'')+'">'+(u.n===0?'Today':u.n===1?'Tomorrow':esc(fmt(u.d)))+'</span><div style="min-width:0"><span>'+esc(u.t)+(u.n<0?' <span class="dim">(past due)</span>':'')+'</span><button type="button" class="tsub" data-where="'+esc(u.where)+'">'+esc(u.sub)+'</button></div></li>').join('')+'</ul></section>':'')+
     '</div></div>');
