@@ -1961,7 +1961,7 @@ function stemNote(s,v){const mine=ownS(s.id),run=SPL&&!SPL.err&&SPL.path===v.pat
   if(run)return '<b id="splMsg">'+esc(SPL.msg)+'</b><div class="prog"><i id="splBar" style="width:'+Math.round((SPL.f||0)*100)+'%"></i></div><small id="splSub">'+esc(SPL.sub||'Keep this tab open. You can keep using the app.')+'</small>';
   if(SPL&&SPL.err&&SPL.for===v.path||SQ.bad[v.path])return '<b>Stems didn’t finish</b><small class="err">'+esc(SPL&&SPL.for===v.path&&SPL.err||'Something stopped the split.')+'</small>'+btn('Try again');
   if(v.nostems)return '<b>Stems removed</b><small>You deleted the stems for this version.</small>'+btn('Split it again');
-  if(window.AQ_DEMO)return '<b>No stems in the demo</b><small>In your own account, songs split by themselves on a computer.</small>';
+  if(window.AQ_DEMO)return '<b>No stems on this one</b><small>Souvenir From Hell has them in the demo. In your own account, songs split by themselves on a computer.</small>';
   if(!canSplit())return '<b>Stems get made on your computer</b><small>Open HAQ in Chrome on your computer and this song splits on its own. Then the stems play here too.</small>'+btn('Try it here anyway');
   if(SQ.full)return '<b>Not enough space</b><small>Your storage is nearly full, so automatic stems are on hold. Delete old versions or stems to make room.</small>'+btn('Split this one anyway');
   if(SQ.pause)return '<b>Stems are paused</b><small>Splitting is on hold.</small>'+btn('Split this one');
