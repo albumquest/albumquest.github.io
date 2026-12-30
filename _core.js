@@ -165,7 +165,7 @@ function playSync(){const on=isOn(),set=(b,me,name)=>{const k=me?1:0;if(b._pl!==
   $$('[data-aplay]').forEach(b=>{const me=on&&playAlb()===b.dataset.aplay;set(b,me,b.dataset.title);b.classList.toggle('on',me)});
   $$('[data-vplay]').forEach(b=>{const [id,p]=b.dataset.vplay.split('|');set(b,on&&P.id===id&&P.path===p,b.dataset.title)});
   $$('#playRec,#shPlay').forEach(b=>{const me=on&&(!!SHV||!!songs[P.id]),k=me?1:0;if(b._pl!==k){b._pl=k;b.innerHTML=(me?IC.pause:IC.play)+(me?'Pause':'Play')}});
-  const tk=$('#tkPlay');if(tk){tk.textContent=on?'❚❚':'▶';tk.classList.toggle('down',on);tk.setAttribute('aria-label',on?'Pause':'Play')}if(typeof miniHead==='function')miniHead()}
+  const tk=$('#tkPlay');if(tk){tk.textContent=on?'❚❚':'▶';tk.classList.toggle('down',on);tk.setAttribute('aria-label',on?'Pause':'Play')}if(typeof miniHead==='function')miniHead();if(typeof calmSync==='function')calmSync()}
 let lastSec=-1;
 function drawPlayer(fast){
   if(!fast)playSync();const bar=$('#player');const s=curSong();

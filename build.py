@@ -1,6 +1,7 @@
 s=open('src.html').read()
 s=s.replace('/*@CORE@*/',open('_core.js').read())
 s=s.replace('/*@ENGINE@*/',open('_engine.js').read()).replace('/*@AUDIO@*/',open('_audio.js').read())
+s=s.replace('/*@CALM@*/',open('_calm.js').read())
 s=s.replace('/*@SIDE@*/',open('_side.js').read())
 s=s.replace('/*@BATCH@*/',open('_batch.js').read())
 s=s.replace('/*@CAL@*/',open('_cal.js').read())
