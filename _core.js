@@ -1,6 +1,6 @@
 /* ---------- record data  ---------- */
 const LV=['IDEA','WRITTEN','DEMO','TRACKING','TRACKED','MIXING','MIXED','OUT FOR MASTERING','MASTERED'];
-const LVS=['IDEA','WRITTEN','DEMO','TRACKING','TRACKED','MIXING','MIXED','AT MASTERING','MASTERED'];
+const LVS=['IDEA','WRITTEN','DEMO','TRACKING','TRACKED','MIXING','MIXED','OUT FOR MASTERING','MASTERED'];
 const LVC=['#6a6860','#9a9789','#c9a46a','#e0a24b','#f2b84b','#b9c46a','#7cc4a4','#7aa7e0','#a58be0'];
 const lvlOf=s=>{if(s.lv!=null){let l=Math.max(0,Math.min(8,+s.lv||0));if(!s.lvv&&(l===1||l===2))l=3-l;return l}return s.p&&s.p.x?8:s.p&&s.p.m?6:s.p&&s.p.t?4:s.p&&s.p.w?1:0};
 function setLevel(s,l){s.lv=l;s.lvv=2;s.p={w:l>=1,t:l>=4,m:l>=6,x:l>=8}}

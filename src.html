@@ -468,11 +468,25 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 .nextup{border:1px solid var(--line);border-radius:var(--r);background:var(--pan);padding:14px;align-self:stretch;display:flex;flex-direction:column;gap:6px;transition:transform .25s,opacity .25s}
 .nextup.rolling{transform:rotate(-2deg) scale(.97);opacity:.5}.nuh{display:flex;justify-content:space-between;align-items:center;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 .nus{display:inline-flex;align-items:center;gap:3px;color:#e5632b;font-weight:700;letter-spacing:0}.nus svg{width:15px;height:15px}
-.nut{font-weight:700;font-size:17px;line-height:1.3}.num{font-size:13px;color:var(--mut)}.nub{margin-top:auto;padding-top:6px;gap:8px}.die{font-size:17px;line-height:1;margin-right:4px}
+.nut{font-weight:700;font-size:17px;line-height:1.3}.nusong{display:block;max-width:100%;background:none;border:0;padding:0;text-align:left;font:inherit;font-size:13px;font-weight:600;color:var(--tx);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nusong:hover{text-decoration:underline}.nuw{font-size:13px;color:var(--mut)}.nub{margin-top:auto;padding-top:6px;gap:8px}.die{font-size:17px;line-height:1;margin-right:4px}
 .setup{border:1px solid var(--line);border-radius:var(--r);background:var(--pan);padding:14px;margin:0 0 18px}.setbar{height:6px;border-radius:99px;background:var(--pan2);margin-top:10px;overflow:hidden}.setbar i{display:block;height:100%;background:var(--acc);border-radius:inherit}
 .walk .wq{margin:16px 0 8px;font-weight:600;font-size:14px}.walk .stages .pill{height:30px}
 @media (max-width:1100px){.phead:has(.nextup){grid-template-columns:168px minmax(0,1fr)}.phead .nextup{grid-column:1/-1}}
 @media (max-width:760px){.phead:has(.nextup){grid-template-columns:104px minmax(0,1fr)}.tpTop{grid-template-columns:1fr;gap:8px}}
+#diceOv{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 55%,rgba(0,0,0,.45));backdrop-filter:blur(3px);padding:16px}#diceOv[hidden]{display:none}
+.dbox{position:relative;width:min(400px,100%);background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;text-align:center;box-shadow:0 24px 60px var(--shade)}
+.dx{position:absolute;right:10px;top:10px}.dlab{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}
+.dstage{height:170px;display:grid;place-items:center;perspective:700px;position:relative;margin:6px 0 4px}
+.cube{width:92px;height:92px;position:relative;transform-style:preserve-3d;cursor:pointer}
+.cube .face{position:absolute;inset:0;background:#fff;border:2px solid #1a1a1a;border-radius:12px;backface-visibility:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12px;gap:4px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.06)}
+.cube .face i{border-radius:50%;margin:3px}.cube .face i.on{background:#1a1a1a}
+.f1{transform:translateZ(46px)}.f6{transform:rotateY(180deg) translateZ(46px)}.f2{transform:rotateY(90deg) translateZ(46px)}.f5{transform:rotateY(-90deg) translateZ(46px)}.f3{transform:rotateX(90deg) translateZ(46px)}.f4{transform:rotateX(-90deg) translateZ(46px)}
+.dshadow{position:absolute;bottom:14px;left:50%;width:90px;height:14px;margin-left:-45px;border-radius:50%;background:rgba(0,0,0,.14);filter:blur(4px)}
+.dstage.land .cube{animation:dbump .35s ease-out}@keyframes dbump{0%{translate:0 0}40%{translate:0 -10px}100%{translate:0 0}}
+.dres{min-height:66px;display:grid;align-content:center;gap:4px;margin:0 0 14px}.dtask{font-weight:700;font-size:19px;line-height:1.25}.dtask.blur{opacity:.55}.dsong{font-size:13px;color:var(--mut)}
+.dbtns{justify-content:center;gap:8px}
+@media (prefers-reduced-motion:reduce){.dstage.land .cube{animation:none}}
+.c-stage .tag{white-space:normal;line-height:1.15;text-align:center;max-width:100%;height:auto;min-height:22px;padding-top:3px;padding-bottom:3px}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -571,10 +585,10 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 .ms .nm{font-weight:600}.ms .dt{color:var(--mut);font-size:13px}.ms.late .dt{color:var(--red)}.ms.next .nm{color:var(--accTx)}
 .ms details{margin-top:3px;color:var(--mut);font-size:13px}.ms summary{cursor:pointer;color:var(--dim);font-size:12px}
 .ms input[type=checkbox]{width:20px;height:20px;accent-color:var(--grn);margin-top:6px}
-.board{display:grid;gap:3px}.brow{display:grid;grid-template-columns:minmax(0,1fr) repeat(8,minmax(0,40px));gap:3px;align-items:center}
+.board{display:grid;gap:3px}.brow{display:grid;grid-template-columns:minmax(110px,1fr) repeat(8,minmax(26px,44px));gap:3px;align-items:end}.brow[role=row]{align-items:center}
 .brow .bn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font-weight:500}
 .cell{height:26px;border:0;border-radius:4px;background:var(--pan2);cursor:pointer;padding:0}.cell.f{background:var(--acc)}.cell.f.top{background:var(--grn)}
-.bhead{font-size:10px;color:var(--dim);text-align:center;font-weight:600;line-height:1.1}
+.bhead{font-size:11px;color:var(--dim);font-weight:600;line-height:1.1;writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center;white-space:nowrap;padding-bottom:4px}
 
 /* deck */
 #wave{width:100%;height:120px;display:block;cursor:pointer;touch-action:none}
@@ -637,7 +651,7 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
   #toast{bottom:calc(140px + var(--sab))}
   .tpHead h1,.titleIn{font-size:21px}
   .sect{flex-wrap:wrap}.sect form{width:100%;flex-wrap:nowrap}.sect form input{flex:1;width:auto!important}
-  .brow{grid-template-columns:minmax(90px,1fr) repeat(8,minmax(0,26px))}.bhead{writing-mode:vertical-rl;transform:rotate(180deg);height:74px;justify-self:center}
+  .brow{grid-template-columns:minmax(90px,1fr) repeat(8,minmax(22px,26px))}.bhead{font-size:10px}
 }
 body.shv #player{left:0}
 @media (prefers-reduced-motion:reduce){#side{transition:none}}
@@ -868,9 +882,11 @@ function nextCands(){const C=[],secFor=l=>l<2?0:l<=4?1:l<=6?2:3;
   (album.tasks||[]).filter(t=>!t.done).forEach(t=>C.push({k:'r|'+t.id,sid:null,text:t.text,st:5,real:1}));return C}
 function nextWeight(c,M){const st=c.st;let w=M.mode==='cold'?st*st:M.mode==='hot'?(11-st)*(11-st):st;if(M.mode==='hot'&&c.sid&&c.sid===M.hot)w*=.15;if(M.mode==='cold'&&st<6)w*=.3;return w*c.real}
 function nextRoll(skip){const M=momentum(),C=nextCands().filter(c=>c.k!==skip);if(!C.length)return null;let sum=0;const W=C.map(c=>{const w=Math.max(.01,nextWeight(c,M));sum+=w;return w});let r=Math.random()*sum;for(let i=0;i<C.length;i++){r-=W[i];if(r<=0)return C[i]}return C[C.length-1]}
+function nextBest(){const M=momentum(),C=nextCands();if(!C.length)return null;const W=C.map(c=>nextWeight(c,M)+Math.random()*.01);let bi=0;W.forEach((w,i)=>{if(w>W[bi])bi=i});return C[bi]}
 const NXK=()=>'aqNext:'+(album.id||'main');
-function nextCur(){let k=null;try{k=localStorage.getItem(NXK())}catch(e){}const C=nextCands();let c=k&&C.find(x=>x.k===k);if(!c){c=nextRoll();try{c?localStorage.setItem(NXK(),c.k):localStorage.removeItem(NXK())}catch(e){}}return c}
-function nextWhy(M,c){const s=c&&c.sid&&songs[c.sid],hs=M.hot&&songs[M.hot];
+function nextCur(){let k=null;try{k=localStorage.getItem(NXK())}catch(e){}const C=nextCands();let c=k&&C.find(x=>x.k===k);if(!c){c=nextBest();try{c?localStorage.setItem(NXK(),c.k):localStorage.removeItem(NXK())}catch(e){}}return c}
+function nextWhy(M,c){const s=c&&c.sid&&songs[c.sid],hs=M.hot&&songs[M.hot],st=c?c.st:5;
+  if((M.mode==='cold'&&st<6)||(M.mode==='hot'&&st>=7&&!(M.run>=3&&hs&&s&&s.id!==hs.id)))return 'The dice picked this one.';
   if(M.idle==null)return 'Start with a song you’re stoked on. It’s the easiest way in.';
   if(M.mode==='cold')return 'It’s been '+M.idle+' days. Here’s one you’re stoked on, so it’s easy to get going again.';
   if(M.mode==='hot'&&M.run>=3&&hs&&(!s||s.id!==hs.id))return 'You’ve been on '+hs.title+' '+M.run+' days running. Give another song some love.';
@@ -878,17 +894,45 @@ function nextWhy(M,c){const s=c&&c.sid&&songs[c.sid],hs=M.hot&&songs[M.hot];
   return M.streak?M.streak+'-day streak. Keep it rolling.':'Tick one box today to start a streak.'}
 function nextHTML(){if(!tracks().length)return '';const c=nextCur(),M=momentum(),s=c&&c.sid&&songs[c.sid];
   return '<div class="nextup" id="nextUp" aria-live="polite"><div class="nuh"><b>Next up</b>'+(M.streak?'<span class="nus ncr" title="Days in a row you ticked something off">'+IC.flame+M.streak+'</span>':'')+'</div>'+
-   (c?'<div class="nut">'+esc(c.text)+'</div><div class="num">'+(s?'<button type="button" class="lnk" data-goview="track" data-arg="'+esc(s.id)+'" data-nuopen="'+esc(s.id)+'">'+esc(s.title)+'</button> · ':'')+esc(nextWhy(M,c))+'</div>'+
-     '<div class="row nub">'+(c.k[0]==='l'?'<button class="b sm pri" type="button" data-nuopen="'+esc(c.sid)+'">Open the song</button>':'<button class="b sm pri" type="button" id="nuDone" data-ic="check">Done</button>')+'<button class="b sm" type="button" id="nuRoll" title="Roll for a different task" aria-label="Roll the dice for a different task"><span class="die" aria-hidden="true">⚄</span>Roll</button></div>'
-    :'<div class="num">Nothing left on your lists. Add a task to any song.</div>')+'</div>'}
+   (c?'<div class="nut">'+esc(c.text)+'</div>'+(s?'<button type="button" class="nusong" data-nuopen="'+esc(s.id)+'" title="'+esc(s.title)+'">'+esc(s.title)+'</button>':'')+'<div class="nuw">'+esc(nextWhy(M,c))+'</div>'+
+     '<div class="row nub">'+(c.k[0]==='l'?'<button class="b sm pri" type="button" data-nuopen="'+esc(c.sid)+'">Open the song</button>':'<button class="b sm pri" type="button" id="nuDone" data-ic="check">Done</button>')+'<button class="b sm" type="button" id="nuRoll" aria-label="Roll the dice for a task"><span class="die" aria-hidden="true">⚄</span>Roll</button></div>'
+    :'<div class="nuw">Nothing left on your lists. Add a task to any song.</div>')+'</div>'}
 async function nextDone(){const c=nextCur();if(!c)return;const [kind,a,b,d]=c.k.split('|'),now=Date.now();
   if(kind==='t'){const so=songs[a],t=so&&(so.tasks||[]).find(x=>x.id===b);if(t){t.done=true;t.doneAt=now;saveSong(a,0)}}
   else if(kind==='r'){const t=(album.tasks||[]).find(x=>x.id===a);if(t){t.done=true;t.doneAt=now;saveAlbum()}}
   else if(kind==='c'){const w=ckOwner(a),sec=w&&w.L.find(x=>x.id===b),it=sec&&sec.items.find(x=>x.id===d);if(it){it.d=true;it.dAt=now;if(!Array.isArray(w.o.check))w.o.check=w.L;w.save()}}
   try{localStorage.removeItem(NXK())}catch(e){}const M=momentum();toast(M.streak>1?'Nice. '+M.streak+' days in a row.':'Nice. That’s one down.');draw(true)}
 document.addEventListener('click',e=>{const t=e.target.closest('#nuDone,#nuRoll,[data-nuopen]');if(!t)return;e.preventDefault();e.stopPropagation();
-  if(t.id==='nuDone')nextDone();else if(t.id==='nuRoll'){const c=nextCur(),n=nextRoll(c&&c.k);if(n){try{localStorage.setItem(NXK(),n.k)}catch(er){}}const el=$('#nextUp');if(el)el.classList.add('rolling');setTimeout(()=>draw(true),260)}
+  if(t.id==='nuDone')nextDone();else if(t.id==='nuRoll')diceOpen();
   else go('track',t.dataset.nuopen)},true);
+/* ---------- THE DICE: roll your task list ---------- */
+const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+const FACE_ROT={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
+let DICE={spin:[0,0],pick:null,busy:false};
+function dieFace(n,cls){return '<div class="face '+cls+'">'+[1,2,3,4,5,6,7,8,9].map(i=>'<i'+(PIPS[n].includes(i)?' class="on"':'')+'></i>').join('')+'</div>'}
+function diceOpen(){const C=nextCands();if(!C.length){toast('Add a task to any song first');return}let o=$('#diceOv');
+  if(!o){o=document.createElement('div');o.id='diceOv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Roll for a task');document.body.appendChild(o)}
+  o.innerHTML='<div class="dbox"><button class="b ghost ib dx" type="button" id="dClose" aria-label="Close">'+IC.x+'</button><div class="dlab">Roll your task list</div>'+
+   '<div class="dstage"><div class="cube" id="dCube">'+dieFace(1,'f1')+dieFace(2,'f2')+dieFace(3,'f3')+dieFace(4,'f4')+dieFace(5,'f5')+dieFace(6,'f6')+'</div><div class="dshadow"></div></div>'+
+   '<div class="dres" id="dRes" aria-live="polite"><div class="dtask">'+C.length+' thing'+(C.length===1?'':'s')+' on your lists</div><div class="dsong">Tap the die or press Roll</div></div>'+
+   '<div class="row dbtns"><button class="b pri" type="button" id="dRoll"><span class="die" aria-hidden="true">⚄</span>Roll</button><button class="b" type="button" id="dTake" hidden>Do this one</button></div></div>';
+  o.hidden=false;document.body.classList.add('dice-on');setTimeout(()=>{const b=$('#dRoll');b&&b.focus()},30);diceRoll()}
+function diceRoll(){if(DICE.busy)return;const C=nextCands(),cur=DICE.pick||nextCur(),pick=nextRoll(cur&&C.length>1?cur.k:null);if(!pick)return;DICE.busy=true;DICE.pick=pick;
+  const cube=$('#dCube'),res=$('#dRes'),take=$('#dTake'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,n=1+Math.floor(Math.random()*6),[fx,fy]=FACE_ROT[n];
+  take.hidden=true;$('#dRoll').disabled=true;
+  DICE.spin=[DICE.spin[0]+(still?0:720+360*Math.floor(Math.random()*2)),DICE.spin[1]+(still?0:720+360*Math.floor(Math.random()*2))];
+  const rx=DICE.spin[0]-(DICE.spin[0]%360)+fx,ry=DICE.spin[1]-(DICE.spin[1]%360)+fy;DICE.spin=[rx,ry];
+  cube.style.transition=still?'none':'transform 1.4s cubic-bezier(.2,.75,.25,1)';cube.parentElement.classList.remove('land');void cube.offsetWidth;cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';
+  /* names flicker past, slowing down, then land on the pick */
+  let k=0;const steps=still?0:14,tick=()=>{if(k<steps){const c=C[Math.floor(Math.random()*C.length)],so=c.sid&&songs[c.sid];res.innerHTML='<div class="dtask blur">'+esc(c.text)+'</div><div class="dsong">'+esc(so?so.title:'Whole album')+'</div>';k++;setTimeout(tick,35+k*k*1.4)}else land()};
+  const land=()=>{const so=pick.sid&&songs[pick.sid];res.innerHTML='<div class="dtask">'+esc(pick.text)+'</div><div class="dsong">'+esc(so?so.title:'Whole album')+'</div>';cube.parentElement.classList.add('land');take.hidden=false;const r=$('#dRoll');r.disabled=false;r.innerHTML='<span class="die" aria-hidden="true">⚄</span>Roll again';DICE.busy=false;take.focus()};
+  tick()}
+function diceClose(){const o=$('#diceOv');if(o)o.hidden=true;document.body.classList.remove('dice-on');DICE.pick=null;const b=$('#nuRoll');b&&b.focus()}
+document.addEventListener('click',e=>{const o=$('#diceOv');if(!o||o.hidden)return;const t=e.target;
+  if(t.closest('#dRoll')||t.closest('#dCube'))diceRoll();
+  else if(t.closest('#dTake')){if(DICE.pick){try{localStorage.setItem(NXK(),DICE.pick.k)}catch(er){}}diceClose();draw(true);toast('That’s your next up')}
+  else if(t.closest('#dClose')||t===o)diceClose()});
+document.addEventListener('keydown',e=>{const o=$('#diceOv');if(o&&!o.hidden&&e.key==='Escape'){e.preventDefault();diceClose()}});
 /* ---------- ALBUM SETUP: a little checklist that finishes setting up a record ---------- */
 function setupSteps(){const T=tracks();return [
   {k:'songs',n:'Add your songs',ok:T.length>0},
