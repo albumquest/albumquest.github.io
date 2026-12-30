@@ -157,6 +157,8 @@ table.wb{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%
 @media (max-width:760px){.pgrid{grid-template-columns:1fr}.strow{grid-template-columns:1fr;gap:6px}.wb .corner,.wb tbody th,.wb tfoot th{min-width:140px;max-width:150px}.pstrip{flex-wrap:wrap}.pstrip .pb2{flex-basis:100%}}
 .vkey{flex-direction:column;align-items:flex-start}
 .crop{display:grid;gap:12px;justify-items:center}.crop canvas{width:min(260px,70vw);height:min(260px,70vw);border-radius:50%;cursor:grab;touch-action:none;background:var(--pan2);box-shadow:0 0 0 1px var(--line2)}.crop canvas:active{cursor:grabbing}.crz{display:flex;align-items:center;gap:10px;width:min(260px,70vw);font-size:18px;color:var(--mut)}.crz input{flex:1;min-width:0}.crop p{margin:0;font-size:13px;text-align:center}.crop .row{justify-content:center}
+.qtakes{margin:16px 0 0;display:grid;gap:4px}.qtakes svg{width:16px;height:16px}.qtk{display:flex;align-items:center;gap:10px;padding:4px 0}.qtk .pb{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--pan2);color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0}.qtk .pb:hover{background:var(--line2)}.qtk .pb:disabled{opacity:.4}.qtk input{flex:1;min-width:0;height:34px;font-weight:600;border-color:transparent;background:transparent}.qtk input:hover,.qtk input:focus{border-color:var(--line2)}.qtk.off input{opacity:.5}
+.qtk .qn{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cdot{position:relative;width:28px;height:28px;border-radius:50%;background:var(--vc);box-shadow:inset 0 0 0 1px #0002;flex:none;cursor:pointer}.cdot.none{background:none;box-shadow:none;border:2px dashed var(--line2)}.cdot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}.cdot:hover,.cdot:focus-within{outline:2px solid var(--tx);outline-offset:2px}
 .tagsw{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--vc);box-shadow:inset 0 0 0 1px #0002;flex:none}
 .ttags{color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -382,6 +384,17 @@ div.pstrip{cursor:default;padding:6px 8px 6px 16px;gap:8px}.psgo{flex:1;min-widt
 #tour .tpl .d span{background:var(--grn);border-color:var(--grn)}
 #tour .tpl .rel{font-weight:700;color:var(--tx)}
 #tour .tpl .rel span{background:var(--acc);border-color:var(--acc)}
+/* the demo guide: a card over the real app */
+#dmo{position:fixed;right:20px;bottom:98px;z-index:85;width:min(340px,calc(100vw - 24px));background:var(--pan);border:1px solid var(--line2);border-radius:16px;box-shadow:0 18px 50px var(--shade);padding:12px 16px 14px;display:grid;gap:10px}
+#dmo .dmh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--mut)}
+#dmo .dmp{display:flex;gap:4px}#dmo .dmp i{flex:1;height:4px;border-radius:9px;background:var(--line2)}#dmo .dmp i.on{background:var(--grn)}
+#dmo h2{font-size:17px;line-height:1.25;letter-spacing:-.01em;margin:0 0 5px}#dmo p{margin:0;font-size:14px;line-height:1.45;color:var(--mut)}#dmo p b{color:var(--tx)}
+#dmo .row{gap:8px;flex-wrap:nowrap}#dmo .dmx{margin-left:auto}
+#dmo.min{width:auto;padding:0;border:0;background:none;box-shadow:none}#dmo.min .b{box-shadow:0 8px 24px var(--shade);background:var(--tx);color:var(--pan);border-color:var(--tx)}
+body.demo #view{padding-bottom:300px}
+.dmspot{outline:3px solid var(--acc)!important;outline-offset:4px;animation:dmsp 1.5s ease-in-out infinite}@keyframes dmsp{50%{outline-offset:8px;outline-color:color-mix(in srgb,var(--acc) 45%,transparent)}}
+@media (max-width:760px){#dmo{right:12px;bottom:calc(112px + var(--sab));padding:10px 14px 12px;gap:8px}#dmo h2{font-size:16px}#dmo p{font-size:13.5px}body.demo #toast{bottom:auto;top:calc(64px + var(--sat,0px))}}
+@media (prefers-reduced-motion:reduce){.dmspot{animation:none}}
 #tourBtn2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin:14px 0 6px;border:1px solid var(--line);border-radius:999px;background:var(--pan2);color:var(--tx);font:inherit;font-weight:600;font-size:14px;cursor:pointer}#tourBtn2:hover{border-color:var(--tx)}#tourBtn2 small{font-weight:400;color:var(--mut);font-size:12px}#tourBtn2 span{font-size:11px}
 #tour .tpl{gap:0!important}
 @media (max-width:760px){
@@ -469,7 +482,6 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 #diceOv .dlab{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
 .nws{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nwsong{color:var(--accTx)}.nwsep{margin:0 8px;color:var(--dim);font-weight:400}
 #toast.calm{background:#f08a24;color:#fff;box-shadow:0 8px 30px rgba(240,138,36,.35)}
-#demoBar{position:sticky;top:0;z-index:95;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;background:#f2b84b;color:#1c1a17;font-size:13px}#demoBar span{flex:1;min-width:200px}@media (max-width:760px){#demoBar{padding:6px 10px;gap:6px}#demoBar span{min-width:0;font-size:12px}#demoBar span i{display:none}}#demoBar .b.ghost{color:#1c1a17}
 body.dice-on .hroll{visibility:hidden}
 .tt .vpill{flex:none;margin-left:8px;vertical-align:1px}.tt{display:flex;align-items:center;min-width:0}.tt .tn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .deck{background:var(--pan)!important;border:1px solid var(--line);box-shadow:none!important;border-radius:16px}
@@ -794,7 +806,7 @@ body.shv #player{left:0}
 <div id="auth" hidden>
   <form class="card" id="authF" novalidate>
     <div class="brand"><img class="haqlogo" src="logo.png" alt="HAQ"></div>
-    <div><h1 style="font-size:22px">Your record, start to finish.</h1><button type="button" id="tourBtn2"><span aria-hidden="true">▶</span>Try an example album</button><p class="dim" style="font-size:12px;margin:0 0 14px;text-align:center">Click around a finished-ish record. No account needed.</p></div>
+    <div><h1 style="font-size:22px">Your record, start to finish.</h1><button type="button" id="tourBtn2"><span aria-hidden="true">▶</span>Try the demo</button><p class="dim" style="font-size:12px;margin:0 0 14px;text-align:center">The real app with a sample album in it. No account needed.</p></div>
     <div class="row" role="tablist" aria-label="Log in or sign up"><button type="button" class="pill" role="tab" id="aIn" aria-selected="true" aria-pressed="true">Log in</button><button type="button" class="pill" role="tab" id="aUp" aria-selected="false" aria-pressed="false">Sign up</button></div>
     <label class="fld" id="nameF" hidden><span>Your name</span><input id="aName" autocomplete="name" maxlength="80" placeholder="First and last name"></label>
     <label class="fld"><span id="uLbl">Username or email</span><input id="aUser" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
@@ -869,60 +881,11 @@ const SITE=location.origin+location.pathname.replace(/index\.html$/,'');
 const SHARE=(()=>{try{const v=new URLSearchParams(location.search).get('share');return v&&/^[a-f0-9]{16}$/.test(v)?v:null}catch(e){return null}})();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let DEMO=false;
-const token=()=>{if(DEMO)return 'demo';try{return localStorage.getItem(TOKEN)}catch(e){return null}};
+const token=()=>{try{return localStorage.getItem(TOKEN)}catch(e){return null}};
 const setToken=t=>{try{t?localStorage.setItem(TOKEN,t):localStorage.removeItem(TOKEN)}catch(e){}};
-function rpc(fn,args){if(fn==='aq_delete_song'&&args)undoNote('s:'+args.p_id);if(DEMO)return demoRpc(fn,args||{});return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})})
+function rpc(fn,args){if(fn==='aq_delete_song'&&args)undoNote('s:'+args.p_id);return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})})
   .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok)throw new Error((j&&j.message)||'Something went wrong');return j}))}
 
-/* ---------- THE EXAMPLE ALBUM: everything runs in the browser, nothing is saved, music is made on the spot ---------- */
-const DEMO_AUD={};
-const DAY=86400000,dAgo=n=>{const d=new Date();d.setHours(12,0,0,0);return Math.min(Date.now()-60000,d.getTime()-n*DAY)},ymdOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function demoData(){const T=(id,text,done,ago,pr)=>({id,text,done:!!done,...(done?{doneAt:dAgo(ago)}:{}),at:dAgo((ago||0)+3),...(pr?{pr}:{})}),A=(p,name,v,ago,dur)=>({path:p,name,v,dur,at:dAgo(ago),bytes:2e6});
-  const songs=[
-   {id:'d1',title:'Gravel Road',inAlbum:true,order:0,lv:6,stoke:9,tags:['acoustic','slow'],inst:['i0','i2','i4','i11'],audio:[A('demo/1a','gravel road voice memo.m4a',1,40,32),A('demo/1b','Gravel Road rough mix.wav',2,12,32),A('demo/1c','Gravel Road mix 3.wav',3,2,32)],play:'demo/1c',
-    tasks:[T('a1','Bring the vocal up in the bridge',1,1,2),T('a2','Print a version with less reverb',0,0,2),T('a3','Send mix 3 to Sawyer for notes',1,3),{id:'a4',text:'Pick the final mix of the intro',done:true,doneAt:Date.now()-60000,at:dAgo(4)}],notes:{lyrics:'Gravel road and a borrowed truck\nRadio playing what the radio plays\nI kept the window down to feel it\nOne more mile of the same old days\n\nAnd I don’t mind the long way home\nIf the long way’s all I’ve got\nGravel road, you know my name\nAnd you know all the things I’m not'}},
-   {id:'d2',title:'Slow Leak',inAlbum:true,order:1,lv:3,stoke:7,tags:['band','fast'],inst:['i0','i3','i4','i5'],audio:[A('demo/2a','slow leak demo.wav',1,9,30)],
-    tasks:[T('b1','Track drums at the practice space',1,2,3),T('b2','Rewrite verse two',0,0,1),T('b3','Pick a key for the bridge',1,6)],notes:{lyrics:'Slow leak in the front left tire\nSlow leak in the way I talk\nYou said fix it before it’s flat\nI said I’d rather walk'}},
-   {id:'d3',title:'Porch Light',inAlbum:true,order:2,lv:2,stoke:5,tags:['soft','ballad'],inst:['i0','i7'],audio:[A('demo/3a','porch light idea.m4a',1,20,28)],
-    tasks:[T('c1','Finish the second verse',0,0,1),T('c2','Try it on piano',1,5)],notes:{lyrics:'Leave the porch light on for me\nI’ll be late but I’ll be there'}},
-   {id:'d4',title:'Untitled 3',inAlbum:true,order:3,lv:1,stoke:4,tags:['weird','inst'],inst:[],audio:[A('demo/4a','weird loop thing.wav',1,30,26)],tasks:[T('e1','Figure out if this is a song',0,0)]}];
-  const rel=ymdOf(Date.now()+75*DAY);
-  return {account:{id:0,username:'friend'},album:{id:'main',title:'Front Porch Sessions',setup:true,tour:1,walk:1,seen:1,setupOff:true,release:rel,tasks:[T('r1','Book the release show',0,0),T('r2','Order test pressings',0,0,2)]},songs}}
-function demoRpc(fn,a){const no=()=>Promise.reject(new Error('This is an example album, so that’s off. Sign up to do it for real.'));
-  const R={aq_load:()=>DEMO.data,aq_name_get:()=>'friend',aq_audio_used:()=>0,aq_comments_mine:()=>[],aq_library_list:()=>[],aq_share_status:()=>({slug:null}),aq_art_get:()=>demoCover(),aq_activity:()=>[],aq_status_feed:()=>[],aq_explore:()=>[],aq_collab_list:()=>({members:[],of:[]})};
-  if(R[fn])return Promise.resolve(R[fn](a));
-  if(/^aq_(save|name_set|art_set|audio_remove|delete_song|post_comment_delete|status_delete|library_remove)/.test(fn))return Promise.resolve(fn==='aq_name_set'?a.p_name:{});
-  if(/^aq_(share_|status_post|status_report|post_|library_add|collab_|audio_begin|audio_finish|admin_)/.test(fn))return no();
-  return Promise.resolve(null)}
-/* four short tunes, rendered here: pads, bass, a little beat and a hummed line */
-function demoCover(){if(DEMO.cover)return DEMO.cover;const c=document.createElement('canvas');c.width=c.height=600;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,600);gr.addColorStop(0,'#f6c26b');gr.addColorStop(.55,'#e2774a');gr.addColorStop(1,'#5a2f4d');g.fillStyle=gr;g.fillRect(0,0,600,600);
-  g.fillStyle='rgba(255,240,210,.9)';g.beginPath();g.arc(420,210,70,0,Math.PI*2);g.fill();g.fillStyle='#2b1a2a';g.fillRect(0,430,600,170);g.beginPath();g.moveTo(80,430);g.lineTo(230,320);g.lineTo(380,430);g.fill();g.fillRect(110,410,240,20);
-  g.fillStyle='#f6c26b';g.fillRect(200,370,40,40);g.fillStyle='#fff3dc';g.font='700 46px Inter,system-ui,sans-serif';g.fillText('Front Porch',40,520);g.font='600 30px Inter,system-ui,sans-serif';g.fillText('Sessions',42,560);return DEMO.cover=c.toDataURL('image/jpeg',.85)}
-async function demoRender(seed,o){const sr=22050,len=o.dur,ctx=new OfflineAudioContext(1,sr*len,sr),bpm=o.bpm,beat=60/bpm,M=ctx.createGain();M.gain.value=.55;M.connect(ctx.destination);
-  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=o.bright||1800;lp.connect(M);
-  const f=n=>440*Math.pow(2,(n-69)/12),note=(type,n,t,d,g,dest)=>{const os=ctx.createOscillator(),gn=ctx.createGain();os.type=type;os.frequency.value=f(n);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(g,t+.03);gn.gain.setTargetAtTime(0,t+d*.85,.12);os.connect(gn);gn.connect(dest||lp);os.start(t);os.stop(t+d+.6)};
-  const nz=ctx.createBuffer(1,sr*.2,sr),nd=nz.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-  const hat=t=>{const b=ctx.createBufferSource(),h=ctx.createBiquadFilter(),g=ctx.createGain();b.buffer=nz;h.type='highpass';h.frequency.value=7000;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);b.connect(h);h.connect(g);g.connect(M);b.start(t);b.stop(t+.1)};
-  const kick=t=>{const os=ctx.createOscillator(),g=ctx.createGain();os.frequency.setValueAtTime(120,t);os.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);os.connect(g);g.connect(M);os.start(t);os.stop(t+.35)};
-  let t=.2,i=0;const bar=beat*4;
-  while(t<len-bar){const ch=o.prog[i%o.prog.length];ch.forEach(n=>note(o.pad||'triangle',n+o.key,t,bar,.07));note('sine',ch[0]+o.key-12,t,bar*.95,.28,M);
-    if(o.drums){for(let b=0;b<4;b++){if(b%2===0)kick(t+b*beat);hat(t+b*beat+beat/2);if(o.drums>1)hat(t+b*beat)}}
-    if(o.mel&&i>=1){const sc=[0,2,4,7,9,12];for(let k=0;k<4;k++){const r=Math.sin((i*4+k+seed)*12.9898)*43758.5453,x=r-Math.floor(r);note('sine',ch[0]+o.key+12+sc[Math.floor(x*sc.length)],t+k*beat,beat*.9,.09)}}
-    t+=bar;i++}
-  const buf=await ctx.startRendering(),d=buf.getChannelData(0),n=d.length,ab=new ArrayBuffer(44+n*2),v=new DataView(ab),w=(p,str)=>{for(let k=0;k<str.length;k++)v.setUint8(p+k,str.charCodeAt(k))};
-  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
-  let pk=0;for(let k=0;k<n;k++)pk=Math.max(pk,Math.abs(d[k]));const g=pk>0?.89/pk:1;for(let k=0;k<n;k++)v.setInt16(44+k*2,Math.max(-1,Math.min(1,d[k]*g))*32767,true);
-  return URL.createObjectURL(new Blob([ab],{type:'audio/wav'}))}
-async function demoStart(){const b=$('#tourBtn2');if(b){b.disabled=true;b.textContent='Setting up the example…'}
-  const P1=[[0,4,7],[5,9,12],[7,11,14],[5,9,12]],P2=[[0,3,7],[8,12,15],[3,7,10],[10,14,17]],P3=[[0,4,7,11],[9,12,16],[5,9,12,16],[7,11,14]],P4=[[0,3,7],[1,5,8]];
-  const J={'demo/1a':[1,{dur:32,bpm:84,key:55,prog:P1,bright:900}],'demo/1b':[1,{dur:32,bpm:84,key:55,prog:P1,drums:1,bright:1400}],'demo/1c':[1,{dur:32,bpm:84,key:55,prog:P1,drums:1,mel:1,bright:2200}],
-    'demo/2a':[2,{dur:30,bpm:132,key:52,prog:P2,drums:2,mel:1,pad:'sawtooth',bright:1600}],'demo/3a':[3,{dur:28,bpm:72,key:57,prog:P3,mel:1,bright:1200}],'demo/4a':[4,{dur:26,bpm:100,key:50,prog:P4,drums:1,pad:'square',bright:900}]};
-  try{for(const [p,[sd,o]] of Object.entries(J))DEMO_AUD[p]=await demoRender(sd,o)}catch(e){if(b){b.disabled=false;b.textContent='Try an example album'}toast('This browser couldn’t make the example music');return}
-  DEMO={data:demoData()};SQ.pause=true;document.body.classList.add('demo');
-  if(!$('#demoBar')){const d=document.createElement('div');d.id='demoBar';d.innerHTML='<span><b>Example album.</b><i> Click around, play songs, tick boxes.</i> Nothing here saves.</span><button type="button" class="b sm pri" id="demoUp">Sign up for real</button><button type="button" class="b sm ghost" id="demoX">Leave</button>';document.body.prepend(d)}
-  $('#auth').hidden=true;location.hash='';await boot();go('tracks')}
-document.addEventListener('click',e=>{const t=e.target.closest('#demoUp,#demoX');if(!t)return;try{sessionStorage.setItem('aqSignup',t.id==='demoUp'?'1':'')}catch(er){}location.hash='';location.reload()});
 let toastT=null,toastF=null;function toast(m,o){o=o||{};const t=$('#toast');t.textContent=m;t.className=o.tone||'';delete t.dataset.g;if(o.undo){t.dataset.g=UN.g;t.insertAdjacentHTML('beforeend','<button type="button" id="toastU">Undo</button>')}t.hidden=false;clearTimeout(toastT);clearTimeout(toastF);t.style.transition='none';t.style.opacity=1;
   toastT=setTimeout(()=>{const f=o.fade||0;if(!f){t.hidden=true;return}t.style.transition='opacity '+f+'ms ease';t.style.opacity=0;toastF=setTimeout(()=>{t.hidden=true;t.style.opacity=1},f)},o.ms||2600)}
 const uid=()=>(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).replace(/[^a-z0-9]/g,'');
@@ -1031,7 +994,7 @@ function flushSong(id){if(timers['s'+id]){clearTimeout(timers['s'+id]);timers['s
 
 /* ---------- audio files ---------- */
 const AUDIO_MAX=52428800,AUDIO_TOTAL=943718400;
-const audioURL=p=>DEMO&&DEMO_AUD[p]?DEMO_AUD[p]:SB_URL+'/storage/v1/object/public/aq-audio/'+p.split('/').map(encodeURIComponent).join('/');
+const audioURL=p=>window.AQ_DEMO?AQ_DEMO.file(p):SB_URL+'/storage/v1/object/public/aq-audio/'+p.split('/').map(encodeURIComponent).join('/');
 const curVer=s=>{const a=s&&s.audio||[];if(!a.length)return null;return a.find(v=>v.path===s.play)||a[a.length-1]};
 const mmss=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
 const mb=b=>(b/1048576).toFixed(1)+' MB';
@@ -1075,6 +1038,7 @@ function encodeFlac(p,onProg){
     const copy=p.pcm.slice();w.postMessage({sr:p.sr,ch:p.ch,bps:p.bps,pcm:copy,frames:p.frames},[copy.buffer])});
 }
 function putFile(path,blob,onProg){
+  if(window.AQ_DEMO)return AQ_DEMO.put(path,blob,onProg);
   return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST',SB_URL+'/storage/v1/object/aq-audio/'+path.split('/').map(encodeURIComponent).join('/'));
     x.setRequestHeader('apikey',SB_KEY);x.setRequestHeader('Authorization','Bearer '+SB_KEY);x.setRequestHeader('Content-Type','audio/flac');x.setRequestHeader('x-upsert','false');
     x.upload.onprogress=e=>{if(e.lengthComputable)onProg(e.loaded/e.total)};
@@ -1083,7 +1047,6 @@ function putFile(path,blob,onProg){
 }
 let upBusy=false;
 async function uploadAudio(id,file,say,opt){
-  if(DEMO){say('This is an example album, so uploads are off. Sign up to add your own songs.','bad');return false}
   if(upBusy){say('One upload at a time.','bad');return false}
   const s=ownS(id);if(!s||!file)return false;upBusy=true;
   try{
@@ -1578,7 +1541,7 @@ document.addEventListener('keydown',e=>{if(SHV||$('#app').hidden||e.metaKey||e.c
   if(e.key==='/'){const q=$('#rowQ')||$('#albQ');if(q){e.preventDefault();q.focus();q.select()}}else if(e.key==='\\'&&view==='tracks'){e.preventDefault();listenSet()}});
 async function copyShare(){try{const r=await rpc('aq_share_status',{p_token:token()}),slug=r&&typeof r==='object'?r.slug:r;if(!slug){go('share');toast('Make a share link first');return}
   try{await navigator.clipboard.writeText(SITE+'?share='+slug);toast('Share link copied')}catch(x){go('share');toast('Copy the link here')}}catch(er){toast(up(er))}}
-function dlSong(s){const v=curVer(s);if(!v)return;const a=document.createElement('a'),ext=(/\.[a-z0-9]+$/i.exec(v.path)||['.flac'])[0];a.href=audioURL(v.path)+'?download='+encodeURIComponent(s.title.replace(/[\\/:*?"<>|]+/g,' ').trim()+' v'+(v.v||1)+ext);a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+function dlSong(s){const v=curVer(s);if(!v)return;const a=document.createElement('a'),ext=(/\.[a-z0-9]+$/i.exec(v.path)||['.flac'])[0];const fn=s.title.replace(/[\\/:*?"<>|]+/g,' ').trim()+' v'+(v.v||1)+ext;a.href=audioURL(v.path)+(window.AQ_DEMO?'':'?download='+encodeURIComponent(fn));if(window.AQ_DEMO)a.download=fn;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 
 /* ---------- HOME: every album, like Samply's library ---------- */
 const ART={},ARTQ={};
@@ -2597,7 +2560,7 @@ async function stemsSet(on){const v=curV();if(!on||!v||!v.stems){P.stem.on=false
 function afterLoad(id,v){const s=songs[id]||(SHV&&SHV.songs[id]);if(s&&v.stems&&(!s.mix||s.mix.on!==false)&&(view==='deck'||!mixFlat(s)))stemsSet(true);}
 /* ---------- stems, always on: every song's current version gets split in the background, one at a time ---------- */
 const SQ={run:false,pause:false,full:false,first:null,force:false,bad:{},fails:0},STEM_ROOM=104857600;let SW=null;
-const canSplit=()=>!SHV&&!!navigator.gpu&&!/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const canSplit=()=>!SHV&&!window.AQ_DEMO&&!!navigator.gpu&&!/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const stemEst=v=>(v.dur||200)*330000,stemWant=v=>v&&!v.stems&&!v.nostems&&!SQ.bad[v.path];
 const mixFlat=s=>!s.mix||STEMS.every(([k])=>{const m=s.mix[k];return !m||!m.v&&!m.m&&!m.s});
 function stemList(){const T=tracks(),A=T.concat(list().filter(s=>!s.inAlbum),Object.values(SHELFS)),out=[];if(SQ.first)A.forEach(s=>(s.audio||[]).forEach(v=>{if(v.path===SQ.first&&!v.stems)out.push({s,v})}));
@@ -2618,6 +2581,7 @@ function stemNote(s,v){const mine=ownS(s.id),run=SPL&&!SPL.err&&SPL.path===v.pat
   if(run)return '<b id="splMsg">'+esc(SPL.msg)+'</b><div class="prog"><i id="splBar" style="width:'+Math.round((SPL.f||0)*100)+'%"></i></div><small id="splSub">'+esc(SPL.sub||'Keep this tab open. You can keep using the app.')+'</small>';
   if(SPL&&SPL.err&&SPL.for===v.path||SQ.bad[v.path])return '<b>Stems didn’t finish</b><small class="err">'+esc(SPL&&SPL.for===v.path&&SPL.err||'Something stopped the split.')+'</small>'+btn('Try again');
   if(v.nostems)return '<b>Stems removed</b><small>You deleted the stems for this version.</small>'+btn('Split it again');
+  if(window.AQ_DEMO)return '<b>No stems on this one</b><small>Porch Light has them in the demo. In your own account, songs split by themselves on a computer.</small>';
   if(!canSplit())return '<b>Stems get made on your computer</b><small>Open HAQ in Chrome on your computer and this song splits on its own. Then the stems play here too.</small>'+btn('Try it here anyway');
   if(SQ.full)return '<b>Not enough space</b><small>Your storage is nearly full, so automatic stems are on hold. Delete old versions or stems to make room.</small>'+btn('Split this one anyway');
   if(SQ.pause)return '<b>Stems are paused</b><small>Splitting is on hold.</small>'+btn('Split this one');
@@ -2629,7 +2593,7 @@ const dropFile=async pth=>{await rpc('aq_audio_remove',{p_token:token(),p_path:p
 /* background work takes minutes, so pick up anything changed on another device before saving */
 async function stemFresh(s){if(timers['s'+s.id]||busy['s'+s.id])return;const j=await rpc('aq_load',{p_token:token()}),f=(j.songs||[]).find(x=>x&&x.id===s.id);if(!f||timers['s'+s.id]||busy['s'+s.id])return;Object.keys(s).forEach(k=>{if(!(k in f))delete s[k]});Object.assign(s,f,{saved:true})}
 /* the splitter: resample to 44.1k stereo, run Demucs in a worker, save each stem as FLAC */
-async function splitStems(s,v,auto){if(DEMO){if(!auto)toast('Stem splitting is off in the example. Sign up and it runs on your own songs.');return false}if(!s||!v||SPL&&!SPL.err)return false;SPL={path:v.path,title:s.title,msg:'Getting the song ready...',f:0};stemStatus();labSplitUI();const vp=v.path,put=[];
+async function splitStems(s,v,auto){if(window.AQ_DEMO)return false;if(!s||!v||SPL&&!SPL.err)return false;SPL={path:v.path,title:s.title,msg:'Getting the song ready...',f:0};stemStatus();labSplitUI();const vp=v.path,put=[];
   const upd=(m,f,sub)=>{if(m!=null)SPL.msg=m;if(f!=null)SPL.f=f;if(sub!==undefined)SPL.sub=sub;stemStatus();if((curV()||{}).path===vp){labSplitUI()}};
   let w=null;
   try{ensureCtx();let src=P.path===v.path&&P.buf?P.buf:P.cache.get(v.path);if(!src){const r=await fetch(audioURL(v.path));src=await P.ctx.decodeAudioData(await r.arrayBuffer())}
@@ -2691,6 +2655,11 @@ const dbG=d=>d<=-40?0:Math.pow(10,d/20);
 let QS=null;
 const soloOff=()=>{if(!QS)return;const q=QS;QS=null;labGains();if(view==='track')drawQ();return q};
 function soloTick(){if(!QS||!P.playing)return;if(pos()>=QS.end-.03){const back=QS.back;toggle();if(P.buf&&back!=null){P.pos=back;drawPlayer();noteAt()}}}
+async function soloPlay(id){const {s,v}=verDubs(),d=v&&dubsOf(v).find(x=>x.id===id);if(!d||REC.on||REC.busy||qLoad)return;if(QS&&QS.id===id){const b=QS.back;if(P.playing)toggle();else soloOff();P.pos=b??P.pos;drawPlayer();return}
+  const same=P.id===s.id&&P.path===v.path&&P.buf,back=QS?QS.back:same?pos():0;QS=null;if(P.playing&&same)toggle();
+  if(!same||!DUBBUF[d.path]){qLoad=true;drawQ();try{if(!same)await load(s.id,false,0,v.path);await dubsLoad(v)}finally{qLoad=false}if(view!=='track'||trackId!==s.id)return;drawQ()}
+  if(!P.buf||!DUBBUF[d.path]){toast('That part didn’t load. Try again');return}
+  const st=Math.max(0,d.st+(d.nudge||0)/1000);P.loopA=P.loopB=null;QS={id,path:v.path,sid:s.id,back,end:Math.min(P.buf.duration,st+DUBBUF[d.path].duration*(+d.rate||1))};startSrc(Math.min(st,P.buf.duration-.1));drawPlayer();drawQ();const b=document.querySelector('[data-qsolo="'+CSS.escape(id)+'"]');if(b)b.focus()}
 const playSync0=playSync;playSync=function(){if(QS&&(!isOn()||P.id!==QS.sid||P.path!==QS.path))soloOff();playSync0()};
 
 function labActive(){const v=curV();if(!v)return {v:null,D:[],solo:false};if(QS&&QS.path===v.path)return {v:{...v,base:{v:0,m:1,s:0}},D:dubsOf(v).map(d=>({...d,m:0,s:d.id===QS.id?1:0})),solo:true};const D=dubsOf(v);return {v,D,solo:D.some(d=>d.s)||!!(v.base&&v.base.s)}}
@@ -2830,7 +2799,7 @@ function vExplore(V){if(!XP.loaded&&!XP.loading&&!XP.err){xLoad();if(XP.admin==n
    '<p class="mut" style="margin:0 0 14px">Songs other HAQ artists shared. Listen, leave notes at the moment you’re hearing, and remix the ones marked Open.</p>'+
    '<div class="row xtop"><div class="row" role="group" aria-label="Show">'+tabs.map(([k,n])=>'<button type="button" class="pill" data-xsort="'+k+'" aria-pressed="'+(XP.sort===k)+'">'+n+'</button>').join('')+'</div>'+
    '<form id="xSearchF" class="row" style="flex-wrap:nowrap;margin-left:auto"><label class="sr" for="xQ">Search Explore</label><input id="xQ" type="search" placeholder="Search songs or artists" value="'+esc(XP.q)+'" maxlength="60"></form></div>'+
-   (XP.err?'<p class="err">'+esc(XP.err)+' <button class="b ghost sm" type="button" id="xRetry">Try again</button></p>':'')+
+   (XP.err?'<p class="err">'+esc(XP.err)+(window.AQ_DEMO?'':' <button class="b ghost sm" type="button" id="xRetry">Try again</button>')+'</p>':'')+
    (!XP.loaded?(XP.err?'':'<p class="mut">Loading…</p>'):XP.items.length?'<div class="xgrid">'+XP.items.map(xCard).join('')+'</div>'+(XP.done?'':'<div style="text-align:center;margin:18px 0"><button class="b" type="button" id="xMore">'+(XP.loading?'Loading…':'Load more')+'</button></div>'):
      '<div class="card" style="text-align:center;padding:28px"><b>'+(XP.q?'Nothing matches that.':XP.sort==='mine'?'You haven’t posted anything yet.':'Nothing here yet.')+'</b><p class="mut" style="margin:6px 0 14px">Post a song from its page, or from the ⋯ menu on any track.</p><button class="b pri" type="button" id="xNew2">Post a song</button></div>');
 }
@@ -3009,20 +2978,28 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t
   if(!V||String(getSelection()))return;if(CE)chClose(true);const p=spotAt(e.clientX,e.clientY);if(!p)return;if(CSEL)chPut(p.i,CSEL);else{const s=chSong(),fr=p.end,k=fr?-1:(s.chd||[]).findIndex(c=>c.i===p.i);chEdit(p.i,k<0?null:k)}});
 document.addEventListener('paste',e=>{const t=e.target;if(!t.dataset||t.dataset.qn!=='lyrics')return;const s=chSong(),r=chordPaste((e.clipboardData||{getData(){return ''}}).getData('text/plain'));if(!s||!r.ch.length)return;e.preventDefault();const a=t.selectionStart;t.setRangeText(r.text,a,t.selectionEnd,'end');s.notes=s.notes||{};setWords(s,t.value);s.chd=(s.chd||[]).concat(r.ch.map(c=>({i:c.i+a,c:c.c})));saveSong(s.id,0);QE.lyrics=false;drawQ();toast(r.ch.length+' chord'+(r.ch.length>1?'s':'')+' placed over the words')});
 
-/* ---------- quick bar on a song: lyrics, chords and a way into the Lab ---------- */
+/* ---------- quick bar on a song: lyrics, chords, a fast take, hearing a part alone, and a way into the Lab ---------- */
 const QO=lsGet('aqQuick',{lyrics:0}),QE={},QTOP={};let qLoad=false;
 if(QO.chords){QO.lyrics=1;QO.chords=0}const QN={lyrics:'Lyrics & chords'};
 const verDubs=()=>{const s=songs[trackId],v=s&&verOf(s,viewVer);return {s,v,D:dubsOf(v)}};
-function drawQ(){const box=$('#quick');if(!box)return;const {s,v,D}=verDubs(),N=s.notes||{};
+function drawQ(){const box=$('#quick');if(!box)return;const {s,v,D}=verDubs(),mineRec=REC.on&&REC.id===s.id,N=s.notes||{};
   const pane=k=>{const t=N[k]||'',ed=QE[k]||!t;return '<section class="qp" aria-label="Lyrics and chords"><div class="row" style="justify-content:space-between"><h3>Lyrics &amp; chords</h3>'+(t?'<button type="button" class="b ghost sm" data-qedit="'+k+'">'+(ed?'Done':'Edit words')+'</button>':'')+'</div>'+
     '<label class="sr" for="q_capo">Capo and tuning</label><input id="q_capo" class="capo" data-qn="chords" maxlength="200" placeholder="Capo, tuning" value="'+esc(N.chords||'')+'">'+
     (ed?'<label class="sr" for="q_'+k+'">Lyrics</label><textarea id="q_'+k+'" data-qn="'+k+'" class="qt '+k+'" placeholder="Type or paste the lyrics. If they already have chords, those come in too.">'+esc(t)+'</textarea>'+((s.chd||[]).length?'<p class="dim" style="font-size:12px;margin:0">Your chords stay with their words while you edit.</p>':''):
      '<div class="chpal" id="chPal" role="group" aria-label="Chords"></div><div class="qt sheet" id="sheetV" data-qs="'+k+'" tabindex="0" role="region" aria-label="Lyrics with chords"></div>')+'</section>'};
   const open=Object.keys(QN).filter(k=>QO[k]);
   box.innerHTML='<div class="row qbar">'+Object.keys(QN).map(k=>'<button type="button" class="b" data-q="'+k+'" aria-expanded="'+!!QO[k]+'" aria-pressed="'+!!QO[k]+'">'+QN[k]+'</button>').join('')+
-    (v?'<button type="button" class="b" id="qLab">'+IC.flask+'Open in the Lab'+(D.length?' <span class="dim">'+D.length+' part'+(D.length>1?'s':'')+'</span>':'')+'</button>':'')+'</div>'+
-   (open.length?'<div class="qpanes'+(open.length>1?' two':'')+'">'+open.map(pane).join('')+'</div>':'');
+    (!v?'':mineRec?'<button type="button" class="b recbtn on" id="qStop"><span class="dotr"></span>Stop</button><b id="recT" class="qtime">'+mmss((Date.now()-REC.started)/1000)+'</b><span class="meter" aria-hidden="true"><i id="recM"></i></span>':REC.busy||qLoad?'<span class="dim" role="status">'+esc(REC.busy||'Getting the song ready...')+'</span>':'<button type="button" class="b recbtn" id="qRec" title="Plays the song and records you on top. Starts 2 seconds before the playhead."><span class="dotr"></span>Record a part</button>')+
+    (v&&!mineRec?'<button type="button" class="b" id="qLab">'+IC.flask+'Open in the Lab</button>':'')+'</div>'+
+   (REC.err&&(!REC.id||REC.id===s.id)?'<p class="err" role="alert">'+esc(REC.err)+'</p>':'')+
+   (open.length?'<div class="qpanes'+(open.length>1?' two':'')+'">'+open.map(pane).join('')+'</div>':'')+
+   (D.length?'<div class="qtakes"><h3>Added parts <span class="dim" style="text-transform:none;letter-spacing:0;font-weight:500">'+D.length+'</span></h3>'+
+     D.map(d=>{const me=QS&&QS.id===d.id;return '<div class="qtk'+(d.m?' off':'')+'"><button type="button" class="pb" data-qsolo="'+esc(d.id)+'"'+(mineRec||qLoad?' disabled':'')+' aria-label="'+(me?'Stop ':'Hear only ')+esc(d.name)+'" title="'+(me?'Stop':'Hear this part by itself')+'">'+(me?IC.pause:IC.play)+'</button><span class="qn">'+esc(d.name)+(d.m?' <span class="dim">Muted</span>':'')+'</span><span class="dim">'+mmss(d.dur)+'</span></div>'}).join('')+'</div>':'');
   drawChords();box.querySelectorAll('[data-qs],[data-qn]').forEach(e=>{e.scrollTop=QTOP[s.id+(e.dataset.qs||e.dataset.qn)]||0})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qsolo],#qRec,#qStop');if(!b)return;if(b.dataset.qsolo)soloPlay(b.dataset.qsolo);else if(b.id==='qRec')qRecord();else recStop()});
+async function qRecord(){if(QS){if(P.playing)toggle();soloOff()}const {s,v}=verDubs();if(!s||!v||REC.on||REC.busy||qLoad)return;REC.err=null;REC.id=s.id;
+  if(!(P.id===s.id&&P.path===v.path&&P.buf)){qLoad=true;drawQ();const at=P.id===s.id&&P.buf?pos():0;await load(s.id,false,at,v.path);qLoad=false;if(view!=='track'||trackId!==s.id)return;drawQ();if(!P.buf){REC.err='The song didn’t load, so there’s nothing to record over yet.';drawQ();return}}
+  recStart()}
 document.addEventListener('scroll',e=>{const t=e.target;if(t.dataset&&(t.dataset.qs||t.dataset.qn))QTOP[trackId+(t.dataset.qs||t.dataset.qn)]=t.scrollTop},true);
 /* a trimmed version shares its recorded parts with the version it came from, so a file only goes when nothing uses it */
 const dubUsed=(pth,skip)=>Object.values(songs).concat(Object.values(SHELFS)).some(s=>(s.audio||[]).some(v=>!(skip&&skip(s,v))&&dubsOf(v).some(d=>d.path===pth)));
@@ -3359,6 +3336,11 @@ const TOUR=[
   v:()=>'<div class="tcard tmix">'+[['Vocals',72],['Drums',50],['Bass',61],['Other',36],['You',84]].map(([n,h])=>'<span><em><i style="height:'+h+'%"></i></em><small>'+n+'</small></span>').join('')+'</div>'},
  {t:'Get feedback',p:'Share a link to your album in whatever state it’s in. People can comment at exact moments in a song, and you can turn those into tasks.',
   v:()=>'<div class="tcard"><div class="tcm"><b>1:04</b><span>Vocal gets buried here</span></div><span class="tarr dn" aria-hidden="true">'+IC.chev+'</span><div class="tcm task"><span class="tck">'+IC.check+'</span><span>Bring the vocal up in the bridge</span><b>1:04</b></div></div>'}];
+/* ---------- the demo: the real app on a sample album (demo.js). Opens from the login page or a link ending in ?demo ---------- */
+let demoP=false;function demoLoad(){if(demoP)return;demoP=true;const x=document.createElement('script');x.src='demo.js?v=694ccb8d';x.onerror=()=>{demoP=false;x.remove();if($('#app').hidden)boot();toast('Couldn’t load the demo. Try again')};document.head.appendChild(x)}
+/* signed in: save what's pending, then reload into the demo so your own record is out of the way */
+function demoOpen(){if(!token())return demoLoad();if(REC.on||REC.busy||upBusy){toast('Finish what’s saving first');return}
+  const wait=Object.values(timers).some(Boolean)||Object.values(busy).some(Boolean);toast('Opening the demo…');setTimeout(()=>{try{sessionStorage.setItem('aqDemo','1')}catch(e){}location.replace(location.pathname)},wait?1800:0)}
 let tI=-1,tBack=null;
 const tourSeen=()=>{try{return localStorage.getItem('aqTour')==='1'}catch(e){return true}};
 function tourOpen(){tBack=document.activeElement;let o=$('#tour');if(!o){o=document.createElement('div');o.id='tour';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','tourT');document.body.appendChild(o)}
@@ -3369,7 +3351,7 @@ function tourGo(i){tI=Math.max(0,Math.min(TOUR.length-1,i));const s=TOUR[tI],las
    '<div class="tft'+(last?' end':'')+'"><div class="tdots" role="group" aria-label="Steps">'+TOUR.map((x,k)=>'<button type="button" data-tgo="'+k+'" aria-label="Step '+(k+1)+' of '+TOUR.length+': '+x.t+'"'+(k===tI?' aria-current="step"':'')+'></button>').join('')+'</div><div class="row">'+(tI?'<button type="button" class="b" data-tour="b">Back</button>':'')+
    (!last?'<button type="button" class="b pri" data-tour="n">'+(tI?'Next':'Show me')+'</button>':inn?'<button type="button" class="b" data-tour="date">Set a release date</button><button type="button" class="b pri" data-tour="up">Upload a demo</button>':'<button type="button" class="b pri" data-tour="join">Create an account</button>')+'</div></div></div>';
   $('#tourT').focus({preventScroll:true});$('#tour').scrollTop=0}
-document.addEventListener('click',e=>{if(e.target.closest('#tourBtn2')){demoStart();return}if(e.target.closest('#tourBtn')){tourOpen();return}
+document.addEventListener('click',e=>{if(e.target.closest('#tourBtn2')){demoOpen();return}if(e.target.closest('#tourBtn')){tourOpen();return}
   const g=e.target.closest('[data-tgo]');if(g){tourGo(+g.dataset.tgo);return}const b=e.target.closest('[data-tour]');if(!b)return;const k=b.dataset.tour;
   if(k==='n')tourGo(tI+1);else if(k==='b')tourGo(tI-1);else{tBack=null;tourClose();if(k==='date')go('plan');else if(k==='up'){go('tracks');pickFor=null;$('#fileIn').click()}else if(k==='join'){$('#aUp').click();$('#aUser').focus()}}});
 /* while it's open, the app's own shortcuts stay quiet */
@@ -3469,7 +3451,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='cmF')return;e.pre
 const _onTick=onTick;onTick=function(){if(SHV){drawShWave();return}_onTick()};
 const _onLoaded=onLoaded;onLoaded=function(){if(SHV){if(P.id!==shSel){shSel=P.id;drawShareView()}else drawShWave();return}_onLoaded()};
 
-boot();
+{let d=/[?&]demo\b/.test(location.search)&&!SHARE;try{d=d||sessionStorage.getItem('aqDemo')==='1';sessionStorage.removeItem('aqDemo')}catch(e){}if(d){paintIcons();demoLoad()}else boot()}
 </script>
 </body>
 </html>

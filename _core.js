@@ -54,14 +54,13 @@ function flushSong(id){if(timers['s'+id]){clearTimeout(timers['s'+id]);timers['s
 
 /* ---------- audio files ---------- */
 const AUDIO_MAX=52428800,AUDIO_TOTAL=943718400;
-const audioURL=p=>DEMO&&DEMO_AUD[p]?DEMO_AUD[p]:SB_URL+'/storage/v1/object/public/aq-audio/'+p.split('/').map(encodeURIComponent).join('/');
+const audioURL=p=>window.AQ_DEMO?AQ_DEMO.file(p):SB_URL+'/storage/v1/object/public/aq-audio/'+p.split('/').map(encodeURIComponent).join('/');
 const curVer=s=>{const a=s&&s.audio||[];if(!a.length)return null;return a.find(v=>v.path===s.play)||a[a.length-1]};
 const mmss=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
 const mb=b=>(b/1048576).toFixed(1)+' MB';
 /*@AUDIO@*/
 let upBusy=false;
 async function uploadAudio(id,file,say,opt){
-  if(DEMO){say('This is an example album, so uploads are off. Sign up to add your own songs.','bad');return false}
   if(upBusy){say('One upload at a time.','bad');return false}
   const s=ownS(id);if(!s||!file)return false;upBusy=true;
   try{

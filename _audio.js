@@ -38,6 +38,7 @@ function encodeFlac(p,onProg){
     const copy=p.pcm.slice();w.postMessage({sr:p.sr,ch:p.ch,bps:p.bps,pcm:copy,frames:p.frames},[copy.buffer])});
 }
 function putFile(path,blob,onProg){
+  if(window.AQ_DEMO)return AQ_DEMO.put(path,blob,onProg);
   return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST',SB_URL+'/storage/v1/object/aq-audio/'+path.split('/').map(encodeURIComponent).join('/'));
     x.setRequestHeader('apikey',SB_KEY);x.setRequestHeader('Authorization','Bearer '+SB_KEY);x.setRequestHeader('Content-Type','audio/flac');x.setRequestHeader('x-upsert','false');
     x.upload.onprogress=e=>{if(e.lengthComputable)onProg(e.loaded/e.total)};
