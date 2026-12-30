@@ -487,6 +487,9 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 .dbtns{justify-content:center;gap:8px}
 @media (prefers-reduced-motion:reduce){.dstage.land .cube{animation:none}}
 .c-stage .tag{white-space:normal;line-height:1.15;text-align:center;max-width:100%;height:auto;min-height:22px;padding-top:3px;padding-bottom:3px}
+.ckl li{display:flex;align-items:center;gap:8px}.ck input.ckt,.ck input.cksn{flex:1;min-width:0;height:auto;min-height:0;border:1px solid transparent;box-shadow:none;background:none;font:inherit;color:inherit;padding:3px 6px;margin:0 0 0 -2px;border-radius:6px}
+.ck input.ckt:hover,.ck input.cksn:hover{border-color:var(--line)}.ck input.ckt:focus,.ck input.cksn:focus{border-color:var(--acc);background:var(--bg);outline:none}
+.ckl li.done input.ckt{text-decoration:line-through;color:var(--dim)}.ck input.cksn{font-weight:600;font-size:13px;flex:0 1 auto;width:auto;max-width:55%}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -1410,7 +1413,7 @@ document.addEventListener('input',e=>{if(e.target.id==='accIn'){const L=lookGet(
 document.addEventListener('change',e=>{if(e.target.id==='accIn')lookSheet()});
 
 /* ---------- INSTRUMENTS: what you want on each song (separate from tags) ---------- */
-const INST0=['Lead vocal','Harmonies','Acoustic guitar','Electric guitar','Bass','Drums','Percussion','Piano','Keys','Organ','Synth','Pedal steel','Banjo','Mandolin','Fiddle','Strings','Horns','Harmonica'];
+const INST0=['Lead vocal','Harmonies','Acoustic guitar','Electric guitar','Bass','Drums','Percussion','Piano','Keys','Organ','Synth','Pedal steel','Banjo','Mandolin','Fiddle','Strings','Horns','Harmonica','Other parts'];
 const instDefs=()=>Array.isArray(album.instdefs)?album.instdefs:INST0.map((n,i)=>({id:'i'+i,n}));
 const instMine=()=>{if(!Array.isArray(album.instdefs))album.instdefs=instDefs().map(x=>({...x}));return album.instdefs};
 const instNames=s=>(s.inst||[]).map(id=>(instDefs().find(x=>x.id===id)||{}).n).filter(Boolean).join(', ');
@@ -1471,27 +1474,41 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.datase
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.scolin)return;const r=document.querySelector('.trow[data-song="'+CSS.escape(t.dataset.scolin)+'"]');if(r){r.classList.add('vibe');r.style.setProperty('--vc',t.value)}});
 
 /* ---------- CHECKLISTS: sections of checkboxes, for each song and for the record ---------- */
-const CK_SONG=[['Writing',['Lyrics finished','Chords and structure','Arrangement worked out']],
- ['Recording',['Scratch track','Drums','Bass','Guitars','Keys and other parts','Lead vocal','Harmonies']],
- ['Mix',['Rough mix','Mix notes addressed','Final mix signed off']],
- ['Release',['Mastered','Credits written','ISRC code','Lyrics uploaded','Registered (BMI, The MLC, SoundExchange)']]];
+const CK_SONG=[['Writing',['Finish lyrics','Finish chords and structure']],
+ ['Recording',[]],
+ ['Mix',['Mix it','Rev 1 – ','Send out for mastering']],
+ ['Release',['Get masters back','Approve masters','Upload it','Pitch for playlists','Send to publications','Make content','Schedule content']]];
+const trackOf=n=>'Track '+n.charAt(0).toLowerCase()+n.slice(1);
 const CK_REC=[['Artwork',['Cover art final','Back cover and credits','Square art for streaming']],
  ['Distribution',['Pick a distributor','Masters uploaded','Metadata and credits checked','Pre-save link live','Pitched to Spotify editorial']],
  ['Registration',['BMI works registered','The MLC','SoundExchange','Copyright (Form SR)']],
  ['Promo',['Press photos','Bio and one-sheet','Reels batch ready','Playlist pitches sent','Release show booked']]];
 const ckMake=T=>T.map(([n,items])=>({id:uid(),name:n,items:items.map(t=>({id:uid(),t,d:false}))}));
 /* a song or record keeps the default sections until you tick something; then they're saved */
-function ckOf(o,kind){if(!Array.isArray(o.check))Object.defineProperty(o,'_ck',{value:o._ck||ckMake(kind==='s'?CK_SONG:CK_REC),configurable:true,writable:true});return Array.isArray(o.check)?o.check:o._ck}
+const CK_OLD={'Lyrics finished':'Finish lyrics','Chords and structure':'Finish chords and structure','Rough mix':'Mix it','Mix notes addressed':'Rev 1 – ','Final mix signed off':'Send out for mastering','Mastered':'Get masters back'},
+  CK_DROP=new Set(['Arrangement worked out','Scratch track','Drums','Bass','Guitars','Keys and other parts','Lead vocal','Harmonies','Credits written','ISRC code','Lyrics uploaded','Registered (BMI, The MLC, SoundExchange)']);
+function ckMigrate(o){if(o.ckv>=2||!Array.isArray(o.check))return;const N=ckMake(CK_SONG);
+  o.check.forEach(sec=>{const tgt=N.find(x=>x.name===sec.name);if(!tgt){N.push(sec);return}tgt.id=sec.id;
+    const D=instDefs();sec.items.forEach(it=>{const im=sec.name==='Recording'&&D.find(d=>d.n.toLowerCase()===String(it.t).toLowerCase());if(im){if(it.d&&!tgt.items.some(x=>x.inst===im.id))tgt.items.push({...it,t:trackOf(im.n),inst:im.id});return}const nt=CK_OLD[it.t];if(nt){const d=tgt.items.find(x=>x.t===nt);if(d){d.id=it.id;d.d=it.d;d.dAt=it.dAt}}else if(!CK_DROP.has(it.t)&&!tgt.items.some(x=>x.t===it.t))tgt.items.push(it)})});
+  o.check=N;o.ckv=2;if(o.id&&songs[o.id])saveSong(o.id,1500)}
+function ckRec(o,L){const sec=L.find(x=>x.rec)||L.find(x=>x.name==='Recording');if(!sec)return;sec.rec=1;const D=instDefs(),want=(o.inst||[]).filter(id=>D.some(d=>d.id===id));
+  sec.items=sec.items.filter(it=>!it.inst||want.includes(it.inst)||it.d);
+  want.forEach(id=>{const it=sec.items.find(x=>x.inst===id);if(!it){const at=sec.items.filter(x=>x.inst).length;sec.items.splice(at,0,{id:uid(),t:trackOf(D.find(d=>d.id===id).n),d:false,inst:id})}})}
+function ckOf(o,kind){if(kind==='s')ckMigrate(o);if(!Array.isArray(o.check))Object.defineProperty(o,'_ck',{value:o._ck||ckMake(kind==='s'?CK_SONG:CK_REC),configurable:true,writable:true});const L=Array.isArray(o.check)?o.check:o._ck;if(kind==='s')ckRec(o,L);return L}
 const ckCount=L=>{let a=0,b=0;L.forEach(x=>x.items.forEach(i=>{b++;if(i.d)a++}));return [a,b]};
 const ckSum=L=>{const [a,b]=ckCount(L);return b?a+' of '+b:''};
 function ckHTML(L,own){
   return L.map(sec=>{const a=sec.items.filter(i=>i.d).length,b=sec.items.length,k=own+'|'+sec.id;
-    return '<div class="ck"><div class="ckh"><b>'+esc(sec.name)+'</b><span class="n">'+a+'/'+b+'</span><span class="bar" aria-hidden="true"><i style="width:'+(b?a/b*100:0)+'%"></i></span><button class="b ghost ib sm" type="button" data-cksdel="'+esc(k)+'" aria-label="Remove the '+esc(sec.name)+' section">'+IC.x+'</button></div>'+
-     '<ul class="ckl">'+sec.items.map(i=>'<li class="'+(i.d?'done':'')+'"><label><input type="checkbox" data-ck="'+esc(k+'|'+i.id)+'"'+(i.d?' checked':'')+'><span>'+esc(i.t)+'</span></label><button class="b ghost ib sm" type="button" data-ckdel="'+esc(k+'|'+i.id)+'" aria-label="Remove '+esc(i.t)+'">'+IC.x+'</button></li>').join('')+'</ul>'+
+    return '<div class="ck"><div class="ckh"><input class="cksn" value="'+esc(sec.name)+'" data-cksn="'+esc(k)+'" maxlength="40" aria-label="Section name"><span class="n">'+a+'/'+b+'</span><span class="bar" aria-hidden="true"><i style="width:'+(b?a/b*100:0)+'%"></i></span><button class="b ghost ib sm" type="button" data-cksdel="'+esc(k)+'" aria-label="Remove the '+esc(sec.name)+' section">'+IC.x+'</button></div>'+
+     '<ul class="ckl">'+sec.items.map(i=>'<li class="'+(i.d?'done':'')+'"><input type="checkbox" data-ck="'+esc(k+'|'+i.id)+'"'+(i.d?' checked':'')+' aria-label="'+esc(i.t.trim()||'Untitled')+' done"><input class="ckt" value="'+esc(i.t)+'" data-ckt="'+esc(k+'|'+i.id)+'" maxlength="100" aria-label="Edit '+esc(i.t.trim()||'item')+'"'+(i.inst?' title="From the instruments you picked"':'')+'><button class="b ghost ib sm" type="button" data-ckdel="'+esc(k+'|'+i.id)+'" aria-label="Remove '+esc(i.t)+'">'+IC.x+'</button></li>').join('')+'</ul>'+(sec.rec&&!sec.items.length?'<p class="dim" style="font-size:12px;margin:4px 0 6px">Pick instruments for this song and each one gets a box here.</p>':'')+
      '<form class="ckadd" data-ckadd="'+esc(k)+'"><label class="sr" for="cka'+esc(sec.id)+'">Add to '+esc(sec.name)+'</label><input id="cka'+esc(sec.id)+'" placeholder="Add to '+esc(sec.name)+'" maxlength="100" autocomplete="off"></form></div>'}).join('')+
    '<form class="ckadd" data-cknew="'+esc(own)+'"><label class="sr" for="ckn'+esc(own)+'">New section</label><input id="ckn'+esc(own)+'" placeholder="New section, like Vinyl or Music video" maxlength="40" autocomplete="off"><button class="b sm" type="submit" data-ic="plus">Section</button></form>';
 }
 function ckOwner(own){if(own==='rec')return {o:album,L:ckOf(album,'r'),save:()=>saveAlbum()};const s=songs[own];if(!s)return null;return {o:s,L:ckOf(s,'s'),save:()=>saveSong(s.id,0)}}
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&(t.dataset.ckt||t.dataset.cksn);if(!k)return;const [own,sid,iid]=k.split('|'),w=ckOwner(own);if(!w)return;const sec=w.L.find(x=>x.id===sid);if(!sec)return;
+  if(t.dataset.cksn){const v=t.value.trim();if(!v){t.value=sec.name;return}sec.name=v}else{const it=sec.items.find(x=>x.id===iid);if(!it)return;it.t=t.value.slice(0,100)}
+  if(!Array.isArray(w.o.check))w.o.check=w.L;w.save()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.ckt,.cksn')){e.preventDefault();e.target.blur()}});
 function ckCommit(w){if(!Array.isArray(w.o.check))w.o.check=w.L;w.save();const f=document.activeElement&&document.activeElement.id;draw(true);if(f&&$('#'+f))$('#'+f).focus()}
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ck;if(!k)return;const [own,sid,iid]=k.split('|'),w=ckOwner(own);if(!w)return;
   const it=((w.L.find(x=>x.id===sid)||{}).items||[]).find(x=>x.id===iid);if(!it)return;it.d=e.target.checked;if(it.d)it.dAt=Date.now();ckCommit(w);const b=$('[data-ck="'+k+'"]');if(b)b.focus()},true);
