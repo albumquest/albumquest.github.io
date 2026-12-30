@@ -32,7 +32,6 @@ const FS2='precision highp float;varying vec2 v;uniform sampler2D S,O;uniform fl
 'void main(){vec2 u=v;float V=vhs,ln=floor(v.y*240.),fr=floor(T*29.97),band=0.,hs=0.;'+
 'if(V>0.){u.x+=V*(rnd(vec2(ln,fr))-.5)*.003;u.x+=V*.005*sin(v.y*7.+T*1.1)*(ns(vec2(T*.6,2.))-.3);'+
 'hs=smoothstep(.055,0.,v.y);u.x+=V*hs*(.025+.06*rnd(vec2(ln,fr)));'+
-'float bp=1.-fract(T*.05);band=smoothstep(.03,0.,abs(v.y-bp))*smoothstep(.35,.6,ns(vec2(T*.4,7.)));u.x+=V*band*(rnd(vec2(ln,fr+1.))-.5)*.07;'+
 'u.y+=V*.003*step(.985,rnd(vec2(fr,5.)));}'+
 'vec3 c=g(u);'+
 'if(V>0.){float px=1./420.;vec3 y0=yq(c);float Y=y0.x*.36+(yq(g(u+vec2(px,0.))).x+yq(g(u-vec2(px,0.))).x)*.22+(yq(g(u+vec2(2.*px,0.))).x+yq(g(u-vec2(2.*px,0.))).x)*.1;'+
@@ -41,7 +40,7 @@ const FS2='precision highp float;varying vec2 v;uniform sampler2D S,O;uniform fl
 'vec3 t=rg(vec3(Y,C*.8));t=t*.88+.05;t*=vec3(1.03,1.,.94);'+
 'float gn=rnd(vec2(floor(v.x*360.),ln)+fr*vec2(.37,.11))-.5;t+=gn*.08*V;t+=vec3(gn,-gn,gn*.5)*.03*V;'+
 't+=step(.997,rnd(vec2(ln,fr)))*step(rnd(vec2(floor(v.x*30.),ln+fr)),.55)*.7;'+
-'t+=band*step(.8,rnd(vec2(floor(v.x*200.),ln+fr)))*.6;t+=hs*step(.6,rnd(vec2(floor(v.x*160.),ln+fr)))*.35;'+
+'t+=hs*step(.6,rnd(vec2(floor(v.x*160.),ln+fr)))*.35;'+
 't*=1.-.1*(.5+.5*sin(v.y*240.*6.2832));vec2 q=v-.5;t*=1.-.55*dot(q,q);'+
 'c=mix(c,t,clamp(V*1.5,0.,1.));}'+
 'if(st>0.){vec2 r=floor(v*vec2(270.,270.*asp));float n=rnd(r+floor(T*24.)*vec2(17.,31.)),w=ns(vec2(v.y*5.,T*2.5));c=mix(c,vec3(n),clamp(st*(.28+.62*st+.3*(w-.5)),0.,.92)*(1.-.65*texture2D(O,u).a));}gl_FragColor=vec4(clamp(c,0.,1.),1.);}';
