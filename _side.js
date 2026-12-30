@@ -14,7 +14,7 @@ function phCrop(im){const nm=$('#prfN')?$('#prfN').value:null;CROP={im,z:1,x:.5,
 /* the square of the photo that shows, kept inside its edges */
 function cropBox(){const {im,z}=CROP,s=Math.min(im.width,im.height)/z,cl=(v,full)=>Math.max(s/2/full,Math.min(1-s/2/full,v));CROP.x=cl(CROP.x,im.width);CROP.y=cl(CROP.y,im.height);return [CROP.x*im.width-s/2,CROP.y*im.height-s/2,s]}
 function cropPaint(c){const g=c.getContext('2d'),n=c.width,[x,y,s]=cropBox();g.fillStyle='#fff';g.fillRect(0,0,n,n);g.imageSmoothingQuality='high';g.drawImage(CROP.im,x,y,s,s,0,0,n,n)}
-function cropDraw(){const c=$('#crC');if(!c||!CROP)return;cropPaint(c);const r=$('#crZ');r.value=Math.round(Math.log(CROP.z)/Math.log(CROPMAX)*100);r.setAttribute('aria-valuetext',Math.round(CROP.z*100)+'%')}
+function cropDraw(){const c=$('#crC');if(!c||!CROP)return;cropPaint(c);const r=$('#crZ');r.value=Math.round(Math.log(CROP.z)/Math.log(CROPMAX)*100);rfill(r);r.setAttribute('aria-valuetext',Math.round(CROP.z*100)+'%')}
 /* resize around a spot in the circle (0 to 1 each way), so what's under your fingers stays put */
 function cropZoom(z,px,py){if(!CROP)return;px=px??.5;py=py??.5;z=Math.max(1,Math.min(CROPMAX,z));const [x,y,s]=cropBox(),im=CROP.im,n=Math.min(im.width,im.height)/z;CROP.z=z;CROP.x=(x+px*s-px*n+n/2)/im.width;CROP.y=(y+py*s-py*n+n/2)/im.height;cropDraw()}
 function cropMove(dx,dy){const s=cropBox()[2];CROP.x-=dx*s/CROP.im.width;CROP.y-=dy*s/CROP.im.height;cropDraw()}
