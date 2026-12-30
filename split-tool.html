@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HAQ stem split</title>
+<style>body{font:16px system-ui;margin:40px;max-width:640px}a{display:block;margin:10px 0;font-size:18px}#st{white-space:pre-wrap}</style></head>
+<body><h1>Splitting Souvenir From Hell</h1><p id="st">Starting…</p><div id="out"></div>
+<script type="module">
+const st=m=>document.getElementById('st').textContent=m;
+const wav=(l,r,sr)=>{const n=l.length,b=new ArrayBuffer(44+n*4),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*4,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*4,true);
+  let o=44;for(let i=0;i<n;i++){v.setInt16(o,Math.max(-1,Math.min(1,l[i]))*32767,true);v.setInt16(o+2,Math.max(-1,Math.min(1,r[i]))*32767,true);o+=4}return new Blob([b],{type:'audio/wav'})};
+try{
+  const ab=await (await fetch('demo/souvenir-from-hell.mp3')).arrayBuffer();
+  const ctx=new AudioContext({sampleRate:44100}),src=await ctx.decodeAudioData(ab);
+  const L=src.getChannelData(0).slice(),R=(src.numberOfChannels>1?src.getChannelData(1):src.getChannelData(0)).slice();
+  const w=new Worker('stems-worker.js',{type:'module'});
+  const stems=await new Promise((ok,no)=>{w.onerror=e=>no(new Error('worker failed: '+(e.message||'')));w.onmessage=e=>{const d=e.data;
+    if(d.t==='dl')st('Downloading the splitter… '+(d.mb?Math.round(d.mb)+' of '+Math.round(d.of)+' MB':''));
+    else if(d.t==='engine')st('Engine: '+d.engine);
+    else if(d.t==='prog')st('Splitting… '+Math.round(d.f*100)+'%');
+    else if(d.t==='done')ok(d.stems);else if(d.t==='err')no(new Error(d.m))};
+    w.postMessage({t:'split',l:L,r:R},[L.buffer,R.buffer])});
+  const out=document.getElementById('out');
+  for(const k of ['vocals','drums','bass','other']){const a=document.createElement('a');a.href=URL.createObjectURL(wav(stems[k].left,stems[k].right,44100));a.download='souvenir-'+k+'.wav';a.id='dl-'+k;a.textContent='Download '+k;out.appendChild(a)}
+  st('DONE');
+}catch(e){st('ERROR: '+e.message)}
+</script></body></html>
