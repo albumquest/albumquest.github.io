@@ -410,7 +410,7 @@ div.pstrip{cursor:default;padding:6px 8px 6px 16px;gap:8px}.psgo{flex:1;min-widt
 #tour .tpl .d span{background:var(--grn);border-color:var(--grn)}
 #tour .tpl .rel{font-weight:700;color:var(--tx)}
 #tour .tpl .rel span{background:var(--acc);border-color:var(--acc)}
-#tourBtn2{justify-self:start;border:0;background:none;padding:4px 0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:13px}
+#tourBtn2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin:14px 0 6px;border:1px solid var(--line);border-radius:999px;background:var(--pan2);color:var(--tx);font:inherit;font-weight:600;font-size:14px;cursor:pointer}#tourBtn2:hover{border-color:var(--tx)}#tourBtn2 small{font-weight:400;color:var(--mut);font-size:12px}#tourBtn2 span{font-size:11px}
 #tour .tpl{gap:0!important}
 @media (max-width:760px){
 #tour{padding:10px}
@@ -490,6 +490,10 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 .ckl li{display:flex;align-items:center;gap:8px}.ck input.ckt,.ck input.cksn{flex:1;min-width:0;height:auto;min-height:0;border:1px solid transparent;box-shadow:none;background:none;font:inherit;color:inherit;padding:3px 6px;margin:0 0 0 -2px;border-radius:6px}
 .ck input.ckt:hover,.ck input.cksn:hover{border-color:var(--line)}.ck input.ckt:focus,.ck input.cksn:focus{border-color:var(--acc);background:var(--bg);outline:none}
 .ckl li.done input.ckt{text-decoration:line-through;color:var(--dim)}.ck input.cksn{font-weight:600;font-size:13px;flex:0 1 auto;width:auto;max-width:55%}
+.tnx{display:grid;gap:6px;text-align:left}.tnh{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;color:var(--mut)}.tnh span{color:#e5632b;font-weight:700;letter-spacing:0}.tnt{font-weight:700;font-size:17px}.tnx small{color:var(--mut);font-size:12px}
+.tnd{width:44px;height:44px;border:2px solid var(--tx);border-radius:10px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:6px;margin-top:6px;justify-self:end;animation:tdie 2.4s ease-in-out infinite}.tnd i{width:6px;height:6px;border-radius:50%;background:var(--tx);place-self:center}.tnd i:nth-child(1){grid-area:1/1}.tnd i:nth-child(2){grid-area:1/3}.tnd i:nth-child(3){grid-area:2/2}.tnd i:nth-child(4){grid-area:3/1}.tnd i:nth-child(5){grid-area:3/3}
+@keyframes tdie{0%,70%{transform:rotate(0)}85%{transform:rotate(200deg)}100%{transform:rotate(360deg)}}
+.texp{display:grid;gap:8px;text-align:left}.texp div{display:flex;align-items:center;gap:10px}.texp span{width:34px;height:34px;border-radius:7px;flex:none}.texp b{font-size:14px}.texp small{color:var(--mut);font-size:12px}.texp em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--pan2)}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -698,7 +702,7 @@ body.shv #player{left:0}
 <div id="auth" hidden>
   <form class="card" id="authF" novalidate>
     <div class="brand"><img class="haqlogo" src="logo.png" alt="HAQ"></div>
-    <div><h1 style="font-size:22px">Your record, start to finish.</h1></div>
+    <div><h1 style="font-size:22px">Your record, start to finish.</h1><button type="button" id="tourBtn2"><span aria-hidden="true">▶</span>See how HAQ works</button><p class="dim" style="font-size:12px;margin:0 0 14px;text-align:center">Takes a minute. No account needed.</p></div>
     <div class="row" role="tablist" aria-label="Log in or sign up"><button type="button" class="pill" role="tab" id="aIn" aria-selected="true" aria-pressed="true">Log in</button><button type="button" class="pill" role="tab" id="aUp" aria-selected="false" aria-pressed="false">Sign up</button></div>
     <label class="fld"><span id="uLbl">Username or email</span><input id="aUser" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
     <label class="fld" id="mailF" hidden><span>Email</span><input id="aMail" type="email" autocomplete="email"></label>
@@ -707,7 +711,6 @@ body.shv #player{left:0}
     <label class="pshow"><input type="checkbox" id="aShow"> Show password</label>
     <button class="b pri" id="aGo" type="submit" style="height:40px">Log in</button>
     <p class="err" id="aErr" role="alert"></p>
-    <button type="button" id="tourBtn2">New here? See what makes HAQ different</button>
   </form>
 </div>
 
@@ -2394,6 +2397,8 @@ const TOUR=[
   v:()=>'<div class="tfiles"><span>New Recording 47.m4a</span><span>chorus idea maybe.wav</span><span>final_v3.wav</span><span>final_FINAL_real.wav</span></div><span class="tarr" aria-hidden="true">'+IC.chev+'</span><div class="talb"><span class="tcov">'+IC.disc+'</span><b>Your album</b><small>11 songs, 4 mixed</small></div>'},
  {t:'It knows what’s left to do',a:'You get a list of songs. It can’t tell you how close any of them are.',b:'Every song has a stage, from idea to mastered. Add tasks, check off parts as you record them and watch the whole album fill in. You can even mark how stoked you are on each one, because that matters too.',
   v:()=>'<div class="tcard tlst">'+[['Front Porch','Mastered',100,9],['Slow Leak','Mixing',62,7],['Untitled 3','Idea',8,4]].map(([n,s,w,k])=>'<div><b>'+n+'</b><span class="tstg">'+s+'</span><span class="tprg"><i style="width:'+w+'%"></i></span><span class="tstk">'+k+'</span></div>').join('')+'</div>'},
+ {t:'It tells you what to work on next',a:'You open the project, stare at the list and close it again.',b:'Next up picks a task for you. Been away a while? It hands you a song you’re stoked on so it’s easy to start. On a streak? It nudges you toward the one you’ve been putting off. Or roll the dice and let your task list decide.',
+  v:()=>'<div class="tcard tnx"><div class="tnh"><b>NEXT UP</b><span>🔥 4</span></div><div class="tnt">Track pedal steel</div><small>Slow Leak · 4 days in a row. Here’s one you’ve been putting off.</small><div class="tnd"><i></i><i></i><i></i><i></i><i></i></div></div>'},
  {t:'See the whole record at a glance',a:'Every song is one more line in a list, and they all look alike.',b:'Tag a song slow, sad or whatever fits, and it gets its own color, so you can see how the record flows. Pick the instruments each song needs and they show up in the Tracker, ready to check off as you record them.',
   v:()=>'<div class="tcard tcol">'+[['Front Porch','Slow','#3b6fb5','Acoustic, pedal steel'],['Slow Leak','Driving','#d9603f','Drums, bass, electric'],['Untitled 3','Weird','#8a4fc0','Synth, tape loops']].map(([n,t,c,i])=>'<div style="--c:'+c+'"><i></i><b>'+n+'</b><span class="tstg">'+t+'</span><small>'+i+'</small></div>').join('')+'</div>'},
  {t:'It gives you a finish line',a:'The songs sit there until you find the time.',b:'Pick a theoretical release date and HAQ works backwards from that point to make you a schedule and help keep your project on time.',
@@ -2402,6 +2407,8 @@ const TOUR=[
   v:()=>'<div class="tcard"><div class="tly"><i style="width:78%"></i><i style="width:62%"></i><i class="on" style="width:84%"></i><i style="width:55%"></i></div><div class="trec"><span class="dotr"></span>Recording<b>0:12</b></div>'+tw(2.3,20)+'</div>'},
  {t:'There’s a 4-track in the back',a:'You can hear the song, but changing anything means going back to the session.',b:'The Lab pulls a song apart into vocals, drums, bass and everything else, then gives you faders, EQ, loudness meters, and tape emulations and effects. Slow it down, try something, bounce it as a new version. Your original never changes.',n:'Splitting happens in the background on a computer, not on a phone.',
   v:()=>'<div class="tcard tmix">'+[['Vocals',72],['Drums',50],['Bass',61],['Other',36],['You',84]].map(([n,h])=>'<span><em><i style="height:'+h+'%"></i></em><small>'+n+'</small></span>').join('')+'</div>'},
+ {t:'Share it, remix it, trade notes',a:'Your demos sit in a folder nobody hears.',b:'Post a song to Explore for other HAQ artists to hear and comment on. Open it up and they can pull it into their own Lab, add parts, and post a remix. Save a friend’s album to your library and keep up with it.',
+  v:()=>'<div class="tcard texp">'+[['Front Porch','you','#3b6fb5','Open'],['Slow Leak (remix)','nic','#d9603f',''],['Gravel Road','sawyer','#4f9a5a','Open']].map(([n,a,c,o])=>'<div><span style="background:'+c+'"></span><b>'+n+'</b><small>'+a+'</small>'+(o?'<em>'+o+'</em>':'')+'</div>').join('')+'</div>'},
  {t:'Feedback turns into a to-do list',a:'People leave comments, and it’s on you to remember them.',b:'Send one link to the album. People can leave a comment at the exact second they mean, and one click turns that comment into a task on the song.',
   v:()=>'<div class="tcard"><div class="tcm"><b>1:04</b><span>Vocal gets buried here</span></div><span class="tarr dn" aria-hidden="true">'+IC.chev+'</span><div class="tcm task"><span class="tck">'+IC.check+'</span><span>Bring the vocal up in the bridge</span><b>1:04</b></div></div>'},
  {t:'Every version stays put',p:'Drop in a new mix with the same title and it becomes the next version. Switch between them while it plays and you stay at the same spot, so you’re comparing the mixes and not your memory of them. Go ahead and put your first song in.',
