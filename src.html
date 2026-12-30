@@ -803,9 +803,9 @@ body.shv #player{left:0}
       <button type="button" class="sitem" data-view="todo"><span class="th" data-ic="check"></span><span class="lab">Tasks</span><span class="badge" id="todoN" hidden></span></button>
       <button type="button" class="sitem" data-view="cal"><span class="th" data-ic="cald"></span><span class="lab">Calendar</span></button>
       <button type="button" class="sitem" data-view="home"><span class="th" data-ic="home"></span><span class="lab">Albums</span></button>
+      <button type="button" class="sitem" data-view="tracks"><span class="th" data-ic="list"></span><span class="lab">Tracks</span></button>
       <button type="button" class="sitem" data-view="explore"><span class="th" data-ic="compass"></span><span class="lab">Explore</span></button>
       <h3 id="navAlb"></h3>
-      <button type="button" class="sitem" data-view="tracks"><span class="th" data-ic="list"></span><span class="lab">Tracks</span></button>
       <button type="button" class="sitem" data-view="prog"><span class="th" data-ic="flame"></span><span class="lab">Progress</span><span class="badge" id="progN" hidden></span></button>
       <button type="button" class="sitem" data-view="sheet"><span class="th" data-ic="grid"></span><span class="lab">Tracker</span></button>
       <button type="button" class="sitem ncr" data-view="plan"><span class="th" data-ic="cal"></span><span class="lab">Plan</span></button>
@@ -1029,20 +1029,23 @@ function thPlace(){TH.d.forEach(o=>{o.el.style.left=o.x+'px';o.el.style.top=o.y+
 function thFling(vx,vy){if(!TH||TH.flying)return;TH.flying=true;TH.held=false;$('#thHint').hidden=true;
   const sp=Math.hypot(vx,vy);if(sp<6){const a=Math.random()*Math.PI*2,v=24+Math.random()*12;vx=Math.cos(a)*v;vy=Math.sin(a)*v}else if(sp>70){vx*=70/sp;vy*=70/sp}
   TH.d.forEach((o,i)=>{o.el.className='tdie fly';const j=i?1.15:.9,t=(Math.random()-.5)*.5;o.vx=(vx*Math.cos(t)-vy*Math.sin(t))*j;o.vy=(vx*Math.sin(t)+vy*Math.cos(t))*j;o.done=false});
-  const step=()=>{if(!TH)return;const W=innerWidth-DS,H=innerHeight-DS;let moving=false;
+  /* steps are timed off the clock, so a roll takes the same time on every screen; after a second the felt gets sticky */
+  let last=performance.now(),owe=0,n=0;
+  const step=()=>{const fr=++n>54?.86:.955;const W=innerWidth-DS,H=innerHeight-DS;let moving=false;
     TH.d.forEach(o=>{if(o.done)return;let hit=false;o.x+=o.vx;o.y+=o.vy;o.rot+=(o.vx+o.vy)*1.4;
       if(o.x<0){o.x=0;o.vx=-o.vx*.78;hit=true}if(o.x>W){o.x=W;o.vx=-o.vx*.78;hit=true}if(o.y<0){o.y=0;o.vy=-o.vy*.78;hit=true}if(o.y>H){o.y=H;o.vy=-o.vy*.78;hit=true}
-      o.vx*=.982;o.vy*=.982;const v=Math.hypot(o.vx,o.vy);
+      o.vx*=fr;o.vy*=fr;const v=Math.hypot(o.vx,o.vy);
       if(hit){o.el.classList.remove('hit');void o.el.offsetWidth;o.el.classList.add('hit')}
       if(v>2.5&&++TH.k%(v>14?3:6)===0){o.n=1+Math.floor(Math.random()*6);dieSet(o.el,o.n)}
-      if(v<.55){o.done=true;o.rot=Math.round(o.rot/90)*90;o.el.className='tdie land'}else moving=true});
+      if(v<1){o.done=true;o.rot=Math.round(o.rot/90)*90;o.el.className='tdie land'}else moving=true});
     /* the two dice knock into each other */
     const [a,b]=TH.d,dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy)||1;
     if(dist<DS*.92){const nx=dx/dist,ny=dy/dist,push=(DS*.92-dist)/2;a.x-=nx*push;a.y-=ny*push;b.x+=nx*push;b.y+=ny*push;
       const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){a.vx+=rv*nx*.9;a.vy+=rv*ny*.9;b.vx-=rv*nx*.9;b.vy-=rv*ny*.9;if(Math.abs(rv)>1.5){a.done=b.done=false;moving=true}}}
-    thPlace();if(!moving){thLand();return}requestAnimationFrame(step)};
-  requestAnimationFrame(step)}
-function thLand(){const n=TH.d.map(o=>o.n);thPlace();setTimeout(()=>{const L=$('#throwL');if(L)L.hidden=true;TH=null;diceResult(n)},800)}
+    return moving};
+  const tick=now=>{if(!TH)return;owe+=Math.max(0,Math.min(100,now-last));last=now;let go=true;while(go&&owe>=16.6){owe-=16.6;go=step()}thPlace();if(!go){thLand();return}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick)}
+function thLand(){const n=TH.d.map(o=>o.n);thPlace();setTimeout(()=>{const L=$('#throwL');if(L)L.hidden=true;TH=null;diceResult(n)},350)}
 function thCancel(){if(!TH||TH.flying)return;TH=null;$('#throwL').hidden=true;document.body.classList.remove('dice-on');const b=$('#nuRoll');b&&b.focus()}
 /* the dice landed: show what they picked */
 function diceResult(n){const C=nextPool(),cur=DICE.pick||nextCur(),pick=nextRoll(cur&&C.length>1?cur.k:null);if(!pick){thCancel();return}DICE.pick=pick;
