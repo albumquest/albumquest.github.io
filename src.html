@@ -495,6 +495,7 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 @keyframes tdie{0%,70%{transform:rotate(0)}85%{transform:rotate(200deg)}100%{transform:rotate(360deg)}}
 .texp{display:grid;gap:8px;text-align:left}.texp div{display:flex;align-items:center;gap:10px}.texp span{width:34px;height:34px;border-radius:7px;flex:none}.texp b{font-size:14px}.texp small{color:var(--mut);font-size:12px}.texp em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--pan2)}
 .b.bail{background:transparent;color:#d23b3b;border:1px solid #d23b3b;box-shadow:none}.b.bail:hover{background:color-mix(in srgb,#d23b3b 8%,transparent)}
+#diceOv .dlab{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -972,7 +973,7 @@ function thCancel(){if(!TH||TH.flying)return;TH=null;$('#throwL').hidden=true;do
 function diceResult(n){const C=nextPool(),cur=DICE.pick||nextCur(),pick=nextRoll(cur&&C.length>1?cur.k:null);if(!pick){thCancel();return}DICE.pick=pick;
   let o=$('#diceOv');if(!o){o=document.createElement('div');o.id='diceOv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','dTask');document.body.appendChild(o)}
   const so=pick.sid&&songs[pick.sid];
-  o.innerHTML='<div class="dbox"><button class="b ghost ib dx" type="button" id="dClose" aria-label="Close">'+IC.x+'</button><div class="dlab">You rolled '+n[0]+' + '+n[1]+'</div>'+
+  o.innerHTML='<div class="dbox"><button class="b ghost ib dx" type="button" id="dClose" aria-label="Close">'+IC.x+'</button><div class="dlab">you rolled '+n[0]+' + '+n[1]+'</div>'+
    '<div class="dmini" aria-hidden="true"><span class="tdie sm">'+pipHTML(n[0])+'</span><span class="tdie sm">'+pipHTML(n[1])+'</span></div>'+
    '<div class="dres"><div class="dtask" id="dTask">'+esc(pick.text)+'</div><div class="dsong">'+esc(so?so.title:'Whole album')+'</div></div>'+
    '<div class="row dbtns"><button class="b pri" type="button" id="dTake">Start</button><button class="b" type="button" id="dRoll"><span class="die" aria-hidden="true">⚄</span>Roll again</button></div></div>';
