@@ -1736,7 +1736,7 @@ function studioLine(d){const h=d.getHours(),L=LINES[h<5?'late':h<12?'morning':h<
 function vToday(V){const O=HM(),DY=O.days&&!CALM;
   const N=doNext(),W=onTheWay(),now=today(),soon=W.find(x=>x.d!=null),all=list().concat(Object.values(SHELFS)),nm=x=>x.r.a.title||'Untitled album';
   const hey=esc(studioLine(new Date()));
-  const head=!all.length?'Add some songs and HAQ will tell you what’s left':soon&&DY?(soon.d===0?esc(nm(soon))+' is out today':soon.d+' day'+(soon.d===1?'':'s')+' until '+esc(nm(soon))+' comes out'):hey;
+  const head=!all.length?'Add some songs and HAQ will tell you what’s left':soon&&DY?(soon.d===0?esc(nm(soon))+' is out today':soon.d+' day'+(soon.d===1?'':'s')+' until '+esc(nm(soon))):hey;
   /* the next three weeks: plan milestones and tasks with a due date */
   const up=[];W.forEach(x=>x.open.slice(0,2).forEach((o,i)=>{const n=dayDiff(now,o.due);if(n<=21&&(n>=0||!i))up.push({d:o.due,n,t:o.x.name,sub:whereOf(x.r.id),where:'p|'+x.r.id})}));if(DY)W.forEach(x=>{if(x.d!=null&&x.d<=21)up.push({d:x.rel,n:x.d,t:'Release day',sub:whereOf(x.r.id),where:'p|'+x.r.id})});
   everyTask().forEach(x=>{const d=parse(x.t.due);if(!d||x.done)return;const n=dayDiff(now,d);if(n<=21)up.push({d,n,t:x.t.text,sub:whereOf(x.aid,x.song),where:x.song?'s|'+x.song.id:'a|'+x.aid})});up.sort((a,b)=>a.d-b.d);
