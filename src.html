@@ -498,6 +498,7 @@ a.aopen,#libNav a.sitem{text-decoration:none;color:var(--tx)}
 #diceOv .dlab{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
 .nws{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nwsong{color:var(--accTx)}.nwsep{margin:0 8px;color:var(--dim);font-weight:400}
 #toast.calm{background:#f08a24;color:#fff;box-shadow:0 8px 30px rgba(240,138,36,.35)}
+#demoBar{position:sticky;top:0;z-index:95;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;background:#f2b84b;color:#1c1a17;font-size:13px}#demoBar span{flex:1;min-width:200px}@media (max-width:760px){#demoBar{padding:6px 10px;gap:6px}#demoBar span{min-width:0;font-size:12px}#demoBar span i{display:none}}#demoBar .b.ghost{color:#1c1a17}
 /* app shell */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}#app>div:last-child{min-width:0}
 #side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px calc(90px + var(--sab));display:flex;flex-direction:column;gap:18px}
@@ -795,7 +796,7 @@ body.shv #player{left:0}
 <div id="auth" hidden>
   <form class="card" id="authF" novalidate>
     <div class="brand"><img class="haqlogo" src="logo.png" alt="HAQ"></div>
-    <div><h1 style="font-size:22px">Your record, start to finish.</h1><button type="button" id="tourBtn2"><span aria-hidden="true">▶</span>See how HAQ works</button><p class="dim" style="font-size:12px;margin:0 0 14px;text-align:center">Takes a minute. No account needed.</p></div>
+    <div><h1 style="font-size:22px">Your record, start to finish.</h1><button type="button" id="tourBtn2"><span aria-hidden="true">▶</span>Try an example album</button><p class="dim" style="font-size:12px;margin:0 0 14px;text-align:center">Click around a finished-ish record. No account needed.</p></div>
     <div class="row" role="tablist" aria-label="Log in or sign up"><button type="button" class="pill" role="tab" id="aIn" aria-selected="true" aria-pressed="true">Log in</button><button type="button" class="pill" role="tab" id="aUp" aria-selected="false" aria-pressed="false">Sign up</button></div>
     <label class="fld" id="nameF" hidden><span>Your first name</span><input id="aName" autocomplete="given-name" maxlength="40" placeholder="What should we call you?"></label>
     <label class="fld"><span id="uLbl">Username or email</span><input id="aUser" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
@@ -868,10 +869,60 @@ const SITE=location.origin+location.pathname.replace(/index\.html$/,'');
 const SHARE=(()=>{try{const v=new URLSearchParams(location.search).get('share');return v&&/^[a-f0-9]{16}$/.test(v)?v:null}catch(e){return null}})();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const token=()=>{try{return localStorage.getItem(TOKEN)}catch(e){return null}};
+let DEMO=false;
+const token=()=>{if(DEMO)return 'demo';try{return localStorage.getItem(TOKEN)}catch(e){return null}};
 const setToken=t=>{try{t?localStorage.setItem(TOKEN,t):localStorage.removeItem(TOKEN)}catch(e){}};
-function rpc(fn,args){return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})})
+function rpc(fn,args){if(DEMO)return demoRpc(fn,args||{});return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})})
   .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok)throw new Error((j&&j.message)||'Something went wrong');return j}))}
+
+/* ---------- THE EXAMPLE ALBUM: everything runs in the browser, nothing is saved, music is made on the spot ---------- */
+const DEMO_AUD={};
+const DAY=86400000,dAgo=n=>{const d=new Date();d.setHours(12,0,0,0);return Math.min(Date.now()-60000,d.getTime()-n*DAY)},ymdOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function demoData(){const T=(id,text,done,ago,pr)=>({id,text,done:!!done,...(done?{doneAt:dAgo(ago)}:{}),at:dAgo((ago||0)+3),...(pr?{pr}:{})}),A=(p,name,v,ago,dur)=>({path:p,name,v,dur,at:dAgo(ago),bytes:2e6});
+  const songs=[
+   {id:'d1',title:'Gravel Road',inAlbum:true,order:0,lv:6,stoke:9,tags:['acoustic','slow'],inst:['i0','i2','i4','i11'],audio:[A('demo/1a','gravel road voice memo.m4a',1,40,32),A('demo/1b','Gravel Road rough mix.wav',2,12,32),A('demo/1c','Gravel Road mix 3.wav',3,2,32)],play:'demo/1c',
+    tasks:[T('a1','Bring the vocal up in the bridge',1,1,2),T('a2','Print a version with less reverb',0,0,2),T('a3','Send mix 3 to Sawyer for notes',1,3),{id:'a4',text:'Pick the final mix of the intro',done:true,doneAt:Date.now()-60000,at:dAgo(4)}],notes:{lyrics:'Gravel road and a borrowed truck\nRadio playing what the radio plays\nI kept the window down to feel it\nOne more mile of the same old days\n\nAnd I don’t mind the long way home\nIf the long way’s all I’ve got\nGravel road, you know my name\nAnd you know all the things I’m not'}},
+   {id:'d2',title:'Slow Leak',inAlbum:true,order:1,lv:3,stoke:7,tags:['band','fast'],inst:['i0','i3','i4','i5'],audio:[A('demo/2a','slow leak demo.wav',1,9,30)],
+    tasks:[T('b1','Track drums at the practice space',1,2,3),T('b2','Rewrite verse two',0,0,1),T('b3','Pick a key for the bridge',1,6)],notes:{lyrics:'Slow leak in the front left tire\nSlow leak in the way I talk\nYou said fix it before it’s flat\nI said I’d rather walk'}},
+   {id:'d3',title:'Porch Light',inAlbum:true,order:2,lv:2,stoke:5,tags:['soft','ballad'],inst:['i0','i7'],audio:[A('demo/3a','porch light idea.m4a',1,20,28)],
+    tasks:[T('c1','Finish the second verse',0,0,1),T('c2','Try it on piano',1,5)],notes:{lyrics:'Leave the porch light on for me\nI’ll be late but I’ll be there'}},
+   {id:'d4',title:'Untitled 3',inAlbum:true,order:3,lv:1,stoke:4,tags:['weird','inst'],inst:[],audio:[A('demo/4a','weird loop thing.wav',1,30,26)],tasks:[T('e1','Figure out if this is a song',0,0)]}];
+  const rel=ymdOf(Date.now()+75*DAY);
+  return {account:{id:0,username:'friend'},album:{id:'main',title:'Front Porch Sessions',setup:true,tour:1,walk:1,seen:1,setupOff:true,release:rel,tasks:[T('r1','Book the release show',0,0),T('r2','Order test pressings',0,0,2)]},songs}}
+function demoRpc(fn,a){const no=()=>Promise.reject(new Error('This is an example album, so that’s off. Sign up to do it for real.'));
+  const R={aq_load:()=>DEMO.data,aq_name_get:()=>'friend',aq_audio_used:()=>0,aq_comments_mine:()=>[],aq_library_list:()=>[],aq_share_status:()=>({slug:null}),aq_art_get:()=>demoCover(),aq_activity:()=>[],aq_status_feed:()=>[],aq_explore:()=>[],aq_collab_list:()=>({members:[],of:[]})};
+  if(R[fn])return Promise.resolve(R[fn](a));
+  if(/^aq_(save|name_set|art_set|audio_remove|delete_song|post_comment_delete|status_delete|library_remove)/.test(fn))return Promise.resolve(fn==='aq_name_set'?a.p_name:{});
+  if(/^aq_(share_|status_post|status_report|post_|library_add|collab_|audio_begin|audio_finish|admin_)/.test(fn))return no();
+  return Promise.resolve(null)}
+/* four short tunes, rendered here: pads, bass, a little beat and a hummed line */
+function demoCover(){if(DEMO.cover)return DEMO.cover;const c=document.createElement('canvas');c.width=c.height=600;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,600);gr.addColorStop(0,'#f6c26b');gr.addColorStop(.55,'#e2774a');gr.addColorStop(1,'#5a2f4d');g.fillStyle=gr;g.fillRect(0,0,600,600);
+  g.fillStyle='rgba(255,240,210,.9)';g.beginPath();g.arc(420,210,70,0,Math.PI*2);g.fill();g.fillStyle='#2b1a2a';g.fillRect(0,430,600,170);g.beginPath();g.moveTo(80,430);g.lineTo(230,320);g.lineTo(380,430);g.fill();g.fillRect(110,410,240,20);
+  g.fillStyle='#f6c26b';g.fillRect(200,370,40,40);g.fillStyle='#fff3dc';g.font='700 46px Inter,system-ui,sans-serif';g.fillText('Front Porch',40,520);g.font='600 30px Inter,system-ui,sans-serif';g.fillText('Sessions',42,560);return DEMO.cover=c.toDataURL('image/jpeg',.85)}
+async function demoRender(seed,o){const sr=22050,len=o.dur,ctx=new OfflineAudioContext(1,sr*len,sr),bpm=o.bpm,beat=60/bpm,M=ctx.createGain();M.gain.value=.55;M.connect(ctx.destination);
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=o.bright||1800;lp.connect(M);
+  const f=n=>440*Math.pow(2,(n-69)/12),note=(type,n,t,d,g,dest)=>{const os=ctx.createOscillator(),gn=ctx.createGain();os.type=type;os.frequency.value=f(n);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(g,t+.03);gn.gain.setTargetAtTime(0,t+d*.85,.12);os.connect(gn);gn.connect(dest||lp);os.start(t);os.stop(t+d+.6)};
+  const nz=ctx.createBuffer(1,sr*.2,sr),nd=nz.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  const hat=t=>{const b=ctx.createBufferSource(),h=ctx.createBiquadFilter(),g=ctx.createGain();b.buffer=nz;h.type='highpass';h.frequency.value=7000;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);b.connect(h);h.connect(g);g.connect(M);b.start(t);b.stop(t+.1)};
+  const kick=t=>{const os=ctx.createOscillator(),g=ctx.createGain();os.frequency.setValueAtTime(120,t);os.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);os.connect(g);g.connect(M);os.start(t);os.stop(t+.35)};
+  let t=.2,i=0;const bar=beat*4;
+  while(t<len-bar){const ch=o.prog[i%o.prog.length];ch.forEach(n=>note(o.pad||'triangle',n+o.key,t,bar,.07));note('sine',ch[0]+o.key-12,t,bar*.95,.28,M);
+    if(o.drums){for(let b=0;b<4;b++){if(b%2===0)kick(t+b*beat);hat(t+b*beat+beat/2);if(o.drums>1)hat(t+b*beat)}}
+    if(o.mel&&i>=1){const sc=[0,2,4,7,9,12];for(let k=0;k<4;k++){const r=Math.sin((i*4+k+seed)*12.9898)*43758.5453,x=r-Math.floor(r);note('sine',ch[0]+o.key+12+sc[Math.floor(x*sc.length)],t+k*beat,beat*.9,.09)}}
+    t+=bar;i++}
+  const buf=await ctx.startRendering(),d=buf.getChannelData(0),n=d.length,ab=new ArrayBuffer(44+n*2),v=new DataView(ab),w=(p,str)=>{for(let k=0;k<str.length;k++)v.setUint8(p+k,str.charCodeAt(k))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  let pk=0;for(let k=0;k<n;k++)pk=Math.max(pk,Math.abs(d[k]));const g=pk>0?.89/pk:1;for(let k=0;k<n;k++)v.setInt16(44+k*2,Math.max(-1,Math.min(1,d[k]*g))*32767,true);
+  return URL.createObjectURL(new Blob([ab],{type:'audio/wav'}))}
+async function demoStart(){const b=$('#tourBtn2');if(b){b.disabled=true;b.textContent='Setting up the example…'}
+  const P1=[[0,4,7],[5,9,12],[7,11,14],[5,9,12]],P2=[[0,3,7],[8,12,15],[3,7,10],[10,14,17]],P3=[[0,4,7,11],[9,12,16],[5,9,12,16],[7,11,14]],P4=[[0,3,7],[1,5,8]];
+  const J={'demo/1a':[1,{dur:32,bpm:84,key:55,prog:P1,bright:900}],'demo/1b':[1,{dur:32,bpm:84,key:55,prog:P1,drums:1,bright:1400}],'demo/1c':[1,{dur:32,bpm:84,key:55,prog:P1,drums:1,mel:1,bright:2200}],
+    'demo/2a':[2,{dur:30,bpm:132,key:52,prog:P2,drums:2,mel:1,pad:'sawtooth',bright:1600}],'demo/3a':[3,{dur:28,bpm:72,key:57,prog:P3,mel:1,bright:1200}],'demo/4a':[4,{dur:26,bpm:100,key:50,prog:P4,drums:1,pad:'square',bright:900}]};
+  try{for(const [p,[sd,o]] of Object.entries(J))DEMO_AUD[p]=await demoRender(sd,o)}catch(e){if(b){b.disabled=false;b.textContent='Try an example album'}toast('This browser couldn’t make the example music');return}
+  DEMO={data:demoData()};SQ.pause=true;document.body.classList.add('demo');
+  if(!$('#demoBar')){const d=document.createElement('div');d.id='demoBar';d.innerHTML='<span><b>Example album.</b><i> Click around, play songs, tick boxes.</i> Nothing here saves.</span><button type="button" class="b sm pri" id="demoUp">Sign up for real</button><button type="button" class="b sm ghost" id="demoX">Leave</button>';document.body.prepend(d)}
+  $('#auth').hidden=true;location.hash='';await boot();go('tracks')}
+document.addEventListener('click',e=>{const t=e.target.closest('#demoUp,#demoX');if(!t)return;try{sessionStorage.setItem('aqSignup',t.id==='demoUp'?'1':'')}catch(er){}location.hash='';location.reload()});
 let toastT=null,toastF=null;function toast(m,o){o=o||{};const t=$('#toast');t.textContent=m;t.className=o.tone||'';t.hidden=false;clearTimeout(toastT);clearTimeout(toastF);t.style.transition='none';t.style.opacity=1;
   toastT=setTimeout(()=>{const f=o.fade||0;if(!f){t.hidden=true;return}t.style.transition='opacity '+f+'ms ease';t.style.opacity=0;toastF=setTimeout(()=>{t.hidden=true;t.style.opacity=1},f)},o.ms||2600)}
 const uid=()=>(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).replace(/[^a-z0-9]/g,'');
@@ -1954,7 +2005,7 @@ const dropFile=async pth=>{await rpc('aq_audio_remove',{p_token:token(),p_path:p
 /* background work takes minutes, so pick up anything changed on another device before saving */
 async function stemFresh(s){if(timers['s'+s.id]||busy['s'+s.id])return;const j=await rpc('aq_load',{p_token:token()}),f=(j.songs||[]).find(x=>x&&x.id===s.id);if(!f||timers['s'+s.id]||busy['s'+s.id])return;Object.keys(s).forEach(k=>{if(!(k in f))delete s[k]});Object.assign(s,f,{saved:true})}
 /* the splitter: resample to 44.1k stereo, run Demucs in a worker, save each stem as FLAC */
-async function splitStems(s,v,auto){if(!s||!v||SPL&&!SPL.err)return false;SPL={path:v.path,title:s.title,msg:'Getting the song ready...',f:0};drawSnd();stemStatus();labSplitUI();const vp=v.path,put=[];
+async function splitStems(s,v,auto){if(DEMO){if(!auto)toast('Stem splitting is off in the example. Sign up and it runs on your own songs.');return false}if(!s||!v||SPL&&!SPL.err)return false;SPL={path:v.path,title:s.title,msg:'Getting the song ready...',f:0};drawSnd();stemStatus();labSplitUI();const vp=v.path,put=[];
   const upd=(m,f,sub)=>{if(m!=null)SPL.msg=m;if(f!=null)SPL.f=f;if(sub!==undefined)SPL.sub=sub;stemStatus();if((curV()||{}).path===vp){const o=$('#snd');if(!o.hidden&&sndTab==='stems'&&!$('#snd #splMsg'))drawSnd();labSplitUI()}};
   let w=null;
   try{ensureCtx();let src=P.path===v.path&&P.buf?P.buf:P.cache.get(v.path);if(!src){const r=await fetch(audioURL(v.path));src=await P.ctx.decodeAudioData(await r.arrayBuffer())}
@@ -2713,7 +2764,7 @@ function tourGo(i){tI=Math.max(0,Math.min(TOUR.length-1,i));const s=TOUR[tI],las
    '<div class="tft'+(last?' end':'')+'"><div class="tdots" role="group" aria-label="Steps">'+TOUR.map((x,k)=>'<button type="button" data-tgo="'+k+'" aria-label="Step '+(k+1)+' of '+TOUR.length+': '+x.t+'"'+(k===tI?' aria-current="step"':'')+'></button>').join('')+'</div><div class="row">'+(tI?'<button type="button" class="b" data-tour="b">Back</button>':'')+
    (!last?'<button type="button" class="b pri" data-tour="n">'+(tI?'Next':'Show me')+'</button>':inn?'<button type="button" class="b" data-tour="date">Set a release date</button><button type="button" class="b pri" data-tour="up">Upload a demo</button>':'<button type="button" class="b pri" data-tour="join">Create an account</button>')+'</div></div></div>';
   $('#tourT').focus({preventScroll:true});$('#tour').scrollTop=0}
-document.addEventListener('click',e=>{if(e.target.closest('#tourBtn,#tourBtn2')){tourOpen();return}
+document.addEventListener('click',e=>{if(e.target.closest('#tourBtn,#tourBtn2')){demoStart();return}
   const g=e.target.closest('[data-tgo]');if(g){tourGo(+g.dataset.tgo);return}const b=e.target.closest('[data-tour]');if(!b)return;const k=b.dataset.tour;
   if(k==='n')tourGo(tI+1);else if(k==='b')tourGo(tI-1);else{tBack=null;tourClose();if(k==='date')go('plan');else if(k==='up'){go('tracks');pickFor=null;$('#fileIn').click()}else if(k==='join'){$('#aUp').click();$('#aUser').focus()}}});
 /* while it's open, the app's own shortcuts stay quiet */
@@ -2723,7 +2774,7 @@ window.addEventListener('keydown',e=>{if(tI<0)return;e.stopPropagation();if(e.ke
 async function boot(){
   paintIcons();
   if(SHARE)return shareView();
-  if(!token()){$('#auth').hidden=false;$('#app').hidden=true;setTimeout(()=>$('#aUser').focus(),0);return}
+  if(!token()){$('#auth').hidden=false;$('#app').hidden=true;let up=false;try{up=sessionStorage.getItem('aqSignup')==='1';sessionStorage.removeItem('aqSignup')}catch(e){}if(up&&$('#aUp'))$('#aUp').click();setTimeout(()=>$(up?'#aName':'#aUser').focus(),0);return}
   try{const j=await rpc('aq_load',{p_token:token()});
     acct=j.account;try{acct.name=await rpc('aq_name_get',{p_token:token()})||''}catch(e){acct.name=acct.name||''}album={...newAlbum(),...(j.album||{})};albumFix();
     songs={};SHELFS={};(j.songs||[]).forEach(s=>{if(s&&s.id){s.saved=true;((s.alb||'main')===album.id?songs:SHELFS)[s.id]=s}});
