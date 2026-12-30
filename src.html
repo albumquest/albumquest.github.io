@@ -851,7 +851,7 @@ function coverHTML(pick){const inner=COVER?'<img src="'+COVER+'" alt="Album art"
 /* ---------- TRACKS: the project view ---------- */
 /* what the tracklist shows, saved on this device */
 const VS0={num:1,wave:1,stage:1,stoke:1,added:0,fmt:0,time:1,ver:1,notes:1,tags:1,inst:1,color:1,prog:1,filters:1,bsides:1,dense:0,listen:0,sort:'',pbase:'all'};
-const VSN={num:'Track number',wave:'Waveform',stage:'Stage',stoke:'Stoked',added:'Last upload',fmt:'File format',time:'Length',ver:'Version',notes:'Comments and to-dos',tags:'Tags',inst:'Instruments',color:'Song colors',prog:'Progress bar',filters:'Tag filters',bsides:'B-sides'};
+const VSN={num:'Track number',wave:'Waveform',stage:'Stage',stoke:'Stoke',added:'Last upload',fmt:'File format',time:'Length',ver:'Version',notes:'Comments and to-dos',tags:'Tags',inst:'Instruments',color:'Song colors',prog:'Progress bar',filters:'Tag filters',bsides:'B-sides'};
 const lsGet=(k,d)=>{try{return {...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return {...d}}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const VS=lsGet('aqView',VS0);let rowQ='',stkEdit=null;
 const LISTEN={num:1,time:1,color:1,ver:1};
@@ -991,7 +991,7 @@ function rowFind(){const q=rowQ.trim().toLowerCase();let n=0;$$('#view .trow[dat
 function stokeRO(s){const v=stokeOf(s);return '<button type="button" class="stkb" data-stkedit="'+esc(s.id)+'" style="--sc:'+stkCol(v)+'" title="Click to change" aria-label="Stoked on '+esc(s.title)+': '+v+' of 10. Change"><span class="sb"><i style="width:'+v*10+'%"></i></span><span class="stv">'+v+'</span></button>'}
 function tableHTML(L,rec,empty){if(!L.length)return '<p class="mut" style="padding:14px 4px">'+empty+'</p>';
   const F=colsFit(),has=k=>F.K.includes(k),li=!!VS.listen,mv=rec&&!li&&!VS.sort,T=tracks(),hb=(k,n,r)=>'<button type="button" data-hsort="'+k+'" aria-pressed="'+(VS.sort===k)+'"'+(r?' class="r"':'')+'>'+n+(VS.sort===k?' ↓':'')+'</button>',small='class="i" style="width:13px;height:13px;display:inline"';
-  const H={wave:'<span>Latest version</span>',stage:hb('stage','Stage'),stoke:hb('stoke','Stoked'),added:hb('added','Uploaded'),fmt:'<span>Format</span>',time:hb('time','Time',1)};
+  const H={wave:'<span>Latest version</span>',stage:hb('stage','Stage'),stoke:hb('stoke','Stoke'),added:hb('added','Uploaded'),fmt:'<span>Format</span>',time:hb('time','Time',1)};
   return '<div class="tbl'+(vFilter?' vf':'')+(VS.dense?' dense':'')+'" role="list" style="--cols:'+F.css+'">'+(rec?'<div class="thead"><span>'+(vis('num')?'#':'')+'</span><span></span>'+hb('title','Title')+F.K.map(k=>H[k]).join('')+(li?'<span></span>':'<button type="button" class="vm3" id="viewBtn2" aria-label="Choose what shows" title="Choose what shows">'+IC.dots+'</button>')+'</div>':'')+
    L.map(s=>{const v=curVer(s),n=(s.audio||[]).length,c=(GC[s.id]||[]).length+(s.marks||[]).length,open=(s.tasks||[]).filter(t=>!t.done).length,vb=vibeOf(s),paint=vb&&vis('color'),i=T.indexOf(s),t=esc(s.title),id=esc(s.id);
     const cell={wave:'<span class="c-wave">'+(v?'<canvas class="mini" data-mini="'+id+'" width="300" height="60" aria-hidden="true"></canvas>':'')+'</span>',stage:'<span class="c-stage">'+stageTag(s)+'</span>',stoke:'<span class="c-stk">'+(stkEdit===s.id?stokeMini(s):stokeRO(s))+'</span>',
