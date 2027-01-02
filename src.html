@@ -584,6 +584,23 @@ body.batch #view .trow,body.batch #view .tdl li{cursor:pointer;user-select:none;
 .hflat i{width:7px;height:7px;border-radius:50%}.hflat i.on{background:#1a1a1a}.hroll:hover .hflat,.hroll:focus-visible .hflat{transform:rotate(12deg) translateY(-2px)}.hroll:active .hflat{transform:rotate(100deg) scale(.92);transition-duration:.2s}
 @media (prefers-reduced-motion:reduce){.hflat{transition:none}}
 .hopen,.hsp{display:none}
+.kphs{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:8px;margin:0 0 12px}.kph{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--pan);font:inherit;color:var(--tx);cursor:pointer;text-align:left;min-width:0}
+.kph .kpn{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.kph b{font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}.kpb{display:block;width:100%;height:4px;border-radius:4px;background:var(--pan2);overflow:hidden;margin-top:4px}.kpb i{display:block;height:100%;background:var(--acc)}
+.kph[aria-selected=true]{border-color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx)}.kph.kover{box-shadow:inset 0 0 0 2px var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--pan))}.kall{justify-content:center}
+.kck{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;width:100%}.kckb{flex:1;height:4px;border-radius:4px;background:var(--pan2);overflow:hidden}.kckb i{display:block;height:100%;background:var(--grn,#34a853)}.kage{margin-left:auto}.kcard .ksub{display:flex;align-items:center;gap:4px;width:100%}
+.kbsw{margin:0}.kbsw button{padding:6px 14px}.kbhint{font-size:13px}
+.kboard{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding:2px 2px 14px;margin:0 0 24px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}.kboard.kmoving{scroll-snap-type:none!important}.kb9{grid-auto-columns:minmax(190px,220px)}
+.kcol{background:var(--pan2);border-radius:16px;padding:10px;display:flex;flex-direction:column;min-height:220px;scroll-snap-align:start;transition:background .12s,box-shadow .12s}.kcol.kover{background:color-mix(in srgb,var(--acc) 14%,var(--pan2));box-shadow:inset 0 0 0 2px var(--acc)}
+.kcol header{display:flex;align-items:center;gap:8px;padding:2px 4px 10px}.kcol h3{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);flex:1}.kn{font-size:12px;font-weight:700;color:var(--mut);background:var(--pan);border-radius:20px;padding:1px 8px}
+.kdoing h3{color:var(--tx)}.kdoing .kn{background:var(--acc);color:#1a1a1a}
+.kcards{display:flex;flex-direction:column;gap:8px;flex:1;max-height:min(68vh,640px);overflow-y:auto;margin:0 -4px;padding:2px 4px 4px;overscroll-behavior:contain}.kempty{margin:auto 0;text-align:center;font-size:13px;color:var(--dim);padding:18px 6px}
+.kcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;color:var(--tx);cursor:grab;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-shadow:0 1px 2px var(--shade)}
+.kcard{flex-shrink:0}.kcard .ksub .tsub{display:block;margin:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.kcard .ksub{min-width:0;max-width:100%}.kmeta .chip{margin:0}
+.kcard[style*="--vc"]{border-left:4px solid var(--vc)}.kcard:hover{border-color:var(--dim)}.kcard:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.kcard .kt{font-weight:600;font-size:14px;line-height:1.35}.kcard .ksub{font-size:12px;color:var(--mut)}.kcard .ksub .tsub{font-size:12px;padding:0;text-align:left}.kst{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:6px;background:var(--sc);color:#fff;font-weight:700;font-size:11px;margin-right:4px}
+.kcard.ktk{padding-left:40px}.kchk{position:absolute;left:12px;top:12px;width:18px;height:18px;margin:0}.kcard.done .kt{text-decoration:line-through;color:var(--mut)}.kmeta{display:flex;gap:6px;align-items:center}.kmeta .prio{pointer-events:none}
+.kcard.khold{transform:scale(.98);transition:transform .25s}.kcard.kdrag{opacity:.35}.kghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;box-shadow:0 14px 34px rgba(0,0,0,.22);cursor:grabbing;opacity:.96}
+@media (max-width:760px){.kphs{grid-template-columns:repeat(6,minmax(64px,1fr));overflow-x:auto;margin:0 -16px 12px;padding:0 16px}.kph{padding:8px 10px}.kph b{font-size:18px}.kboard{grid-auto-columns:82vw;margin:0 -16px 24px;padding:2px 16px 14px;scroll-padding:0 16px}.kb9{grid-auto-columns:72vw}.kbhint{display:none}}
 #instBtn{display:none!important}@media (max-width:760px){body:not(.inapp) #instBtn{display:flex!important}}
 .inst{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:12px;counter-reset:i}.inst li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;counter-increment:i;font-size:15px;line-height:1.45}.inst li:before{content:counter(i);width:28px;height:28px;border-radius:50%;background:var(--pan2);display:grid;place-items:center;font-weight:700;font-size:13px}.inst li>span{display:block}.inst svg{display:inline-block;width:17px;height:17px;vertical-align:-3px;margin:0 2px}.insth{display:flex;align-items:center;gap:14px;margin:0 0 16px}.insth img{width:56px;height:56px;border-radius:13px;box-shadow:0 4px 14px var(--shade)}.insth p{margin:0;color:var(--mut);font-size:14px}
 .hmf{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-14px 0 26px;font-size:14px;color:var(--mut)}.hmf .hfs{display:none}.hmf b{color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
@@ -1553,14 +1570,55 @@ function progStrip(){if(!tracks().length)return '';const k=pbKey(),g=progBy(k),t
 const pbItems=()=>[{h:'Measure progress by'},...Object.entries(PBASE).map(([k,n])=>({n,pick:pbKey()===k,f:()=>vsSet('pbase',k)})),'-',{n:'Hide the progress bar',ic:'eye',f:()=>{vsSet('prog',0);toast('Hidden. Turn it back on under View')}}];
 document.addEventListener('click',e=>{const b=e.target.closest('#pbBtn');if(b){const r=b.getBoundingClientRect();popMenu(r.right,r.bottom+4,pbItems,true)}});
 let stSort='order';
+/* ---------- BOARD: a kanban view for Progress (songs by stage) and Tasks (to do, in progress, done) ----------
+   Cards drag with a mouse, or with a short press-and-hold on a phone. Arrow keys move a focused card a column over. */
+const KBV=k=>{try{return localStorage.getItem('aqKb_'+k)==='1'}catch(e){return false}},KBset=(k,on)=>{try{localStorage.setItem('aqKb_'+k,on?'1':'0')}catch(e){}};
+const kbSwitch=k=>'<div class="seg2 kbsw" role="radiogroup" aria-label="Show as"><button type="button" role="radio" data-kbv="'+k+'|0" aria-checked="'+!KBV(k)+'">List</button><button type="button" role="radio" data-kbv="'+k+'|1" aria-checked="'+KBV(k)+'">Board</button></div>';
+const kbCol=(board,key,name,n,cards,x)=>'<section class="kcol'+(x||'')+'" data-kcol="'+esc(key)+'" data-kb="'+board+'" aria-label="'+esc(name)+'"><header><h3>'+esc(name)+'</h3><span class="kn">'+n+'</span></header><div class="kcards">'+(cards||'<p class="kempty">Drop here</p>')+'</div></section>';
+const KBDROP={};let KD=null;
+function kbMove(card,col){const b=card.closest('[data-kb]');if(!b||!col||col.dataset.kcol===card.closest('[data-kcol]').dataset.kcol)return;const f=KBDROP[b.dataset.kb];if(f)f(card.dataset.kid,col.dataset.kcol,card)}
+function kbEnd(ok){const d=KD;KD=null;if(!d)return;clearTimeout(d.hold);if(d.ghost)d.ghost.remove();d.card.classList.remove('kdrag','khold');$$('.kover').forEach(c=>c.classList.remove('kover'));$$('.kmoving').forEach(c=>c.classList.remove('kmoving'));cancelAnimationFrame(d.raf);
+  if(ok&&d.on&&d.over)kbMove(d.card,d.over);if(d.on){d.card._kbNoClick=1;setTimeout(()=>{d.card._kbNoClick=0},50)}}
+function kbGo(d,x,y){d.on=true;navigator.vibrate&&d.touch&&navigator.vibrate(8);const r=d.card.getBoundingClientRect(),g=d.card.cloneNode(true);g.classList.add('kghost');g.style.width=r.width+'px';d.dx=x-r.left;d.dy=y-r.top;document.body.appendChild(g);d.ghost=g;d.card.classList.add('kdrag');d.card.classList.remove('khold');const bw=d.card.closest('.kboard');if(bw)bw.classList.add('kmoving');kbAt(d,x,y);
+  const sc=()=>{if(!KD)return;const w=d.card.closest('.kboard');if(w){const R2=w.getBoundingClientRect(),e=60;const L=Math.max(R2.left,0),Rr=Math.min(R2.right,innerWidth);if(d.x<L+e)w.scrollLeft-=Math.ceil((L+e-d.x)/e*11);else if(d.x>Rr-e)w.scrollLeft+=Math.ceil((d.x-Rr+e)/e*11)}if(d.y<70)scrollBy(0,-12);else if(d.y>innerHeight-70)scrollBy(0,12);d.raf=requestAnimationFrame(sc)};d.raf=requestAnimationFrame(sc)}
+function kbAt(d,x,y){d.x=x;d.y=y;if(d.ghost)d.ghost.style.transform='translate('+(x-d.dx)+'px,'+(y-d.dy)+'px) rotate(1.5deg)';
+  const el=document.elementFromPoint(x,y),c=el&&el.closest('.kcol,.kph'),same=c&&c.dataset.kb===d.card.closest('[data-kb]').dataset.kb?c:null;
+  if(same!==d.over){if(d.over)d.over.classList.remove('kover');d.over=same;if(same)same.classList.add('kover')}}
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.kcard');if(!c||e.button>0||e.target.closest('input,select,textarea'))return;
+  const d=KD={card:c,id:e.pointerId,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse',on:false};
+  if(d.touch){c.classList.add('khold');d.hold=setTimeout(()=>{if(KD===d)kbGo(d,d.x,d.y)},280)}});
+document.addEventListener('pointermove',e=>{const d=KD;if(!d||e.pointerId!==d.id)return;d.x=e.clientX;d.y=e.clientY;
+  if(!d.on){if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>8){if(d.touch){kbEnd(false)}else kbGo(d,e.clientX,e.clientY)}return}kbAt(d,e.clientX,e.clientY)});
+document.addEventListener('pointerup',e=>{if(KD&&e.pointerId===KD.id)kbEnd(true)});document.addEventListener('pointercancel',e=>{if(KD&&e.pointerId===KD.id&&!KD.on)kbEnd(false)});
+document.addEventListener('touchmove',e=>{if(KD&&KD.on)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.kcard'))e.preventDefault()});
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.kcard');if(!c||!['ArrowLeft','ArrowRight'].includes(e.key))return;const col=c.closest('.kcol'),to=e.key==='ArrowLeft'?col.previousElementSibling:col.nextElementSibling;if(!to)return;e.preventDefault();const id=c.dataset.kid,b=col.dataset.kb;kbMove(c,to);
+  setTimeout(()=>{const n=document.querySelector('[data-kb="'+b+'"] .kcard[data-kid="'+CSS.escape(id)+'"]');if(n)n.focus()},60)});
+document.addEventListener('click',e=>{const c=e.target.closest('.kcard');if(c&&c._kbNoClick){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-kbv]');if(!t)return;const [k,v]=t.dataset.kbv.split('|');KBset(k,v==='1');draw(true)});
+
+/* Progress board, modeled on KW Command's Opportunities: phases across the top with counts, each phase opens into its stage columns.
+   Drop a song on a stage column, or on a phase to send it to that phase's first stage. */
+const KPH=[['Writing',[0,1]],['Demo',[2]],['Recording',[3,4]],['Mixing',[5,6]],['Mastering',[7,8]]];
+let KBP=(()=>{try{return localStorage.getItem('aqKbPh')||'all'}catch(e){return 'all'}})();
+document.addEventListener('click',e=>{const t=e.target.closest('[data-kph]');if(!t||t._kbNoClick)return;KBP=t.dataset.kph;try{localStorage.setItem('aqKbPh',KBP)}catch(er){}draw(true)});
+KBDROP.prog=(id,col)=>{const so=songs[id];if(!so)return;setLevel(so,+col);so.lvAt=Date.now();saveSong(id,0);toast(so.title+' is now '+LVS[+col].toLowerCase());draw(true)};
+function progBoard(T){const ph=KPH.find(p=>p[0]===KBP),show=ph?ph[1]:LVS.map((_,i)=>i),tot=T.length||1;
+  const strip='<div class="kphs" role="tablist" aria-label="Phases"><button type="button" class="kph kall" role="tab" data-kph="all" aria-selected="'+!ph+'"><span class="kpn">All</span><b>'+T.length+'</b></button>'+
+    KPH.map(([n,ls])=>{const c=T.filter(x=>ls.includes(lvlOf(x))).length;return '<button type="button" class="kph" role="tab" data-kph="'+n+'" data-kb="prog" data-kcol="'+ls[0]+'" aria-selected="'+(KBP===n)+'"><span class="kpn">'+n+'</span><b>'+c+'</b><span class="kpb"><i style="width:'+Math.round(c/tot*100)+'%"></i></span></button>'}).join('')+'</div>';
+  return strip+'<div class="kboard'+(ph?'':' kb9')+'" style="--kc:'+show.length+'">'+show.map(l=>{const n=LVS[l];const L=T.filter(x=>lvlOf(x)===l);return kbCol('prog',String(l),n.toLowerCase().replace(/^./,c=>c.toUpperCase()),L.length,L.map(x=>{const vb=vibeOf(x),st=stokeOf(x);
+  return '<button type="button" class="kcard" data-kid="'+esc(x.id)+'" data-song="'+esc(x.id)+'"'+(vb?' style="--vc:'+esc(vb.c)+'"':'')+' aria-label="'+esc(x.title)+', '+esc(n.toLowerCase())+'. Drag to change the stage, or use the arrow keys."><span class="kt">'+esc(x.title)+'</span>'+(()=>{const [a,b]=ckCount(ckOf(x,'s')),dd=x.lvAt?Math.floor((Date.now()-x.lvAt)/864e5):null;
+   return (b?'<span class="kck"><span class="kckb"><i style="width:'+Math.round(a/b*100)+'%"></i></span>'+a+'/'+b+'</span>':'')+'<span class="ksub">'+(st?'<span class="kst" style="--sc:'+stkCol(st)+'">'+st+'</span>stoke':'')+(dd!=null?'<span class="kage">'+(dd?dd+'d in stage':'moved today')+'</span>':'')+'</span>'})()+'</button>'}).join(''))}).join('')+'</div>'}
+
 function vProg(V){const g=progress(),T=tracks(),L=stSort==='stoke'?T.slice().sort((a,b)=>stokeOf(b)-stokeOf(a)):T,hot=T.filter(s=>stokeOf(s)>=9).length;
-  V.innerHTML='<div class="hmtop"><div><div class="kicker">Progress</div><h1 style="margin:0 0 18px">'+esc(album.title||'Your record')+'</h1></div><button type="button" class="b sm" id="rsOpen">Reset progress</button></div>'+
+  V.innerHTML='<div class="hmtop"><div><div class="kicker">Progress</div><h1 style="margin:0 0 18px">'+esc(album.title||'Your record')+'</h1></div><div class="row">'+kbSwitch('prog')+'<button type="button" class="b sm" id="rsOpen">Reset progress</button></div></div>'+
+   (KBV('prog')&&T.length?'<div class="sect"><h2>Stages</h2><span class="dim kbhint">Drag a song to move it</span></div>'+progBoard(T):'')+
    '<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="font-size:22px">'+pct(g.all)+'% finished'+(g.all>=.8?' 🔥':'')+'</h2><span class="dim">'+g.n+' track'+(g.n===1?'':'s')+(hot?' · '+hot+' on fire':'')+'</span></div>'+
     '<div class="pb2 pbig" style="margin-top:12px" role="progressbar" aria-valuenow="'+pct(g.all)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Whole record"><i style="width:'+pct(g.all)+'%"></i></div>'+
     '<div class="pgrid">'+[['tracks','Songs',g.wr,g.n,g.songs3,'written'],['sheet','Recordings',g.pd,g.pa,g.parts,'parts recorded'],['todo','Released',g.rel.a,g.rel.b,g.rel.f,'release steps done']].map(([v,n,a,b,f,w])=>'<button type="button" class="stat pst" data-goview="'+v+'"><span class="lbl">'+n+'</span><span class="big">'+pct(f)+'%</span><span class="pb2"><i style="width:'+pct(f)+'%"></i></span><span class="lbl">'+a+' of '+b+' '+w+'</span></button>').join('')+'</div>'+
     '<p class="dim" style="font-size:12px;margin:12px 0 0">The total is the average of these three. Tap one to work on it.</p></div>'+
-   '<div class="sect"><h2>How stoked are you?</h2><div class="row"><button class="pill" type="button" data-stsort="order" aria-pressed="'+(stSort==='order')+'">Track order</button><button class="pill" type="button" data-stsort="stoke" aria-pressed="'+(stSort==='stoke')+'">Most stoked</button></div></div>'+
-   (T.length?'<div class="card" style="padding:8px"><div class="stlist">'+L.map(s=>{const vb=vibeOf(s);return '<div class="strow'+(vb?' vibe':'')+'"'+(vb?' style="--vc:'+esc(vb.c)+'"':'')+'><button type="button" class="bn" data-song="'+esc(s.id)+'">'+esc(s.title)+'</button><span>'+stageTag(s)+'</span>'+stokeHTML(s)+'</div>'}).join('')+'</div></div>':'<p class="mut">Put songs on the record to track how they’re coming along.</p>');
+   (KBV('prog')&&T.length?'':'<div class="sect"><h2>How stoked are you?</h2><div class="row"><button class="pill" type="button" data-stsort="order" aria-pressed="'+(stSort==='order')+'">Track order</button><button class="pill" type="button" data-stsort="stoke" aria-pressed="'+(stSort==='stoke')+'">Most stoked</button></div></div>'+
+   (T.length?'<div class="card" style="padding:8px"><div class="stlist">'+L.map(s=>{const vb=vibeOf(s);return '<div class="strow'+(vb?' vibe':'')+'"'+(vb?' style="--vc:'+esc(vb.c)+'"':'')+'><button type="button" class="bn" data-song="'+esc(s.id)+'">'+esc(s.title)+'</button><span>'+stageTag(s)+'</span>'+stokeHTML(s)+'</div>'}).join('')+'</div></div>':'<p class="mut">Put songs on the record to track how they’re coming along.</p>'));
 }
 document.addEventListener('click',e=>{if(view!=='prog')return;const t=e.target.closest('button');if(!t)return;if(t.dataset.stsort){stSort=t.dataset.stsort;draw(true)}else if(t.dataset.song&&songs[t.dataset.song])go('track',t.dataset.song)});
 
@@ -1873,11 +1931,12 @@ function vTodo(V){
     '<label class="sr" for="tdSong">For</label><select id="tdSong">'+opts+'</select>'+
     '<label class="sr" for="tdPr">Priority</label><select id="tdPr"><option value="">Priority</option><option value="3">High</option><option value="2">Medium</option><option value="1">Low</option></select>'+
     '<label class="sr" for="tdDue">Due date</label><input type="date" id="tdDue" class="ncr" title="Due date (optional)"><button class="b pri" type="submit" data-ic="plus">Add</button></form>'+
-   '<div class="row" role="group" aria-label="Show" style="margin:16px 0 0">'+[['open','Open'],['done','Done'],['all','All']].map(([k,n])=>'<button type="button" class="pill" data-tdf="'+k+'" aria-pressed="'+(todoF===k)+'">'+n+'</button>').join('')+
-    '<span class="dim" style="margin-left:auto;font-size:12px" id="tdSl">Sort by</span>'+[['date',CALM?'Added':'Date'],['prio','Priority']].map(([k,n])=>'<button type="button" class="pill" data-tds="'+k+'" aria-describedby="tdSl" aria-pressed="'+(TDS.sort===k)+'">'+n+'</button>').join('')+'</div>'+
+   (KBV('todo')?'<div class="row" style="margin:16px 0 0;justify-content:space-between"><span class="dim kbhint">Drag a task to move it. Dropping one on In progress starts it.</span>'+kbSwitch('todo')+'</div>'+todoBoard(A):'')+
+   (KBV('todo')?'':'<div class="row" role="group" aria-label="Show" style="margin:16px 0 0">'+[['open','Open'],['done','Done'],['all','All']].map(([k,n])=>'<button type="button" class="pill" data-tdf="'+k+'" aria-pressed="'+(todoF===k)+'">'+n+'</button>').join('')+
+    '<span class="dim" style="margin-left:auto;font-size:12px" id="tdSl">Sort by</span>'+[['date',CALM?'Added':'Date'],['prio','Priority']].map(([k,n])=>'<button type="button" class="pill" data-tds="'+k+'" aria-describedby="tdSl" aria-pressed="'+(TDS.sort===k)+'">'+n+'</button>').join('')+kbSwitch('todo')+'</div>'+
    (shown.length?'<ul class="tdl">'+rows+'</ul>':'<p class="mut" style="padding:14px 8px">'+(todoF==='done'?'Nothing checked off yet.':'Nothing on the list. Add a task above, or add them on any song’s page.')+'</p>')+
    (shown.length?'<div class="row" style="margin:14px 8px 0"><button type="button" class="b sm" id="btGo" data-ic="check" aria-pressed="'+(BT.on==='tasks')+'">Batch edit</button></div>':'')+
-   (later&&todoF!=='done'?'<div class="row" style="margin:12px 8px 0"><span class="dim" style="font-size:13px">'+(TDS.later?'Showing every step.':'Each song shows the step it’s on. '+later+' more in other steps.')+'</span><button type="button" class="b sm" id="tdLater">'+(TDS.later?'Just the current step':'Show them all')+'</button></div>':'')+
+   (later&&todoF!=='done'?'<div class="row" style="margin:12px 8px 0"><span class="dim" style="font-size:13px">'+(TDS.later?'Showing every step.':'Each song shows the step it’s on. '+later+' more in other steps.')+'</span><button type="button" class="b sm" id="tdLater">'+(TDS.later?'Just the current step':'Show them all')+'</button></div>':''))+
    '<details class="fold ncr" id="relCk"'+(relOpen?' open':'')+'><summary class="sect"><h2>Release checklist, '+esc(album.title||'Untitled album')+' <span class="dim" style="font-weight:500">'+ra+' of '+rb+'</span></h2><span class="chev" aria-hidden="true">'+IC.chev+'</span></summary>'+
    '<div class="ckgrid">'+RL.map(sec=>'<div class="panel">'+ckHTML([sec],'rec').replace(/<form class="ckadd" data-cknew[\s\S]*$/,'')+'</div>').join('')+'<div class="panel">'+ckHTML([],'rec')+'</div></div></details>'+
    '<div class="sect"><h2>Song checklists, '+esc(album.title||'Untitled album')+'</h2><span class="dim">Click a song to tick its boxes</span></div>'+
@@ -1885,6 +1944,23 @@ function vTodo(V){
      T.map(s=>{const L=ckOf(s,'s');return '<button type="button" class="bn" data-song="'+esc(s.id)+'">'+esc(s.title)+'</button>'+secN.map(n=>{const sec=L.find(x=>x.name===n);if(!sec)return '<span class="pc">—</span>';const a=sec.items.filter(i=>i.d).length,b=sec.items.length;
        return '<span class="pc'+(b&&a===b?' full':'')+'">'+a+'/'+b+'<span class="bar"><i style="width:'+(b?a/b*100:0)+'%"></i></span></span>'}).join('')}).join('')+'</div></div>':'<p class="mut">Put songs on the record to see their checklists here.</p>');
 }
+/* Tasks board: To do, In progress (the one task you've started), Done */
+const tkKey=x=>(x.song?x.song.id:x.aid===album.id?'rec':'rec@'+x.aid)+'|'+x.t.id,tkStart=x=>x.ck?x.ck:x.song?'t|'+tkKey(x):'r|'+x.t.id;
+function tkCard(x){const k=tkKey(x),id=x.ck||'t|'+k;
+  return '<div class="kcard ktk'+(x.done?' done':'')+'" tabindex="0" data-kid="'+esc(id)+'" data-kstart="'+esc(tkStart(x))+'" aria-label="'+esc(x.t.text)+'. Drag to move it, or use the arrow keys.">'+
+   '<input type="checkbox" class="kchk" '+(x.ck?'data-ck="'+esc(x.ck.slice(2)):'data-td="'+esc(k))+'"'+(x.done?' checked':'')+' aria-label="Done: '+esc(x.t.text)+'">'+
+   '<span class="kt">'+esc(x.t.text)+'</span><span class="ksub">'+whereBtn(x.aid,x.song)+'</span>'+
+   ((x.t.pr||x.t.due)?'<span class="kmeta">'+(x.t.pr?'<span class="prio on p'+x.t.pr+'" title="'+PRN[x.t.pr]+' priority">'+IC.flag+'<span class="sr">'+PRN[x.t.pr]+' priority</span></span>':'')+dueChip(x.t)+'</span>':'')+'</div>'}
+function todoBoard(A){const n=nowGet(),nk=n&&n.k,isNow=x=>!x.done&&nk&&nowKey(tkStart(x))===nk,wk=Date.now()-14*864e5;
+  const doing=A.filter(isNow),todo=A.filter(x=>!x.done&&!isNow(x)).sort((a,b)=>prRank(b.t)-prRank(a.t)||(parse(a.t.due)||9e15)-(parse(b.t.due)||9e15)),done=A.filter(x=>x.done).sort((a,b)=>(b.t.doneAt||0)-(a.t.doneAt||0)),dn=done.filter(x=>(x.t.doneAt||0)>wk).slice(0,30);
+  return '<div class="kboard kb3">'+kbCol('todo','todo','To do',todo.length,todo.map(tkCard).join(''))+kbCol('todo','doing','In progress',doing.length,doing.map(tkCard).join(''),' kdoing')+
+   kbCol('todo','done','Done',done.length,dn.map(tkCard).join('')+(done.length>dn.length?'<p class="kempty">'+(done.length-dn.length)+' older done tasks in the list view</p>':''))+'</div>'}
+KBDROP.todo=(id,col,card)=>{const cb=card.querySelector('.kchk'),st=card.dataset.kstart,n=nowGet(),was=!!n&&nowKey(st)===n.k;
+  const tick=v=>{if(cb.checked!==v){cb.checked=v;cb.dispatchEvent(new Event('change',{bubbles:true}))}};
+  if(col==='done'){tick(true);if(was)nowClear()}
+  else if(col==='doing'){tick(false);nowSet(st)}
+  else{tick(false);if(was)nowClear()}
+  drawSide();draw(true)};
 function tdFind(k){const [own,id]=k.split('|'),rec=own.slice(0,3)==='rec'&&!ownS(own),r=rec&&(own==='rec'?{a:album}:recOf(own.slice(4))),o=rec?r&&r.a:ownS(own);if(!o)return null;const arr=o.tasks=o.tasks||[];return {own,o,arr,t:arr.find(x=>x.id===id),save:()=>rec?saveAlbum():shelfSave(o)}}
 document.addEventListener('change',e=>{if(!['todo','today'].includes(view)||!e.target.dataset.td)return;const w=tdFind(e.target.dataset.td);if(!w||!w.t)return;w.t.done=e.target.checked;if(e.target.checked)w.t.doneAt=Date.now();w.save();draw(true)});
 document.addEventListener('submit',e=>{if(view!=='todo'||e.target.id!=='tdF')return;e.preventDefault();const v=$('#tdIn').value.trim();if(!v)return;const own=$('#tdSong').value,due=$('#tdDue').value,pr=+$('#tdPr').value;
